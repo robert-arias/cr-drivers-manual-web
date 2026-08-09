@@ -1,0 +1,68 @@
+---
+/**
+ * Figure — a captioned illustration slot. Until real artwork is supplied it
+ * renders a labelled placeholder frame (matching the original design). The slot
+ * is the placeholder label; `caption` is the line below. Pass `src`/`alt` to
+ * show a real image instead of the placeholder.
+ */
+interface Props {
+  caption?: string;
+  src?: string;
+  alt?: string;
+}
+const { caption, src, alt } = Astro.props;
+---
+
+<figure class="chapter-figure" data-figure>
+  {
+    src ? (
+      <img src={src} alt={alt ?? caption ?? ''} loading="lazy" />
+    ) : (
+      <div class="chapter-figure__frame">
+        <span class="chapter-figure__label"><slot /></span>
+      </div>
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .chapter-figure {
+    margin: 40px 0 34px;
+  }
+  .chapter-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .chapter-figure__frame {
+    height: 250px;
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--rule-soft) 0px,
+      var(--rule-soft) 9px,
+      var(--tint-hi) 9px,
+      var(--tint-hi) 18px
+    );
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chapter-figure__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    background: var(--paper);
+    padding: 8px 14px;
+  }
+  .chapter-figure figcaption {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mute);
+    margin-top: 12px;
+  }
+</style>

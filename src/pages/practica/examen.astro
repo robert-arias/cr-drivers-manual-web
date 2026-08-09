@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuizApp from '@/components/react/QuizApp.tsx';
+import { buildManifest } from '@/lib/study';
+import '@/styles/practice.css';
+
+const manifest = await buildManifest();
+---
+
+<BaseLayout section="practica" title="Examen de práctica">
+  <QuizApp client:only="react" manifest={manifest} />
+</BaseLayout>

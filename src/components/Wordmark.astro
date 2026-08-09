@@ -1,0 +1,53 @@
+---
+import { SITE } from '@/lib/config';
+---
+
+<a class="wordmark" href="/" aria-label={`${SITE.wordmark} — inicio`}>
+  <span class="wordmark__mark" aria-hidden="true"></span>
+  <span class="wordmark__full">{SITE.wordmark}</span>
+  <span class="wordmark__short">{SITE.wordmarkShort}</span>
+</a>
+
+<style>
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    overflow: hidden;
+    flex: 1 1 auto;
+    color: var(--ink);
+  }
+  .wordmark:hover {
+    color: var(--ink);
+  }
+  .wordmark__mark {
+    width: 22px;
+    height: 22px;
+    background: var(--green);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .wordmark__full,
+  .wordmark__short {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .wordmark__short {
+    display: none;
+  }
+  @media (max-width: 619px) {
+    .wordmark__full {
+      display: none;
+    }
+    .wordmark__short {
+      display: inline;
+    }
+  }
+</style>

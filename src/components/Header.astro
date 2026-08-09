@@ -1,0 +1,136 @@
+---
+import Wordmark from './Wordmark.astro';
+import ThemeControls from './react/ThemeControls.tsx';
+import ReadProgress from './react/ReadProgress.tsx';
+import { NAV, UPCOMING } from '@/lib/config';
+import { getChapters, getSections } from '@/lib/study';
+
+interface Props {
+  section?: 'home' | 'capitulos' | 'practica' | 'acerca';
+}
+const { section = 'home' } = Astro.props;
+
+// Section counts per published chapter + total, for the reading-progress bar.
+const chapters = await getChapters();
+const sectionCounts = [];
+for (const c of chapters) {
+  sectionCounts.push({ slug: c.id, sections: (await getSections(c)).length });
+}
+const totalChapters = chapters.length + UPCOMING.length;
+---
+
+<header class="site-header">
+  <ReadProgress client:idle chapters={sectionCounts} total={totalChapters} />
+
+  <div class="site-header__bar">
+    <Wordmark />
+
+    <nav class="site-header__links" aria-label="Secciones">
+      {
+        NAV.map((item) => (
+          <a
+            href={item.href}
+            class="site-header__link"
+            aria-current={section === item.href.slice(1) ? 'page' : undefined}
+            data-active={section === item.href.slice(1)}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <nav class="site-header__controls" aria-label="Preferencias">
+      <span class="site-header__rule" aria-hidden="true"></span>
+      <ThemeControls client:load />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header__bar {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-width: 0;
+    height: 60px;
+  }
+  .site-header__links {
+    display: flex;
+    align-items: stretch;
+    gap: 26px;
+    font-size: 17px;
+    margin-right: 14px;
+    white-space: nowrap;
+  }
+  .site-header__link {
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .site-header__link:hover {
+    color: var(--green);
+  }
+  .site-header__link[data-active='true'] {
+    color: var(--green);
+    box-shadow: inset 0 -2px 0 var(--green);
+  }
+  .site-header__controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 60px;
+  }
+  .site-header__rule {
+    width: 1px;
+    height: 20px;
+    background: var(--rule);
+    margin-right: 6px;
+  }
+
+  @media (max-width: 619px) {
+    .site-header__bar {
+      padding: 0 18px;
+      height: auto;
+      min-height: 54px;
+    }
+    .site-header__rule {
+      display: none;
+    }
+    /* Nav links drop to their own full-width row under the wordmark. */
+    .site-header__links {
+      order: 3;
+      width: 100%;
+      margin-right: 0;
+      gap: 22px;
+      height: 48px;
+      border-top: 1px solid var(--rule);
+      justify-content: space-between;
+      font-size: 16px;
+    }
+    .site-header__link {
+      flex: 1 1 0;
+    }
+    .site-header__controls {
+      height: 54px;
+    }
+  }
+</style>

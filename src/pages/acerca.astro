@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqList from '@/components/react/FaqList.tsx';
+import { FAQS } from '@/lib/config';
+---
+
+<BaseLayout section="acerca" title="Acerca de">
+  <main class="about">
+    <p class="kicker">Acerca de</p>
+    <h1>Un manual de estudio, abierto y sin vueltas.</h1>
+    <p class="about__lede">
+      Material de preparación para el examen teórico de conducir en Costa Rica.
+      Sin cuentas, sin anuncios y sin costo.
+    </p>
+
+    <FaqList client:visible faqs={FAQS} />
+  </main>
+</BaseLayout>
+
+<style>
+  .about {
+    max-width: var(--measure-read);
+    margin: 0 auto;
+    padding: 104px 28px 110px;
+  }
+  .about h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5.4vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    margin: 0 0 26px;
+    text-wrap: balance;
+  }
+  .kicker {
+    margin: 0 0 26px;
+  }
+  .about__lede {
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--soft);
+    margin: 0 0 64px;
+    max-width: 560px;
+    text-wrap: pretty;
+  }
+
+  /* FaqList island */
+  :global(.faq__item) {
+    border-top: 1px solid var(--rule);
+  }
+  :global(.faq__q) {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 26px 4px;
+  }
+  :global(.faq__q:hover) {
+    color: var(--green);
+  }
+  :global(.faq__q-text) {
+    flex: 1;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  :global(.faq__icon) {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  :global(.faq__icon-h) {
+    position: absolute;
+    top: 6.7px;
+    left: 0;
+    width: 15px;
+    height: 1.6px;
+    background: var(--mute);
+    transition: background 0.2s ease;
+  }
+  :global(.faq__icon-v) {
+    position: absolute;
+    top: 0;
+    left: 6.7px;
+    width: 1.6px;
+    height: 15px;
+    background: var(--mute);
+    transform: rotate(0deg) scaleY(1);
+    transition:
+      transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background 0.2s ease;
+  }
+  :global(.faq__icon[data-open='true'] .faq__icon-h),
+  :global(.faq__icon[data-open='true'] .faq__icon-v) {
+    background: var(--green);
+  }
+  :global(.faq__icon[data-open='true'] .faq__icon-v) {
+    transform: rotate(90deg) scaleY(0);
+  }
+  :global(.faq__a) {
+    padding: 0 4px 30px;
+    max-width: 600px;
+    animation: riseIn 0.2s ease both;
+  }
+  :global(.faq__a p) {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--body);
+    margin: 0 0 18px;
+    text-wrap: pretty;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ChapterReader from '@/components/react/ChapterReader.tsx';
+import * as mdxComponents from '@/components/mdx';
+import { getChapters, getSections } from '@/lib/study';
+import { questionsFor } from '@/questions';
+import '@/styles/chapter.css';
+
+export async function getStaticPaths() {
+  const chapters = await getChapters();
+  return chapters.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: chapters[i - 1] ?? null,
+      next: chapters[i + 1] ?? null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const sections = await getSections(entry);
+const questionCount = questionsFor(entry.id).length;
+
+const toNav = (c: typeof prev) =>
+  c ? { slug: c.id, num: c.data.num, title: c.data.title } : null;
+---
+
+<BaseLayout section="capitulos" title={entry.data.title}>
+  <main>
+    <ChapterReader
+      client:load
+      slug={entry.id}
+      num={entry.data.num}
+      title={entry.data.title}
+      blurb={entry.data.blurb}
+      sections={sections}
+      questionCount={questionCount}
+      prev={toNav(prev)}
+      next={toNav(next)}
+      proseId="chapter-prose"
+    />
+    {/* Server-rendered prose. Relocated into the reader on mount; readable as-is
+        without JavaScript. */}
+    <div id="chapter-prose" class="chapter-prose-src">
+      <Content components={mdxComponents} />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  /* Before hydration the prose sits below the reader; give it the reading
+     column so the no-JS view is comfortable. */
+  .chapter-prose-src {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 40px 28px 80px;
+  }
+</style>

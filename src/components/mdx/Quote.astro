@@ -1,0 +1,22 @@
+---
+/**
+ * Quote — a pull-quote (e.g. the exact wording of a legal definition). Hidden
+ * in "Resumen" mode, like figures.
+ */
+---
+
+<blockquote class="chapter-quote" data-quote><slot /></blockquote>
+
+<style>
+  .chapter-quote {
+    margin: 36px 0;
+    padding: 2px 0 2px 26px;
+    border-left: 2px solid var(--green);
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+</style>

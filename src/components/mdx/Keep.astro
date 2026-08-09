@@ -1,0 +1,14 @@
+---
+/**
+ * Keep — marks an inline fragment as *essential*.
+ *
+ * In "Resumen" (summary) mode the chapter reader redacts and removes every
+ * fragment that is NOT wrapped in <Keep>, then reflows what remains. Wrap the
+ * sentence(s) that must survive the summary:
+ *
+ *   <Keep>Conducir es manejar un vehículo por la vía pública…</Keep> El resto
+ *   del párrafo es contexto y desaparece en el resumen.
+ */
+---
+
+<span data-keep><slot /></span>

@@ -1,0 +1,89 @@
+---
+// Self-hosted fonts (Fontsource). Bundled + fingerprinted at build; no external
+// request. Serif is a variable font with the optical-size (opsz) axis.
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { STORAGE, SITE } from '@/lib/config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Which nav item to highlight, and header layout hints. */
+  section?: 'home' | 'capitulos' | 'practica' | 'acerca';
+}
+
+const {
+  title,
+  description = 'Material de preparación para el examen teórico de conducir en Costa Rica. Sin cuentas, sin anuncios y sin costo.',
+  section = 'home',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    {/* Resolve theme + motion BEFORE first paint to avoid a flash. */}
+    <script is:inline define:vars={{ prefsKey: STORAGE.prefs }}>
+      (function () {
+        try {
+          var reduced =
+            window.matchMedia &&
+            matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var prefs = { theme: null, motion: !reduced, sound: false };
+          var raw = localStorage.getItem(prefsKey);
+          if (raw) {
+            var saved = JSON.parse(raw);
+            for (var k in saved) prefs[k] = saved[k];
+          }
+          if (!prefs.theme) {
+            prefs.theme =
+              window.matchMedia &&
+              matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          }
+          var root = document.documentElement;
+          root.setAttribute('data-theme', prefs.theme);
+          root.setAttribute('data-motion', prefs.motion ? 'on' : 'off');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <Header section={section} />
+      <slot />
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style>
+  .app {
+    min-height: 100vh;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+  }
+  .app > :global(main) {
+    flex: 1;
+  }
+</style>

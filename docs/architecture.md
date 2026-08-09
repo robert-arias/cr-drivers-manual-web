@@ -1,0 +1,202 @@
+# Architecture
+
+This document explains how the app is built and the reasoning behind the main
+decisions. For authoring content see
+[content-authoring.md](content-authoring.md); for colours and fonts see
+[theming.md](theming.md).
+
+## Philosophy
+
+The site is **content-first**. The valuable, durable part is the manual text and
+the questions; the app around it is an enhancement. That leads to three
+principles:
+
+1. **Ship HTML, not an app.** Every page is prerendered to static HTML at build
+   time (SSG). It reads and ranks well, loads instantly, and works with
+   JavaScript disabled.
+2. **Add interactivity as islands.** Only the genuinely interactive pieces are
+   React components hydrated in the browser. The rest is plain HTML/CSS with no
+   JavaScript.
+3. **No backend.** There is no server or database. User state lives in
+   `localStorage`. The build output is a folder of static files.
+
+## Rendering model
+
+Astro renders each page to static HTML. Within a page you can drop in a
+component from a UI framework (here, React) and mark it with a `client:*`
+directive; Astro ships just that component's JavaScript and **hydrates** it in
+the browser. Everything else stays static. These hydrated components are called
+*islands*.
+
+| Area | How it renders |
+| --- | --- |
+| Home, chapter index, About | Static HTML (Astro) |
+| Chapter **prose** | Static HTML, generated from MDX at build time |
+| Header theme/motion/sound toggles | React island (`client:load`) |
+| Reading-progress bar, status badges, CTAs | Small React islands (`client:idle` / `client:visible`) |
+| Chapter reader chrome (pager, summary, mark-as-read) | React island driving the static prose |
+| Practice builder | React island (`client:load`) |
+| Quiz + results | React island (`client:only="react"`) |
+
+The `client:*` directive controls *when* an island hydrates:
+
+- `client:load` — immediately (header controls, practice builder).
+- `client:idle` / `client:visible` — when the browser is idle or the element
+  scrolls into view (progress badges — they aren't urgent).
+- `client:only="react"` — never server-rendered, only rendered in the browser.
+  Used for the quiz, whose entire state comes from the URL / `sessionStorage`,
+  so there is nothing meaningful to prerender.
+
+## Routing
+
+File-based, under `src/pages/`:
+
+| Route | File | Notes |
+| --- | --- | --- |
+| `/` | `index.astro` | Home / track selection |
+| `/capitulos` | `capitulos/index.astro` | Chapter list |
+| `/capitulos/<slug>` | `capitulos/[slug].astro` | One page per chapter, via `getStaticPaths()` |
+| `/acerca` | `acerca.astro` | About + FAQ |
+| `/practica` | `practica/index.astro` | Practice builder |
+| `/practica/examen` | `practica/examen.astro` | Quiz + results |
+
+## Content pipeline
+
+```
+src/content/chapters/*.mdx  ──(glob loader)──►  chapters collection
+        │                                              │
+        │ ## H2 headings                               │ frontmatter: num, title, blurb, order
+        ▼                                              ▼
+rehype-sectionize.mjs                          src/lib/study.ts helpers
+   wraps each section in                        getChapters / getSections /
+   <section data-section>                       getChapterNav / buildManifest
+        │                                              │
+        ▼                                              ▼
+   rendered prose (HTML)                         data for islands (props)
+
+src/questions/<slug>.ts  ──►  src/questions/index.ts (QUESTIONS registry)
+```
+
+Key pieces:
+
+- **Content collection** — `src/content.config.ts` defines the `chapters`
+  collection with a Zod schema (`num`, `title`, `blurb`, `order`, `draft`). The
+  entry `id` is the file name (e.g. `01-que-es-conducir`), which is also the URL
+  slug and the key linking to that chapter's questions.
+- **`rehype-sectionize.mjs`** — a small custom rehype plugin (wired in
+  `astro.config.mjs`) that groups each `## H2` and the content beneath it into a
+  `<section data-section data-title="…">`. This is what lets the reader page
+  through sections and build its outline, while the raw MDX stays simple to
+  author.
+- **MDX components** — `src/components/mdx/` provides `<Keep>`, `<Figure>`, and
+  `<Quote>`, passed to `<Content components={…} />` in the chapter page so
+  authors can use them without imports. `<Keep>` marks the text that survives
+  summary mode.
+- **Questions** — plain typed data in `src/questions/<slug>.ts`, aggregated by
+  `src/questions/index.ts` into a `slug → Question[]` map. Kept separate from
+  prose so contributors can edit either independently.
+- **The manifest** — `buildManifest()` in `src/lib/study.ts` assembles a
+  `StudyManifest` (chapters with their section titles + questions) that the
+  quiz/practice islands receive as props. It's built at page-render time and
+  serialised into the island's props, so the quiz needs no network request.
+
+## The chapter reader
+
+`ChapterReader.tsx` is the most involved island because it has to be interactive
+**and** keep the prose as static, SEO-friendly HTML. The approach:
+
+1. The chapter page renders the MDX prose into a plain `<div id="chapter-prose">`
+   as a sibling of the reader island. Without JavaScript, the whole chapter is
+   readable top to bottom.
+2. On mount, the reader **relocates** that prose element into its own article
+   column (`appendChild`). React never renders the prose into its virtual DOM —
+   it only manipulates it imperatively — so React re-renders can't clobber it.
+3. The reader then owns navigation: it shows one `[data-section]` at a time,
+   builds the outline and the overview (section teasers are read from the first
+   paragraph of each section in the DOM), tracks which sections are seen, and
+   renders the prev/next pager and the end-of-chapter quiz call-to-action.
+
+This "server-rendered content + React chrome that drives it" pattern is the
+crux of getting both SSG content and app-like interactivity.
+
+### Summary ("Resumen") mode
+
+`src/lib/summary-controller.ts` animates a section into its summary. Text
+wrapped in `<Keep>` is *essential*; everything else in a paragraph or list item
+is *droppable*. Entering summary runs three beats — **redact** (droppable
+fragments become black boxes, staggered), **erase** (they fade), **drop** (they
+collapse and the surviving lines fall into place via a FLIP animation). Figures
+and quotes are hidden wholesale. It's pure DOM/WAAPI work because it operates on
+the prose React doesn't own, and it respects the motion preference (instant when
+motion is off).
+
+## The quiz engine
+
+`QuizApp.tsx` handles the quiz flow and the results screen (one island, view
+state). A session is described by a `QuizConfig` (`src/lib/quiz.ts`):
+
+- **Direct sets** come from the URL: `?set=all` (mixed exam) or
+  `?set=<chapterSlug>` (one chapter). Resolved from the manifest, timer off.
+- **Custom sets** are built by the practice page, which writes a `QuizConfig`
+  (chosen chapters/difficulties, shuffled pool, timer mode) to `sessionStorage`
+  and navigates to `/practica/examen`.
+- **Source links** — after answering, "Fuente" resolves the question's `src`
+  (a section title) back to its chapter via the manifest and links to
+  `/capitulos/<slug>?sec=…&from=quiz`. The current quiz state is saved to
+  `sessionStorage` first, and the chapter shows a "Volver a la práctica" banner
+  that restores it (`?resume=1`).
+
+Correct answers trigger a particle burst and a colour sweep (motion permitting);
+`race` mode counts down 30s per question. Keyboard: `1–4` to answer, `Enter` to
+advance.
+
+## State & persistence
+
+Two independent slices of `localStorage`, both namespaced/versioned in
+`src/lib/config.ts`:
+
+- **Preferences** (`src/lib/prefs.ts`) — `theme`, `motion`, `sound`. To avoid a
+  flash of the wrong theme, an inline script in `BaseLayout.astro` reads these
+  and sets `data-theme` / `data-motion` on `<html>` **before first paint**. The
+  `ThemeControls` island then keeps them in sync.
+- **Progress** (`src/lib/progress.ts`) — which sections have been seen per
+  chapter, and the latest score per quiz set. Writes dispatch a `cr:progress`
+  event (and listen for cross-tab `storage` events) so any island on the page —
+  the header progress bar, chapter badges, the reader — updates live.
+
+## Theming & fonts
+
+All colours are CSS custom properties in `src/styles/theme.css` (a light `:root`
+block and a dark `[data-theme='dark']` block); components never hard-code a hex.
+Fonts are self-hosted via Fontsource and imported in `BaseLayout.astro`. Details
+in [theming.md](theming.md).
+
+## Directory map
+
+```
+src/
+├─ content/chapters/*.mdx    # chapter prose (SSG)
+├─ questions/*.ts            # questions per chapter + index.ts registry
+├─ content.config.ts         # chapters collection schema
+├─ components/
+│  ├─ Header/Footer/Wordmark.astro
+│  ├─ mdx/                    # <Keep> <Figure> <Quote> for MDX
+│  └─ react/                  # islands (.tsx)
+├─ layouts/BaseLayout.astro   # <html> shell, fonts, no-flash theme init
+├─ lib/                       # framework-agnostic logic
+│  ├─ config.ts               # site text, nav, FAQs, upcoming chapters, storage keys
+│  ├─ study.ts                # collection → chapter/quiz data + manifest
+│  ├─ progress.ts prefs.ts sound.ts
+│  ├─ quiz.ts                 # set-building, source resolution, timer helpers
+│  ├─ summary-controller.ts   # Resumen animation
+│  └─ rehype-sectionize.mjs   # H2 → <section> build step
+├─ pages/                     # routes
+└─ styles/                    # theme.css + global.css + per-area CSS
+```
+
+## Build & deploy
+
+`npm run build` emits a static site to `dist/`. There is no adapter and no
+server runtime — deploy `dist/` to any static host. Set `site` in
+`astro.config.mjs` to the production URL first; it feeds the sitemap and
+canonical URLs.
