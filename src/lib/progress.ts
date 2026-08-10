@@ -56,6 +56,19 @@ export function seenCount(p: Progress, slug: string): number {
   return m ? Object.keys(m).length : 0;
 }
 
+/** Whether every section of a chapter has been seen (a chapter counts as read). */
+export function isChapterRead(p: Progress, slug: string, sectionCount: number): boolean {
+  return sectionCount > 0 && seenCount(p, slug) >= sectionCount;
+}
+
+/** How many of the given chapters are fully read. */
+export function chaptersRead(
+  p: Progress,
+  chapters: ReadonlyArray<{ slug: string; sectionCount: number }>,
+): number {
+  return chapters.filter((c) => isChapterRead(p, c.slug, c.sectionCount)).length;
+}
+
 export function isSectionSeen(p: Progress, slug: string, i: number): boolean {
   return !!p.seen[slug]?.[i];
 }
