@@ -1,0 +1,93 @@
+{
+  "chapter": "01-que-es-conducir",
+  "questions": [
+    {
+      "id": "01-01",
+      "q": "Según la definición oficial, ¿qué significa conducir?",
+      "options": [
+        { "id": "a", "text": "Operar correctamente los mandos de un vehículo motorizado." },
+        {
+          "id": "b",
+          "text": "Manejar un vehículo por la vía pública reconociendo la seguridad vial como lo primero y más importante."
+        },
+        {
+          "id": "c",
+          "text": "Trasladarse de un punto a otro respetando los límites de velocidad."
+        },
+        { "id": "d", "text": "Tener licencia vigente y el vehículo al día." }
+      ],
+      "answer": "b",
+      "why": "La definición no se limita a la destreza técnica: incorpora expresamente el valor de la seguridad vial como prioridad para todas las personas que circulan por el sistema vial.",
+      "src": "Conducir es convivir",
+      "d": 1
+    },
+    {
+      "id": "01-02",
+      "q": "¿Quiénes forman parte del sistema vial costarricense?",
+      "options": [
+        { "id": "a", "text": "Únicamente los vehículos automotores matriculados." },
+        { "id": "b", "text": "Los vehículos automotores y las bicicletas." },
+        {
+          "id": "c",
+          "text": "Todos los usuarios de la vía, incluidos peatones, ciclistas, motociclistas, transporte de carga, emergencias y el tren."
+        },
+        { "id": "d", "text": "Los conductores con licencia vigente." }
+      ],
+      "answer": "c",
+      "why": "La vía es un espacio compartido. El sistema vial incluye a todos sus usuarios, tengan o no vehículo, y todos tienen derechos y deberes dentro de él.",
+      "src": "La vía como espacio compartido",
+      "d": 1
+    },
+    {
+      "id": "01-03",
+      "q": "Un peatón cruza fuera del paso peatonal frente a su vehículo. ¿Cuál es la actitud correcta?",
+      "options": [
+        { "id": "a", "text": "Mantener la velocidad: la falta es del peatón." },
+        { "id": "b", "text": "Pitar para que se apure y continuar." },
+        {
+          "id": "c",
+          "text": "Reducir y ceder el paso, priorizando la vida por encima de quién tiene la razón."
+        },
+        { "id": "d", "text": "Acelerar para pasar antes de que llegue." }
+      ],
+      "answer": "c",
+      "why": "El error de otro usuario nunca justifica ponerlo en riesgo. El marco de tolerancia y respeto hacia la vida obliga a evitar el siniestro aunque la infracción no sea propia.",
+      "src": "Derechos y deberes",
+      "d": 2
+    },
+    {
+      "id": "01-04",
+      "q": "¿Cuál es la causa principal de los siniestros de tránsito?",
+      "options": [
+        { "id": "a", "text": "Las fallas mecánicas de los vehículos." },
+        { "id": "b", "text": "El mal estado de la infraestructura vial." },
+        { "id": "c", "text": "Las condiciones climáticas adversas." },
+        { "id": "d", "text": "Las decisiones y conductas de las personas al conducir." }
+      ],
+      "answer": "d",
+      "why": "El factor humano —velocidad inadecuada, distracción, alcohol, fatiga e imprudencia— explica la gran mayoría de los casos. Es también el factor sobre el que el conductor tiene control directo.",
+      "src": "El factor humano",
+      "d": 2
+    },
+    {
+      "id": "01-05",
+      "q": "Va con retraso a una cita importante. ¿Qué establece el criterio normativo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se puede exceder moderadamente la velocidad si la vía está despejada."
+        },
+        {
+          "id": "b",
+          "text": "La seguridad vial es lo primero y lo más importante, sin excepción."
+        },
+        { "id": "c", "text": "Se puede usar el carril de emergencia si hay presa." },
+        { "id": "d", "text": "La urgencia justifica adelantar en zonas de línea continua." }
+      ],
+      "answer": "b",
+      "why": "Ninguna urgencia personal modifica la jerarquía: la seguridad vial se mantiene por encima de la puntualidad o la conveniencia.",
+      "src": "La seguridad vial es lo primero",
+      "d": 3
+    }
+  ]
+}

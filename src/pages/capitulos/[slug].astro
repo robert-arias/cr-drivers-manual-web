@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const sections = await getSections(entry);
-const questionCount = questionsFor(entry.id).length;
+const questionCount = (await questionsFor(entry.id)).length;
 
 const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.data.title } : null);
 ---

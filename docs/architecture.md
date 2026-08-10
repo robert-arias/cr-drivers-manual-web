@@ -74,15 +74,18 @@ rehype-sectionize.mjs                          src/lib/study.ts helpers
         ▼                                              ▼
    rendered prose (HTML)                         data for islands (props)
 
-src/questions/<slug>.ts  ──►  src/questions/index.ts (QUESTIONS registry)
+src/content/questions/*.json ──(glob loader)──►  questions collection
+                                                       │
+                                                       ▼
+                                    src/questions/index.ts (questionsFor adapter)
 ```
 
 Key pieces:
 
-- **Content collection** — `src/content.config.ts` defines the `chapters`
-  collection with a Zod schema (`num`, `title`, `blurb`, `order`, `draft`). The
-  entry `id` is the file name (e.g. `01-que-es-conducir`), which is also the URL
-  slug and the key linking to that chapter's questions.
+- **Content collections** — `src/content.config.ts` defines two. `chapters`
+  (a Zod schema over `num`, `title`, `blurb`, `order`, `draft`) whose entry `id`
+  is the file name (e.g. `01-que-es-conducir`) — also the URL slug and the key
+  linking to that chapter's questions — and `questions` (see below).
 - **`rehype-sectionize.mjs`** — a small custom rehype plugin (wired in
   `astro.config.mjs`) that groups each `## H2` and the content beneath it into a
   `<section data-section data-title="…">`. This is what lets the reader page
@@ -92,9 +95,16 @@ Key pieces:
   `<Quote>`, passed to `<Content components={…} />` in the chapter page so
   authors can use them without imports. `<Keep>` marks the text that survives
   summary mode.
-- **Questions** — plain typed data in `src/questions/<slug>.ts`, aggregated by
-  `src/questions/index.ts` into a `slug → Question[]` map. Kept separate from
-  prose so contributors can edit either independently.
+- **Questions** — a JSON data collection: one `src/content/questions/<slug>.json`
+  per chapter, shaped `{ chapter, questions[] }` and validated by a Zod schema in
+  `content.config.ts`, so a malformed question (duplicate option id, an `answer`
+  matching no option, a missing field) fails the build. Each question carries a
+  stable `id`, `options` with their own ids, and `answer` as an **option id**
+  (not a position, so display order can shuffle safely). `src/questions/index.ts`
+  is the sole adapter — `questionsFor(slug)` loads the collection and returns
+  that chapter's `Question[]`; it's the one place that knows where questions come
+  from, so moving them behind an API or database later touches only it. Kept
+  separate from prose so contributors can edit either independently.
 - **The manifest** — `buildManifest()` in `src/lib/study.ts` assembles a
   `StudyManifest` (chapters with their section titles + questions) that the
   quiz/practice islands receive as props. It's built at page-render time and
@@ -175,9 +185,11 @@ in [theming.md](theming.md).
 
 ```
 src/
-├─ content/chapters/*.mdx    # chapter prose (SSG)
-├─ questions/*.ts            # questions per chapter + index.ts registry
-├─ content.config.ts         # chapters collection schema
+├─ content/
+│  ├─ chapters/*.mdx          # chapter prose (SSG)
+│  └─ questions/*.json        # questions per chapter (JSON data collection)
+├─ content.config.ts          # chapters + questions collection schemas
+├─ questions/index.ts         # questionsFor adapter (collection → Question[])
 ├─ components/
 │  ├─ Header/Footer/Wordmark.astro
 │  ├─ mdx/                    # <Keep> <Figure> <Quote> for MDX

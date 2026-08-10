@@ -1,16 +1,36 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { QUESTIONS } from './index';
 
 /**
- * Guards the by-convention coupling between practice questions and prose: every
- * `question.src` must string-match a `## H2` section heading in that chapter's
- * MDX, so the "Fuente" deep link resolves. This catches a renamed/removed
- * heading at test time instead of as a dead link at runtime.
+ * Guards the by-convention coupling between practice questions and prose that
+ * the collection schema itself can't express (it validates one entry at a time,
+ * so it can't cross-reference the chapter MDX):
+ *
+ *  - every `question.src` must string-match a `## H2` heading in that chapter's
+ *    MDX, so the "Fuente" deep link resolves;
+ *  - every question's `chapter` must match the file it lives in.
+ *
+ * The per-question invariants (unique option ids, answer resolves to an option)
+ * live in the zod schema in src/content.config.ts and fail the build directly.
  */
 
+const questionsDir = fileURLToPath(new URL('../content/questions', import.meta.url));
 const chaptersDir = fileURLToPath(new URL('../content/chapters', import.meta.url));
+
+interface Q {
+  id: string;
+  src: string;
+}
+interface ChapterFile {
+  chapter: string;
+  questions: Q[];
+}
+
+/** Load one chapter's question file `{ chapter, questions[] }`. */
+function loadFile(file: string): ChapterFile {
+  return JSON.parse(readFileSync(`${questionsDir}/${file}`, 'utf8')) as ChapterFile;
+}
 
 /** Raw `## ` headings (not `###`), trimmed — mirrors the section titles. */
 function sectionTitles(slug: string): string[] {
@@ -22,19 +42,27 @@ function sectionTitles(slug: string): string[] {
     .filter((t): t is string => Boolean(t));
 }
 
-describe('question ↔ chapter-heading coupling', () => {
-  const slugs = Object.keys(QUESTIONS);
+const files = readdirSync(questionsDir).filter((f) => f.endsWith('.json'));
 
-  it('registers at least one chapter', () => {
-    expect(slugs.length).toBeGreaterThan(0);
+describe('question ↔ chapter-heading coupling', () => {
+  it('ships at least one question file', () => {
+    expect(files.length).toBeGreaterThan(0);
   });
 
-  it.each(slugs)('%s: every question.src matches a section heading', (slug) => {
+  it.each(files)('%s: chapter field matches the file name', (file) => {
+    const slug = file.replace(/\.json$/, '');
+    expect(loadFile(file).chapter).toBe(slug);
+  });
+
+  it.each(files)('%s: every question.src matches a section heading', (file) => {
+    const slug = file.replace(/\.json$/, '');
     const headings = sectionTitles(slug);
     expect(headings.length, `no MDX/headings found for ${slug}`).toBeGreaterThan(0);
 
-    const orphans = QUESTIONS[slug].map((q) => q.src).filter((src) => !headings.includes(src));
+    const orphans = loadFile(file)
+      .questions.filter((q) => !headings.includes(q.src))
+      .map((q) => `${q.id}: ${q.src}`);
 
-    expect(orphans, `unmatched question.src in ${slug}: ${orphans.join(' | ')}`).toEqual([]);
+    expect(orphans, `unmatched question.src in ${slug}`).toEqual([]);
   });
 });

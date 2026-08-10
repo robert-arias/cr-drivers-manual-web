@@ -1,20 +1,23 @@
+import { getCollection } from 'astro:content';
 import type { Question } from '@/lib/types';
-import c01 from './01-que-es-conducir';
-import c02 from './02-sistema-vial-usuarios';
-import c03 from './03-senales-verticales';
 
 /**
- * Practice questions keyed by chapter slug (the MDX file name). To add
- * questions for a new chapter, create `./<slug>.ts` exporting a Question[] and
- * register it here.
+ * Content adapter — the ONE place that knows where questions come from.
+ *
+ * Today they are a JSON data collection (`src/content/questions/*.json`, itself
+ * synced from the standalone content repo). When a Rust API or database backs
+ * the content later, only this file changes; every caller keeps using
+ * `questionsFor`. `getCollection` is memoised per build, so calling this once
+ * per chapter is cheap.
  */
-export const QUESTIONS: Record<string, Question[]> = {
-  '01-que-es-conducir': c01,
-  '02-sistema-vial-usuarios': c02,
-  '03-senales-verticales': c03,
-};
-
-/** Questions for a chapter slug (empty array if none registered). */
-export function questionsFor(slug: string): Question[] {
-  return QUESTIONS[slug] ?? [];
+export async function questionsFor(slug: string): Promise<Question[]> {
+  const all = await getCollection('questions');
+  return all
+    .filter((entry) => entry.data.chapter === slug)
+    .flatMap((entry) =>
+      // Stamp the file-level chapter FK onto each question so the runtime shape
+      // (and any future DB import) carries it per-row.
+      entry.data.questions.map((q) => ({ ...q, chapter: entry.data.chapter }) as Question),
+    )
+    .sort((a, b) => a.id.localeCompare(b.id));
 }

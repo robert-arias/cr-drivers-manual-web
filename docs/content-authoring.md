@@ -4,7 +4,7 @@ You can add or edit chapters and questions **without touching any app code**.
 Everything lives in two folders:
 
 - `src/content/chapters/` — the prose, in MDX
-- `src/questions/` — the practice questions, in TypeScript
+- `src/content/questions/` — the practice questions, in JSON
 
 A chapter is **two files that share a slug**. The slug is the chapter's URL
 (`/capitulos/<slug>`) and the key that links the prose to its questions. Use a
@@ -64,55 +64,58 @@ These are available in every chapter file automatically (no import):
 of the section. Keep punctuation with the fragment (e.g. `…prohibición<Keep>.</Keep>`)
 so the summary reads cleanly.
 
-## 2. The questions — `src/questions/<slug>.ts`
+## 2. The questions — `src/content/questions/<slug>.json`
 
-```ts
-import type { Question } from '@/lib/types';
+One JSON file per chapter, named with the same slug. It's an object with the
+chapter slug and an array of questions:
 
-const questions: Question[] = [
-  {
-    q: '¿Texto de la pregunta?',
-    options: [
-      'Opción A',
-      'Opción B',
-      'Opción C',
-      'Opción D',
-    ],
-    answer: 1,                 // zero-based index of the correct option (here: B)
-    why: 'Explicación que se muestra después de responder.',
-    src: 'Primera sección',    // MUST match a `## H2` title in the chapter MDX
-    d: 2,                      // difficulty: 1 Fácil · 2 Media · 3 Difícil
-  },
-  // …more questions
-];
-
-export default questions;
+```json
+{
+  "chapter": "04-senales-horizontales",
+  "questions": [
+    {
+      "id": "04-01",
+      "q": "¿Texto de la pregunta?",
+      "options": [
+        { "id": "a", "text": "Opción A" },
+        { "id": "b", "text": "Opción B" },
+        { "id": "c", "text": "Opción C" },
+        { "id": "d", "text": "Opción D" }
+      ],
+      "answer": "b",
+      "why": "Explicación que se muestra después de responder.",
+      "src": "Primera sección",
+      "d": 2
+    }
+  ]
+}
 ```
 
 ### Rules
 
-- `answer` is a **zero-based** index into `options`.
-- `src` **must exactly match a section heading** (`## H2`) in the chapter's MDX.
-  It's what powers the "Fuente" link that jumps the reader to the right section,
-  so a typo breaks that link.
-- `d` (difficulty) is optional and defaults to `2` (Media). It drives the
-  practice builder's difficulty filter.
+- **`chapter`** must equal the file name (the chapter's slug).
+- **`id`** — a stable, unique identifier per question. Convention:
+  `<chapter-number>-<NN>` (e.g. `04-01`). **Never renumber or reuse an id** once
+  it's published: saved progress and future analytics reference it.
+- **`options`** — each has its own `id` (unique within the question) and `text`.
+  The id travels with the option, so the display order can be shuffled without
+  affecting grading. Allow 2–6 options.
+- **`answer`** is the **`id` of the correct option** — not a position. (`"b"`
+  above, regardless of where option B is listed.)
+- **`src`** must **exactly match a section heading** (`## H2`) in the chapter's
+  MDX, accents included. It powers the "Fuente" link that jumps the reader to the
+  right section, so a typo breaks that link.
+- **`d`** (difficulty) is optional, defaults to `2`: `1` Fácil · `2` Media ·
+  `3` Difícil. It drives the practice builder's difficulty filter.
+- **`tags`** (optional) — free-form labels reserved for later analytics. Omit for
+  now.
 
-## 3. Register the questions
+## 3. That's it — no registration
 
-Add the new file to `src/questions/index.ts`:
-
-```ts
-import c04 from './04-senales-horizontales';
-
-export const QUESTIONS: Record<string, Question[]> = {
-  // …existing entries
-  '04-senales-horizontales': c04,
-};
-```
-
-That's the only wiring needed. The chapter now appears in the index, the reader,
-the per-chapter practice, and the mixed exam automatically.
+The questions collection auto-discovers every `src/content/questions/*.json`
+file, so there's nothing to wire up. Name the file `<slug>.json`, set `chapter`
+to the matching slug, and the questions appear in the per-chapter practice and
+the mixed exam automatically.
 
 ## Announcing a chapter before it exists
 
@@ -130,10 +133,15 @@ Remove it from `UPCOMING` once the real MDX + questions files exist.
 ## Before you commit
 
 ```bash
-npm run check   # type-checks your questions file and the schema
+npm run check   # validates every question against the collection schema
 npm run build   # confirms the MDX renders and sections resolve
+npm test        # checks each question's `src` matches a section heading
 ```
 
-If `src` in a question doesn't match any section heading, the "Fuente" link for
-that question won't resolve — double-check the exact heading text (accents
-included).
+`npm run check` runs the questions schema over every file, so a malformed
+question — a duplicate option id, an `answer` that matches no option, a missing
+field — fails here instead of shipping. The `src` ↔ heading coupling can't be
+expressed in the schema (it crosses into the MDX), so the `content-integrity`
+test guards it: if `src` doesn't match any section heading, `npm test` fails and
+names the offending question. Double-check the exact heading text, accents
+included.

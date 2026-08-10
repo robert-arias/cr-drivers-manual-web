@@ -63,6 +63,11 @@ export function buildPool(
     .flatMap((c) => c.questions.filter((q) => diffs.includes(q.d ?? 2)));
 }
 
+/** The correct option's display text (empty string if it can't be resolved). */
+export function correctText(q: Question): string {
+  return q.options.find((o) => o.id === q.answer)?.text ?? '';
+}
+
 /** Fisher–Yates shuffle (returns a new array). */
 export function shuffle<T>(items: T[]): T[] {
   const a = items.slice();

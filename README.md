@@ -66,7 +66,7 @@ Corrections, new questions, new chapters, and translations are all welcome.
 
 The most common contribution is **content**. A chapter is two files that share a
 slug: the prose (`src/content/chapters/<slug>.mdx`) and its questions
-(`src/questions/<slug>.ts`). The full step-by-step is in
+(`src/content/questions/<slug>.json`). The full step-by-step is in
 [`docs/content-authoring.md`](docs/content-authoring.md) — you don't need to
 touch any of the app code to add a chapter.
 

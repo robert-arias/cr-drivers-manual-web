@@ -48,7 +48,7 @@ export async function getChapterNav(): Promise<ChapterNav[]> {
       blurb: entry.data.blurb,
       order: entry.data.order,
       sectionCount: sections.length,
-      questionCount: questionsFor(entry.id).length,
+      questionCount: (await questionsFor(entry.id)).length,
     });
   }
   return nav;
@@ -84,7 +84,7 @@ export async function buildManifest(): Promise<StudyManifest> {
       num: entry.data.num,
       title: entry.data.title,
       sections: sections.map((s) => s.title),
-      questions: questionsFor(entry.id),
+      questions: await questionsFor(entry.id),
     });
   }
   return { chapters: manifestChapters, law: SITE.law };

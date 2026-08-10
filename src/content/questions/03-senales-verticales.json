@@ -1,0 +1,78 @@
+{
+  "chapter": "03-senales-verticales",
+  "questions": [
+    {
+      "id": "03-01",
+      "q": "¿Qué forma y color identifican a una señal preventiva?",
+      "options": [
+        { "id": "a", "text": "Círculo blanco con orla roja." },
+        { "id": "b", "text": "Rombo amarillo con símbolo negro." },
+        { "id": "c", "text": "Rectángulo verde con texto blanco." },
+        { "id": "d", "text": "Triángulo invertido con orla roja." }
+      ],
+      "answer": "b",
+      "why": "El rombo amarillo con símbolo negro es la familia preventiva: advierte de una condición del camino que exige precaución, sin prohibir maniobras.",
+      "src": "Señales preventivas",
+      "d": 1
+    },
+    {
+      "id": "03-02",
+      "q": "¿Cuál de estas señales es reglamentaria?",
+      "options": [
+        { "id": "a", "text": "Curva peligrosa a la derecha." },
+        { "id": "b", "text": "Zona escolar." },
+        { "id": "c", "text": "Prohibido adelantar." },
+        { "id": "d", "text": "Hospital a 500 metros." }
+      ],
+      "answer": "c",
+      "why": "Las reglamentarias imponen obligaciones o prohibiciones y su incumplimiento es sancionable. Las otras tres advierten o informan.",
+      "src": "Señales reglamentarias",
+      "d": 2
+    },
+    {
+      "id": "03-03",
+      "q": "La señal de ALTO tiene forma octogonal. ¿Por qué esa forma es única?",
+      "options": [
+        { "id": "a", "text": "Por razones estéticas del manual de señalización." },
+        {
+          "id": "b",
+          "text": "Para que sea reconocible aunque la placa esté sucia, dañada o vista de espaldas."
+        },
+        { "id": "c", "text": "Porque es la forma más económica de fabricar." },
+        { "id": "d", "text": "Para diferenciar las señales urbanas de las rurales." }
+      ],
+      "answer": "b",
+      "why": "La forma exclusiva permite identificar la señal aun sin leer el texto ni distinguir el color, lo que la vuelve legible en malas condiciones de visibilidad o conservación.",
+      "src": "Leer por forma y color",
+      "d": 3
+    },
+    {
+      "id": "03-04",
+      "q": "Una señal informativa de fondo azul indica normalmente:",
+      "options": [
+        { "id": "a", "text": "Una prohibición temporal." },
+        { "id": "b", "text": "Un destino y su distancia." },
+        { "id": "c", "text": "La presencia de un servicio, como gasolinera u hospital." },
+        { "id": "d", "text": "Una zona de obras." }
+      ],
+      "answer": "c",
+      "why": "En las informativas, el verde se reserva para destinos y distancias y el azul para servicios al usuario de la vía.",
+      "src": "Señales informativas",
+      "d": 1
+    },
+    {
+      "id": "03-05",
+      "q": "Ve una señal preventiva de curva cerrada. ¿Cuál es la conducta correcta?",
+      "options": [
+        { "id": "a", "text": "Mantener la velocidad hasta comprobar la curva." },
+        { "id": "b", "text": "Reducir la velocidad al leerla, antes de entrar en la curva." },
+        { "id": "c", "text": "Frenar dentro de la curva si es necesario." },
+        { "id": "d", "text": "Ignorarla: no impone obligación." }
+      ],
+      "answer": "b",
+      "why": "La reducción debe hacerse antes de entrar, en recta. Frenar dentro de la curva compromete la adherencia y es una causa habitual de pérdida de control.",
+      "src": "Señales preventivas",
+      "d": 3
+    }
+  ]
+}

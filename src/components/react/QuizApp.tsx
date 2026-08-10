@@ -6,6 +6,7 @@ import {
   QUIZ_CONFIG_KEY,
   QUIZ_RESUME_KEY,
   clock,
+  correctText,
   questionsForSet,
   setName,
   sourceInfo,
@@ -110,12 +111,12 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   // --- Actions --------------------------------------------------------------
   function pick(i: number) {
     if (picked !== null || !q) return;
-    const right = i === q.answer;
+    const right = q.options[i].id === q.answer;
     if (right && motionEnabled()) confetti.spawn();
     if (right) blip(660, 0.08, soundEnabled());
     else blip(320, 0.12, soundEnabled());
     setPicked(i);
-    setAnswers((a) => [...a, { q: q.q, ok: right, correct: q.options[q.answer], src: q.src }]);
+    setAnswers((a) => [...a, { q: q.q, ok: right, correct: correctText(q), src: q.src }]);
   }
 
   function timeout() {
@@ -124,7 +125,7 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     setPicked(-1);
     setAnswers((a) => [
       ...a,
-      { q: q.q, ok: false, correct: q.options[q.answer], src: q.src, timedOut: true },
+      { q: q.q, ok: false, correct: correctText(q), src: q.src, timedOut: true },
     ]);
   }
 
@@ -179,7 +180,7 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
 
   // --- Question view --------------------------------------------------------
   const answered = picked !== null;
-  const ok = picked === q.answer;
+  const ok = picked !== null && picked >= 0 && q.options[picked]?.id === q.answer;
   const qd = q.d ?? 2;
   const diffColor = qd === 3 ? 'var(--red)' : qd === 2 ? 'var(--ink)' : 'var(--green)';
   const party = ok && motionEnabled();
@@ -245,8 +246,8 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
       <h1 className="quiz__q">{q.q}</h1>
 
       <div className="quiz__options">
-        {q.options.map((text, i) => {
-          const isAnswer = i === q.answer;
+        {q.options.map((opt, i) => {
+          const isAnswer = opt.id === q.answer;
           const isPicked = i === picked;
           const celebrate = answered && isAnswer && ok && motionEnabled();
           let cls = 'option';
@@ -265,7 +266,7 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
               onClick={() => pick(i)}
             >
               <span className="option__key">{i + 1}</span>
-              <span className="option__text">{text}</span>
+              <span className="option__text">{opt.text}</span>
               <span className="option__mark">
                 {answered && isAnswer ? 'Correcta' : answered && isPicked ? 'Tu respuesta' : ''}
               </span>

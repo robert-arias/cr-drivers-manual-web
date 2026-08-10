@@ -12,9 +12,14 @@ import type { StudyManifest, ManifestChapter } from './study';
 import type { Question } from './types';
 
 const q = (src: string, d?: 1 | 2 | 3): Question => ({
+  id: `q-${src}`,
+  chapter: '01-intro',
   q: `Q ${src}`,
-  options: ['a', 'b'],
-  answer: 0,
+  options: [
+    { id: 'a', text: 'a' },
+    { id: 'b', text: 'b' },
+  ],
+  answer: 'a',
   why: 'because',
   src,
   d,
