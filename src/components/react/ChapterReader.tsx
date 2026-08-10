@@ -7,7 +7,7 @@ import {
   setChapterRead,
   type Progress,
 } from '@/lib/progress';
-import { loadPrefs } from '@/lib/prefs';
+import { motionEnabled, soundEnabled } from '@/lib/prefs';
 import { blip } from '@/lib/sound';
 import { SummaryController } from '@/lib/summary-controller';
 
@@ -57,21 +57,17 @@ export default function ChapterReader({
   const summaryCtl = useRef<SummaryController | null>(null);
   const mounted = useRef(false);
 
-  const sound = () => loadPrefs().sound;
-
   // One-time: relocate the server-rendered prose into the article column,
   // wire up section elements, teasers, initial section from the URL.
   useEffect(() => {
-    summaryCtl.current = new SummaryController(() => loadPrefs().motion);
+    summaryCtl.current = new SummaryController(motionEnabled);
 
     const prose = document.getElementById(proseId);
     if (prose && proseRef.current) {
       prose.removeAttribute('id');
       proseRef.current.appendChild(prose);
     }
-    const els = Array.from(
-      proseRef.current?.querySelectorAll<HTMLElement>('[data-section]') ?? [],
-    );
+    const els = Array.from(proseRef.current?.querySelectorAll<HTMLElement>('[data-section]') ?? []);
     sectionEls.current = els;
     setTeasers(
       els.map((el) => {
@@ -129,14 +125,14 @@ export default function ChapterReader({
     const el = activeEl();
     if (!el || !summaryCtl.current) return;
     const next = !summary;
-    blip(next ? 540 : 660, 0.07, sound());
+    blip(next ? 540 : 660, 0.07, soundEnabled());
     setSummary(next);
     if (next) void summaryCtl.current.enter(el);
     else void summaryCtl.current.exit(el);
   };
 
   const goSection = (i: number) => {
-    blip(620, 0.04, sound());
+    blip(620, 0.04, soundEnabled());
     setIndex(i);
   };
 
@@ -162,7 +158,6 @@ export default function ChapterReader({
       return { label: `Capítulo ${prev.num}`, href: `/capitulos/${prev.slug}?s=last` };
     }
     return { label: 'Índice', href: '/capitulos' };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, sections, prev]);
 
   const nextBtn = useMemo(() => {
@@ -173,16 +168,15 @@ export default function ChapterReader({
       return { label: `Capítulo ${next.num} · ${next.title}`, href: `/capitulos/${next.slug}` };
     }
     return { label: 'Fin de lo publicado', disabled: true };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, total, sections, next]);
 
   const toggleSectionRead = () => {
     const isSeen = !!seen[index];
-    blip(isSeen ? 460 : 740, 0.07, sound());
+    blip(isSeen ? 460 : 740, 0.07, soundEnabled());
     setSectionSeen(slug, index, !isSeen);
   };
   const toggleChapterRead = () => {
-    blip(done ? 460 : 760, 0.08, sound());
+    blip(done ? 460 : 760, 0.08, soundEnabled());
     setChapterRead(slug, total, !done);
   };
 
@@ -229,7 +223,10 @@ export default function ChapterReader({
           ))}
         </nav>
         <div className="outline__back">
-          <a className="link-mono" href="/capitulos"><span>←</span><span>Capítulos</span></a>
+          <a className="link-mono" href="/capitulos">
+            <span>←</span>
+            <span>Capítulos</span>
+          </a>
         </div>
       </aside>
 
@@ -328,8 +325,8 @@ export default function ChapterReader({
                 <p className="chapter-end__kicker">Fin del capítulo</p>
                 <h2>{questionCount} preguntas sobre este capítulo</h2>
                 <p>
-                  Respondé y vas viendo al instante si acertaste, con la explicación
-                  y el punto exacto del capítulo de donde sale.
+                  Respondé y vas viendo al instante si acertaste, con la explicación y el punto
+                  exacto del capítulo de donde sale.
                 </p>
                 <a className="btn btn--primary" href={`/practica/examen?set=${slug}`}>
                   Practicar este capítulo
@@ -366,11 +363,7 @@ export default function ChapterReader({
                   {seen[index] ? 'Sección leída' : 'Marcar sección como leída'}
                 </span>
               </button>
-              <button
-                type="button"
-                className="link-mono"
-                onClick={() => setIndex(OVERVIEW)}
-              >
+              <button type="button" className="link-mono" onClick={() => setIndex(OVERVIEW)}>
                 Índice del capítulo
               </button>
             </div>

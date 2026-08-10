@@ -44,26 +44,26 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
     <script is:inline define:vars={{ prefsKey: STORAGE.prefs }}>
       (function () {
         try {
-          var reduced =
-            window.matchMedia &&
-            matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var prefs = { theme: null, motion: !reduced, sound: false };
-          var raw = localStorage.getItem(prefsKey);
+          const reduced =
+            window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const prefs = { theme: null, motion: !reduced, sound: false };
+          const raw = localStorage.getItem(prefsKey);
           if (raw) {
-            var saved = JSON.parse(raw);
-            for (var k in saved) prefs[k] = saved[k];
+            const saved = JSON.parse(raw);
+            for (const k in saved) prefs[k] = saved[k];
           }
           if (!prefs.theme) {
             prefs.theme =
-              window.matchMedia &&
-              matchMedia('(prefers-color-scheme: dark)').matches
+              window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
                 ? 'dark'
                 : 'light';
           }
-          var root = document.documentElement;
+          const root = document.documentElement;
           root.setAttribute('data-theme', prefs.theme);
           root.setAttribute('data-motion', prefs.motion ? 'on' : 'off');
-        } catch (e) {}
+        } catch {
+          /* pre-paint best-effort; ignore storage/JSON errors */
+        }
       })();
     </script>
   </head>

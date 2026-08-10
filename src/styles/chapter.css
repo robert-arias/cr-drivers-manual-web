@@ -27,7 +27,7 @@
   flex-shrink: 0;
   padding-top: 104px;
 }
-@media (max-width: 939px) {
+@media (width <= 939px) {
   .reader__outline {
     display: none;
   }
@@ -35,7 +35,7 @@
     gap: 0;
   }
 }
-@media (max-width: 619px) {
+@media (width <= 619px) {
   .reader {
     padding: 0 18px 120px;
   }
@@ -247,7 +247,7 @@
   height: 22px;
   border-radius: 11px;
   background: var(--paper);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 22%);
   transform: translateX(0);
   transition: transform 0.34s linear;
 }
@@ -596,7 +596,7 @@
   font-size: 19px;
   line-height: 1.32;
 }
-@media (max-width: 619px) {
+@media (width <= 619px) {
   .section-pager__label {
     font-size: 15px;
   }
@@ -674,7 +674,7 @@
 .read-toggle__label[data-on='true'] {
   color: var(--green);
 }
-@media (max-width: 619px) {
+@media (width <= 619px) {
   .chapter-end {
     padding: 28px 22px;
   }

@@ -6,7 +6,9 @@ let ac: AudioContext | null = null;
 export function blip(freq: number, dur: number, enabled: boolean): void {
   if (!enabled) return;
   try {
-    const AC = window.AudioContext || (window as any).webkitAudioContext;
+    const AC =
+      window.AudioContext ||
+      (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     ac = ac || new AC();
     const ctx = ac;

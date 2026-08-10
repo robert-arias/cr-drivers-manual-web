@@ -21,9 +21,7 @@ export async function getChapters(): Promise<ChapterEntry[]> {
 /** Section titles/ids for a chapter, derived from its `## H2` headings. */
 export async function getSections(entry: ChapterEntry): Promise<SectionMeta[]> {
   const { headings } = await render(entry);
-  return headings
-    .filter((h) => h.depth === 2)
-    .map((h) => ({ title: h.text, id: `sec-${h.slug}` }));
+  return headings.filter((h) => h.depth === 2).map((h) => ({ title: h.text, id: `sec-${h.slug}` }));
 }
 
 /** Compact chapter metadata used by home/index/reader islands. */
@@ -72,8 +70,9 @@ export interface StudyManifest {
 }
 
 /**
- * Build the data bundle the quiz/practice islands need. Serialised into the
- * page (see StudyData.astro) so the client engine works without a network call.
+ * Build the data bundle the quiz/practice islands need. Passed as a prop to the
+ * QuizApp/PracticeBuilder islands so the client engine works without a network
+ * call.
  */
 export async function buildManifest(): Promise<StudyManifest> {
   const chapters = await getChapters();

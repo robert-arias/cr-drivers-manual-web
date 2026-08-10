@@ -19,7 +19,9 @@ const { caption, src, alt } = Astro.props;
       <img src={src} alt={alt ?? caption ?? ''} loading="lazy" />
     ) : (
       <div class="chapter-figure__frame">
-        <span class="chapter-figure__label"><slot /></span>
+        <span class="chapter-figure__label">
+          <slot />
+        </span>
       </div>
     )
   }

@@ -33,8 +33,7 @@ export default function rehypeSectionize() {
     let current = null;
 
     for (const node of tree.children) {
-      const isH2 =
-        node.type === 'element' && node.tagName === 'h2';
+      const isH2 = node.type === 'element' && node.tagName === 'h2';
 
       if (isH2) {
         if (current) out.push(current);

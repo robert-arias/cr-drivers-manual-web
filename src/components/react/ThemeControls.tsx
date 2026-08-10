@@ -81,19 +81,56 @@ export default function ThemeControls() {
         title={prefs.sound ? 'Silenciar' : 'Activar sonido'}
         aria-label={prefs.sound ? 'Silenciar' : 'Activar sonido'}
       >
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" className="tc-sound" aria-hidden="true">
+        <svg
+          viewBox="0 0 20 20"
+          width="20"
+          height="20"
+          fill="none"
+          className="tc-sound"
+          aria-hidden="true"
+        >
           <defs>
             <mask id="muteCut">
               <rect x="-2" y="-2" width="24" height="24" fill="#fff" />
-              <line className="tc-sound-slash" x1="4.6" y1="15.4" x2="15.4" y2="4.6" stroke="#000" strokeWidth="1.7" strokeLinecap="round" />
+              <line
+                className="tc-sound-slash"
+                x1="4.6"
+                y1="15.4"
+                x2="15.4"
+                y2="4.6"
+                stroke="#000"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              />
             </mask>
           </defs>
           <g mask="url(#muteCut)">
             <path d="M1.2 7.4 H4.9 L10.6 2.6 V17.4 L4.9 12.6 H1.2 Z" fill="currentColor" />
-            <path className="tc-wave tc-wave--1" d="M13.1 7.2 A3.8 3.8 0 0 1 13.1 12.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-            <path className="tc-wave tc-wave--2" d="M15.6 4.4 A7.2 7.2 0 0 1 15.6 15.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            <path
+              className="tc-wave tc-wave--1"
+              d="M13.1 7.2 A3.8 3.8 0 0 1 13.1 12.8"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+            <path
+              className="tc-wave tc-wave--2"
+              d="M15.6 4.4 A7.2 7.2 0 0 1 15.6 15.6"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
           </g>
-          <line className="tc-sound-slash" x1="4.6" y1="15.4" x2="15.4" y2="4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <line
+            className="tc-sound-slash"
+            x1="4.6"
+            y1="15.4"
+            x2="15.4"
+            y2="4.6"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
     </div>

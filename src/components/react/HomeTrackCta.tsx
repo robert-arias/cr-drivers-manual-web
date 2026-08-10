@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { loadProgress, onProgress, seenCount, type Progress } from '@/lib/progress';
+import { chaptersRead } from '@/lib/progress';
+import { useProgress } from '@/lib/useProgress';
 import type { ChapterNav } from '@/lib/study';
 
 interface Props {
@@ -9,20 +9,11 @@ interface Props {
 
 /** The "Empezar/Continuar → · N de M capítulos leídos" line on the home card. */
 export default function HomeTrackCta({ chapters, total }: Props) {
-  const [label, setLabel] = useState('Empezar');
-  const [status, setStatus] = useState('Ocho capítulos · disponible');
+  const p = useProgress();
 
-  useEffect(() => {
-    const compute = (p: Progress) => {
-      const read = chapters.filter(
-        (c) => c.sectionCount > 0 && seenCount(p, c.slug) >= c.sectionCount,
-      ).length;
-      setLabel(read ? 'Continuar' : 'Empezar');
-      setStatus(read ? `${read} de ${total} capítulos leídos` : 'Ocho capítulos · disponible');
-    };
-    compute(loadProgress());
-    return onProgress(compute);
-  }, [chapters, total]);
+  const read = chaptersRead(p, chapters);
+  const label = read ? 'Continuar' : 'Empezar';
+  const status = read ? `${read} de ${total} capítulos leídos` : 'Ocho capítulos · disponible';
 
   return (
     <span className="track-cta">

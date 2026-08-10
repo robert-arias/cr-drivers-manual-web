@@ -24,8 +24,7 @@ const { Content } = await render(entry);
 const sections = await getSections(entry);
 const questionCount = questionsFor(entry.id).length;
 
-const toNav = (c: typeof prev) =>
-  c ? { slug: c.id, num: c.data.num, title: c.data.title } : null;
+const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.data.title } : null);
 ---
 
 <BaseLayout section="capitulos" title={entry.data.title}>
@@ -42,8 +41,10 @@ const toNav = (c: typeof prev) =>
       next={toNav(next)}
       proseId="chapter-prose"
     />
-    {/* Server-rendered prose. Relocated into the reader on mount; readable as-is
-        without JavaScript. */}
+    {
+      /* Server-rendered prose. Relocated into the reader on mount; readable as-is
+        without JavaScript. */
+    }
     <div id="chapter-prose" class="chapter-prose-src">
       <Content components={mdxComponents} />
     </div>

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { loadProgress, onProgress, seenCount, type Progress } from '@/lib/progress';
+import { useEffect, useRef } from 'react';
+import { seenCount, isChapterRead } from '@/lib/progress';
+import { useProgress } from '@/lib/useProgress';
 
 interface Props {
   slug: string;
@@ -8,20 +9,13 @@ interface Props {
 
 /** The "Leído / En curso · n/m / Disponible" badge in a chapter row. */
 export default function ChapterBadge({ slug, sections }: Props) {
-  const [label, setLabel] = useState('Disponible');
-  const [state, setState] = useState<'new' | 'progress' | 'done'>('new');
+  const p = useProgress();
   const ref = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const compute = (p: Progress) => {
-      const seen = seenCount(p, slug);
-      const done = sections > 0 && seen >= sections;
-      setState(done ? 'done' : seen ? 'progress' : 'new');
-      setLabel(done ? 'Leído' : seen ? `En curso · ${seen}/${sections}` : 'Disponible');
-    };
-    compute(loadProgress());
-    return onProgress(compute);
-  }, [slug, sections]);
+  const seen = seenCount(p, slug);
+  const done = isChapterRead(p, slug, sections);
+  const state: 'new' | 'progress' | 'done' = done ? 'done' : seen ? 'progress' : 'new';
+  const label = done ? 'Leído' : seen ? `En curso · ${seen}/${sections}` : 'Disponible';
 
   // Colour the row number green once the chapter is fully read.
   useEffect(() => {

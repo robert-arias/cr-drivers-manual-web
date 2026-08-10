@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { StudyManifest } from '@/lib/study';
 import {
   DIFFICULTY_LABELS,
@@ -8,8 +8,8 @@ import {
   shuffle,
   type QuizConfig,
 } from '@/lib/quiz';
-import { loadProgress, onProgress, type Progress } from '@/lib/progress';
-import { loadPrefs } from '@/lib/prefs';
+import { useProgress } from '@/lib/useProgress';
+import { soundEnabled } from '@/lib/prefs';
 import { blip } from '@/lib/sound';
 
 const TIMERS = [
@@ -23,29 +23,18 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
   const [picked, setPicked] = useState<string[]>(chapters.map((c) => c.slug));
   const [diffs, setDiffs] = useState<number[]>([1, 2, 3]);
   const [timer, setTimer] = useState<'off' | 'count' | 'race'>('off');
-  const [scores, setScores] = useState<Progress['scores']>({});
+  const scores = useProgress().scores;
 
-  const sound = () => loadPrefs().sound;
-
-  useEffect(() => {
-    const sync = (p: Progress) => setScores({ ...p.scores });
-    sync(loadProgress());
-    return onProgress(sync);
-  }, []);
-
-  const pool = useMemo(
-    () => buildPool(chapters, picked, diffs),
-    [chapters, picked, diffs],
-  );
+  const pool = useMemo(() => buildPool(chapters, picked, diffs), [chapters, picked, diffs]);
 
   const toggleChapter = (slug: string) => {
     const on = picked.includes(slug);
-    blip(on ? 470 : 640, 0.05, sound());
+    blip(on ? 470 : 640, 0.05, soundEnabled());
     setPicked(on ? picked.filter((x) => x !== slug) : [...picked, slug]);
   };
   const toggleDiff = (d: number) => {
     const on = diffs.includes(d);
-    blip(on ? 470 : 640, 0.05, sound());
+    blip(on ? 470 : 640, 0.05, soundEnabled());
     setDiffs(on ? diffs.filter((x) => x !== d) : [...diffs, d].sort());
   };
 
@@ -90,7 +79,9 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
               <span className="chip__box" data-on={on}>
                 <span className="chip__check" />
               </span>
-              <span>Cap. {c.num} · {c.title}</span>
+              <span>
+                Cap. {c.num} · {c.title}
+              </span>
               <span className="chip__count">{count}</span>
             </button>
           );
@@ -99,13 +90,19 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
       <div className="chip-actions">
         <button
           type="button"
-          onClick={() => { blip(660, 0.05, sound()); setPicked(chapters.map((c) => c.slug)); }}
+          onClick={() => {
+            blip(660, 0.05, soundEnabled());
+            setPicked(chapters.map((c) => c.slug));
+          }}
         >
           Seleccionar todos
         </button>
         <button
           type="button"
-          onClick={() => { blip(430, 0.05, sound()); setPicked([]); }}
+          onClick={() => {
+            blip(430, 0.05, soundEnabled());
+            setPicked([]);
+          }}
         >
           Ninguno
         </button>
@@ -120,7 +117,13 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
             .flatMap((c) => c.questions)
             .filter((q) => (q.d ?? 2) === d).length;
           return (
-            <button key={d} type="button" className="chip" data-on={on} onClick={() => toggleDiff(d)}>
+            <button
+              key={d}
+              type="button"
+              className="chip"
+              data-on={on}
+              onClick={() => toggleDiff(d)}
+            >
               <span className="bars">
                 {[1, 2, 3].map((k) => (
                   <span
@@ -147,7 +150,10 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
             type="button"
             className="timer-chip"
             data-on={timer === t.id}
-            onClick={() => { blip(620, 0.05, sound()); setTimer(t.id); }}
+            onClick={() => {
+              blip(620, 0.05, soundEnabled());
+              setTimer(t.id);
+            }}
           >
             <span className="timer-chip__label">{t.label}</span>
             <span className="timer-chip__hint">{t.hint}</span>
@@ -172,12 +178,8 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
           {recent.map((k) => {
             const sc = scores[k];
             const pct = sc.total ? Math.round((sc.correct / sc.total) * 100) : 0;
-            const name =
-              k === 'all'
-                ? 'Examen completo'
-                : k === 'custom'
-                  ? 'Práctica personalizada'
-                  : setName(k, manifest);
+            // setName already maps 'all'/'custom' to their labels.
+            const name = setName(k, manifest);
             return (
               <div className="recent__row" key={k}>
                 <span className="recent__name">{name}</span>

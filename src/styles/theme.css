@@ -18,34 +18,34 @@
 
 :root {
   /* 1. BRAND ---------------------------------------------------------------- */
-  --green: #1f6b45;          /* accent: links, buttons, progress, "correct"    */
-  --on-green: #ffffff;       /* text/icons placed on top of --green            */
-  --on-green-dim: #bedcc9;   /* dimmed on-green (secondary text on accent)      */
+  --green: #1f6b45; /* accent: links, buttons, progress, "correct"    */
+  --on-green: #fff; /* text/icons placed on top of --green            */
+  --on-green-dim: #bedcc9; /* dimmed on-green (secondary text on accent)      */
 
   /* 2. SURFACES ------------------------------------------------------------- */
-  --paper: #ffffff;          /* base page background                            */
-  --tint: #f1f6f2;           /* panels, selected chips, quiz explanation card   */
-  --tint-hi: #f8faf9;        /* very light hover / inert card                   */
-  --tint-2: #e6efe9;         /* pressed / deeper tint                           */
-  --select: #ddebe1;         /* ::selection highlight                           */
-  --header: rgba(255, 255, 255, 0.9); /* sticky header (semi-transparent)       */
+  --paper: #fff; /* base page background                            */
+  --tint: #f1f6f2; /* panels, selected chips, quiz explanation card   */
+  --tint-hi: #f8faf9; /* very light hover / inert card                   */
+  --tint-2: #e6efe9; /* pressed / deeper tint                           */
+  --select: #ddebe1; /* ::selection highlight                           */
+  --header: rgb(255 255 255 / 90%); /* sticky header (semi-transparent)       */
 
   /* 3. TEXT ----------------------------------------------------------------- */
-  --ink: #16211c;            /* headings / strongest text                       */
-  --body: #1c2721;           /* body copy                                       */
-  --soft: #5c6b62;           /* secondary / lede text                           */
-  --mute: #8c978f;           /* muted labels, metadata                          */
-  --mute2: #a8b2ab;          /* fainter still                                   */
-  --faint: #b7c2ba;          /* placeholder-level text                          */
+  --ink: #16211c; /* headings / strongest text                       */
+  --body: #1c2721; /* body copy                                       */
+  --soft: #5c6b62; /* secondary / lede text                           */
+  --mute: #8c978f; /* muted labels, metadata                          */
+  --mute2: #a8b2ab; /* fainter still                                   */
+  --faint: #b7c2ba; /* placeholder-level text                          */
 
   /* 4. LINES ---------------------------------------------------------------- */
-  --rule: #e4eae5;           /* default hairline border                         */
-  --rule-soft: #edf2ee;      /* faint track behind progress bars                */
-  --rule-2: #d5e0d8;         /* stronger border (unselected chips, checkboxes)  */
+  --rule: #e4eae5; /* default hairline border                         */
+  --rule-soft: #edf2ee; /* faint track behind progress bars                */
+  --rule-2: #d5e0d8; /* stronger border (unselected chips, checkboxes)  */
 
   /* 5. STATE ---------------------------------------------------------------- */
-  --red: #a6462f;            /* error / "incorrect"                             */
-  --red-bg: #faf1ee;         /* error background                                */
+  --red: #a6462f; /* error / "incorrect"                             */
+  --red-bg: #faf1ee; /* error background                                */
   /* Celebration sweep (correct-answer shimmer) — soft fills + saturated stops */
   --sweep-a: #dff0e3;
   --sweep-b: #d6eee8;
@@ -69,7 +69,7 @@
   --tint-hi: #131a16;
   --tint-2: #1d2721;
   --select: #21402f;
-  --header: rgba(14, 20, 17, 0.9);
+  --header: rgb(14 20 17 / 90%);
 
   /* 3. TEXT */
   --ink: #e9eeea;

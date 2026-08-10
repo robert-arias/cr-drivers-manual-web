@@ -8,7 +8,7 @@
   align-items: center;
   gap: 2px;
 }
-@media (min-width: 620px) {
+@media (width >= 620px) {
   .controls {
     gap: 6px;
   }
@@ -29,7 +29,7 @@
 .tc-btn:hover {
   background: var(--tint);
 }
-@media (max-width: 619px) {
+@media (width <= 619px) {
   .tc-btn {
     width: 34px;
     height: 34px;

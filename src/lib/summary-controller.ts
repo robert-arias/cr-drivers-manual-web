@@ -15,10 +15,7 @@
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function isKeep(node: Node): boolean {
-  return (
-    node.nodeType === Node.ELEMENT_NODE &&
-    (node as HTMLElement).hasAttribute('data-keep')
-  );
+  return node.nodeType === Node.ELEMENT_NODE && (node as HTMLElement).hasAttribute('data-keep');
 }
 
 export class SummaryController {
@@ -30,9 +27,7 @@ export class SummaryController {
   build(section: HTMLElement): void {
     if (this.built.has(section)) return;
     this.built.add(section);
-    section
-      .querySelectorAll<HTMLElement>('p, li')
-      .forEach((block) => this.wrapBlock(block));
+    section.querySelectorAll<HTMLElement>('p, li').forEach((block) => this.wrapBlock(block));
   }
 
   private wrapBlock(block: HTMLElement): void {
@@ -71,11 +66,7 @@ export class SummaryController {
       const span = document.createElement('span');
       span.className = 'sum-drop';
       span.style.setProperty('--i', String(k));
-      span.appendChild(
-        f.node.nodeType === Node.TEXT_NODE
-          ? document.createTextNode(txt)
-          : f.node,
-      );
+      span.appendChild(f.node.nodeType === Node.TEXT_NODE ? document.createTextNode(txt) : f.node);
       out.appendChild(span);
     });
 
@@ -84,9 +75,7 @@ export class SummaryController {
   }
 
   private targets(section: HTMLElement): HTMLElement[] {
-    return Array.from(
-      section.querySelectorAll<HTMLElement>('p, li, [data-figure], [data-quote]'),
-    );
+    return Array.from(section.querySelectorAll<HTMLElement>('p, li, [data-figure], [data-quote]'));
   }
 
   private measure(section: HTMLElement): number[] {

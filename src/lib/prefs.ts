@@ -17,11 +17,9 @@ const DEFAULTS: Prefs = { theme: 'light', motion: true, sound: false };
  */
 export function loadPrefs(): Prefs {
   const reduced =
-    typeof matchMedia !== 'undefined' &&
-    matchMedia('(prefers-reduced-motion: reduce)').matches;
+    typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const systemDark =
-    typeof matchMedia !== 'undefined' &&
-    matchMedia('(prefers-color-scheme: dark)').matches;
+    typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
 
   let prefs: Prefs = { ...DEFAULTS, motion: !reduced };
   try {
@@ -49,4 +47,14 @@ export function applyPrefs(prefs: Prefs): void {
   const root = document.documentElement;
   root.setAttribute('data-theme', prefs.theme);
   root.setAttribute('data-motion', prefs.motion ? 'on' : 'off');
+}
+
+/** Is animation currently enabled? (Reads the live pref each call.) */
+export function motionEnabled(): boolean {
+  return loadPrefs().motion;
+}
+
+/** Is feedback sound currently enabled? (Reads the live pref each call.) */
+export function soundEnabled(): boolean {
+  return loadPrefs().sound;
 }

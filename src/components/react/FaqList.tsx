@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { loadPrefs } from '@/lib/prefs';
+import { soundEnabled } from '@/lib/prefs';
 import { blip } from '@/lib/sound';
 import type { Faq } from '@/lib/types';
 
@@ -9,7 +9,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
 
   const toggle = (i: number) => {
     const isOpen = open === i;
-    blip(isOpen ? 470 : 640, 0.05, loadPrefs().sound);
+    blip(isOpen ? 470 : 640, 0.05, soundEnabled());
     setOpen(isOpen ? null : i);
   };
 

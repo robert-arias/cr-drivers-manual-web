@@ -8,8 +8,7 @@ export const SITE = {
   wordmarkShort: 'Manual',
   track: 'Teórico · Costa Rica',
   law: 'Ley de Tránsito 9078 · Manual del conductor',
-  footer:
-    'Contenido de estudio basado en la Ley de Tránsito 9078 · Código disponible',
+  footer: 'Contenido de estudio basado en la Ley de Tránsito 9078 · Código disponible',
 } as const;
 
 /** localStorage keys. Bump the version suffix to invalidate old data. */
@@ -48,14 +47,12 @@ export const UPCOMING: UpcomingChapter[] = [
   {
     num: '07',
     title: 'Seguridad vial y factores de riesgo',
-    blurb:
-      'Alcohol, fatiga, distracciones y el uso correcto de los dispositivos de seguridad.',
+    blurb: 'Alcohol, fatiga, distracciones y el uso correcto de los dispositivos de seguridad.',
   },
   {
     num: '08',
     title: 'Primeros auxilios y emergencias',
-    blurb:
-      'Qué hacer en los primeros minutos después de un siniestro, y qué no hacer nunca.',
+    blurb: 'Qué hacer en los primeros minutos después de un siniestro, y qué no hacer nunca.',
   },
 ];
 
