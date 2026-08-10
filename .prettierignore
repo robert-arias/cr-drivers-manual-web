@@ -1,0 +1,8 @@
+dist/
+.astro/
+node_modules/
+.claude/
+package-lock.json
+*.md
+# Chapter prose is hand-authored; keep the formatter out of content.
+*.mdx
