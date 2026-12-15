@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { soundEnabled } from '@/lib/prefs';
-import { blip } from '@/lib/sound';
 import type { Faq } from '@/lib/types';
 
 /** The accordion on the "Acerca de" page. */
@@ -9,7 +7,6 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
 
   const toggle = (i: number) => {
     const isOpen = open === i;
-    blip(isOpen ? 470 : 640, 0.05, soundEnabled());
     setOpen(isOpen ? null : i);
   };
 

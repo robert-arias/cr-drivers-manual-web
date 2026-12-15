@@ -7,9 +7,8 @@ import '@/styles/practice.css';
 const manifest = await buildManifest();
 ---
 
-<BaseLayout section="practica" title="Práctica">
-  <main class="practice">
-    <p class="kicker">Práctica</p>
+<BaseLayout section="practica" title="Práctica" crumbs={[{ label: 'Práctica' }]}>
+  <main class="practice" id="main">
     <h1>Elegí qué querés repasar.</h1>
     <p class="practice__lede">
       Armá la práctica: mezclá los capítulos que quieras, filtrá por dificultad y elegí si querés

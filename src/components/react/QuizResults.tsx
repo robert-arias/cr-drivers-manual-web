@@ -1,5 +1,5 @@
 import type { StudyManifest } from '@/lib/study';
-import { clock, sourceInfo, type Answer, type QuizConfig } from '@/lib/quiz';
+import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/lib/quiz';
 
 interface Props {
   config: QuizConfig;
@@ -20,38 +20,57 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
         ? 'Vas bien encaminado. Repasá los puntos que fallaste y volvé a intentarlo antes de pasar al siguiente capítulo.'
         : 'Conviene releer el capítulo antes de seguir. El resumen es un buen punto de partida para fijar lo esencial.';
 
+  // A single-chapter practice wears that chapter's colour; mixed sets stay ink.
+  const chapter = manifest.chapters.find((c) => c.slug === config.set);
+
   return (
-    <main className="results">
-      <p className="kicker">{config.name}</p>
-      <h1 className="results__headline">
-        {correct} de {answers.length} correctas
-      </h1>
-      <p className="results__note">{note}</p>
-
-      {config.timerMode !== 'off' && (
-        <div className="results__stats">
-          <span>
-            <span className="results__stat-num">{clock(elapsed)}</span>
-            <span className="results__stat-label">Tiempo total</span>
+    <main className="results" id="main" data-ch={chapter?.num ?? ''}>
+      <section className="sticker results__card" aria-labelledby="results-title">
+        <span className="sticker__micro" aria-hidden="true">
+          <span>{`${config.name} · Resultado · `.repeat(8)}</span>
+        </span>
+        <p className="results__set">{config.name}</p>
+        <h1 className="results__headline" id="results-title">
+          <span className="numeral results__score tabular" aria-hidden="true">
+            {correct}
+            <span className="results__of">/{answers.length}</span>
           </span>
-          <span>
-            <span className="results__stat-num">
-              {answers.length ? clock(Math.round(elapsed / answers.length)) : '0:00'}
-            </span>
-            <span className="results__stat-label">Por pregunta</span>
+          <span className="results__label">
+            {correct} de {answers.length} correctas
           </span>
+        </h1>
+        <div className="results__meter" aria-hidden="true">
+          {answers.map((a, i) => (
+            <span key={i} className="results__tick" data-ok={a.ok} />
+          ))}
         </div>
-      )}
+        <p className="results__note">{note}</p>
 
-      <div className="results__review">
+        {config.timerMode !== 'off' && (
+          <dl className="results__stats">
+            <div>
+              <dt>Tiempo total</dt>
+              <dd className="tabular">{clock(elapsed)}</dd>
+            </div>
+            <div>
+              <dt>Por pregunta</dt>
+              <dd className="tabular">
+                {answers.length ? clock(Math.round(elapsed / answers.length)) : '0:00'}
+              </dd>
+            </div>
+          </dl>
+        )}
+      </section>
+
+      <h2 className="results__review-title">Repaso</h2>
+      <ol className="results__review">
         {answers.map((a, i) => {
           const source = sourceInfo(a.src, manifest);
+          const ch = chapterForSrc(a.src, manifest);
           return (
-            <div className="results__row" key={i}>
-              <span
-                className="results__mark"
-                style={{ color: a.ok ? 'var(--green)' : 'var(--red)' }}
-              >
+            <li className="results__row" key={i} data-ch={ch?.num ?? ''}>
+              <span className="results__mark" data-ok={a.ok}>
+                <span className="results__mark-icon" aria-hidden="true" />
                 {a.ok ? 'Correcta' : 'Fallada'}
               </span>
               <span className="results__body">
@@ -59,14 +78,14 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
                 <span className="results__correct">{a.correct}</span>
                 {source.href && (
                   <a className="results__source" href={source.href}>
-                    {source.label} →
+                    {source.label}
                   </a>
                 )}
               </span>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
       <div className="results__actions">
         <button type="button" className="btn btn--primary" onClick={onRetry}>
@@ -75,7 +94,7 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
         <a className="btn btn--ghost" href="/practica">
           Otra práctica
         </a>
-        <a className="results__index" href="/capitulos">
+        <a className="link-plain" href="/capitulos">
           Volver al índice
         </a>
       </div>

@@ -7,6 +7,10 @@ import '@/styles/practice.css';
 const manifest = await buildManifest();
 ---
 
-<BaseLayout section="practica" title="Examen de práctica">
+<BaseLayout
+  section="practica"
+  title="Examen de práctica"
+  crumbs={[{ label: 'Práctica', href: '/practica' }, { label: 'Examen' }]}
+>
   <QuizApp client:only="react" manifest={manifest} />
 </BaseLayout>

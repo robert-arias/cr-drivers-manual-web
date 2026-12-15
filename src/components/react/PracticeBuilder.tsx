@@ -9,8 +9,6 @@ import {
   type QuizConfig,
 } from '@/lib/quiz';
 import { useProgress } from '@/lib/useProgress';
-import { soundEnabled } from '@/lib/prefs';
-import { blip } from '@/lib/sound';
 
 const TIMERS = [
   { id: 'off', label: 'Sin reloj', hint: 'A tu ritmo' },
@@ -29,12 +27,10 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
 
   const toggleChapter = (slug: string) => {
     const on = picked.includes(slug);
-    blip(on ? 470 : 640, 0.05, soundEnabled());
     setPicked(on ? picked.filter((x) => x !== slug) : [...picked, slug]);
   };
   const toggleDiff = (d: number) => {
     const on = diffs.includes(d);
-    blip(on ? 470 : 640, 0.05, soundEnabled());
     setDiffs(on ? diffs.filter((x) => x !== d) : [...diffs, d].sort());
   };
 
@@ -63,7 +59,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
 
   return (
     <>
-      <p className="field-label">Capítulos</p>
+      <h2 className="field-label">Capítulos</h2>
       <div className="chip-row">
         {chapters.map((c) => {
           const on = picked.includes(c.slug);
@@ -72,15 +68,18 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
             <button
               key={c.slug}
               type="button"
-              className="chip"
+              className="chip chip--chapter"
+              data-ch={c.num}
               data-on={on}
+              aria-pressed={on}
               onClick={() => toggleChapter(c.slug)}
             >
-              <span className="chip__box" data-on={on}>
-                <span className="chip__check" />
+              <span className="chip__num numeral" aria-hidden="true">
+                {c.num}
               </span>
-              <span>
-                Cap. {c.num} · {c.title}
+              <span className="chip__text">
+                <span className="sr-only">Capítulo {c.num}: </span>
+                {c.title}
               </span>
               <span className="chip__count">{count}</span>
             </button>
@@ -91,7 +90,6 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         <button
           type="button"
           onClick={() => {
-            blip(660, 0.05, soundEnabled());
             setPicked(chapters.map((c) => c.slug));
           }}
         >
@@ -100,7 +98,6 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         <button
           type="button"
           onClick={() => {
-            blip(430, 0.05, soundEnabled());
             setPicked([]);
           }}
         >
@@ -108,7 +105,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         </button>
       </div>
 
-      <p className="field-label">Dificultad</p>
+      <h2 className="field-label">Dificultad</h2>
       <div className="chip-row">
         {[1, 2, 3].map((d) => {
           const on = diffs.includes(d);
@@ -122,9 +119,10 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
               type="button"
               className="chip"
               data-on={on}
+              aria-pressed={on}
               onClick={() => toggleDiff(d)}
             >
-              <span className="bars">
+              <span className="bars" aria-hidden="true">
                 {[1, 2, 3].map((k) => (
                   <span
                     key={k}
@@ -142,7 +140,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         })}
       </div>
 
-      <p className="field-label">Tiempo</p>
+      <h2 className="field-label">Tiempo</h2>
       <div className="chip-row chip-row--timers">
         {TIMERS.map((t) => (
           <button
@@ -150,8 +148,8 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
             type="button"
             className="timer-chip"
             data-on={timer === t.id}
+            aria-pressed={timer === t.id}
             onClick={() => {
-              blip(620, 0.05, soundEnabled());
               setTimer(t.id);
             }}
           >
@@ -164,6 +162,15 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
       <div className="practice-start">
         <button type="button" className="btn btn--primary" aria-disabled={n === 0} onClick={start}>
           Comenzar
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 10h12M11 5l5 5-5 5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
         <span className="practice-start__pool">
           {n === 0
@@ -174,7 +181,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
 
       {recent.length > 0 && (
         <div className="recent">
-          <p className="field-label">Últimos resultados</p>
+          <h2 className="field-label">Últimos resultados</h2>
           {recent.map((k) => {
             const sc = scores[k];
             const pct = sc.total ? Math.round((sc.correct / sc.total) * 100) : 0;

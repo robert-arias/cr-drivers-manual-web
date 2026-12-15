@@ -1,21 +1,30 @@
-import { isChapterRead } from '@/lib/progress';
+import { seenCount } from '@/lib/progress';
 import { useProgress } from '@/lib/useProgress';
 
-interface Props {
-  chapters: { slug: string; sections: number }[];
-  total: number;
+interface Band {
+  slug: string;
+  num: string;
+  sections: number;
 }
 
-/** The hairline progress bar at the very top of the header. */
-export default function ReadProgress({ chapters, total }: Props) {
+/** The strip at the very top of the header: one band per chapter, each filling
+    in its own colour as its sections are read. Announced chapters stay empty. */
+export default function ReadProgress({ bands }: { bands: Band[] }) {
   const p = useProgress();
-
-  const read = chapters.filter((c) => isChapterRead(p, c.slug, c.sections)).length;
-  const pct = total ? Math.round((read / total) * 100) : 0;
 
   return (
     <div className="read-progress" aria-hidden="true">
-      <div className="read-progress__fill" style={{ width: `${pct}%` }} />
+      {bands.map((b) => {
+        const pct = b.sections ? Math.min(1, seenCount(p, b.slug) / b.sections) : 0;
+        return (
+          <span
+            key={b.num}
+            className="read-progress__band"
+            data-ch={b.num}
+            style={{ ['--p' as string]: pct }}
+          />
+        );
+      })}
     </div>
   );
 }

@@ -17,13 +17,14 @@ export default function ChapterBadge({ slug, sections }: Props) {
   const state: 'new' | 'progress' | 'done' = done ? 'done' : seen ? 'progress' : 'new';
   const label = done ? 'Leído' : seen ? `En curso · ${seen}/${sections}` : 'Disponible';
 
-  // Colour the row number green once the chapter is fully read.
+  // Punch the row's sticker tile once the chapter is fully read.
   useEffect(() => {
     ref.current?.closest('[data-chapter-row]')?.setAttribute('data-read', String(state === 'done'));
   }, [state]);
 
   return (
     <span ref={ref} className="ch-status" data-state={state}>
+      <span className="ch-status__dot" aria-hidden="true" />
       {label}
     </span>
   );

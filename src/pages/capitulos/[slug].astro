@@ -27,8 +27,16 @@ const questionCount = (await questionsFor(entry.id)).length;
 const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.data.title } : null);
 ---
 
-<BaseLayout section="capitulos" title={entry.data.title}>
-  <main>
+<BaseLayout
+  section="capitulos"
+  title={entry.data.title}
+  chapter={entry.data.num}
+  crumbs={[
+    { label: 'Capítulos', href: '/capitulos' },
+    { label: entry.data.title, ch: entry.data.num },
+  ]}
+>
+  <main id="main">
     <ChapterReader
       client:load
       slug={entry.id}
@@ -55,8 +63,8 @@ const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.d
   /* Before hydration the prose sits below the reader; give it the reading
      column so the no-JS view is comfortable. */
   .chapter-prose-src {
-    max-width: 672px;
+    max-width: var(--measure-read);
     margin: 0 auto;
-    padding: 40px 28px 80px;
+    padding: 40px var(--gutter) 80px;
   }
 </style>

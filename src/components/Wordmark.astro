@@ -1,9 +1,31 @@
 ---
 import { SITE } from '@/lib/config';
+
+interface Props {
+  /** Inside a breadcrumb trail: on phones only the mark shows. */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 ---
 
-<a class="wordmark" href="/" aria-label={`${SITE.wordmark} — inicio`}>
-  <span class="wordmark__mark" aria-hidden="true"></span>
+<a
+  class:list={['wordmark', { 'wordmark--compact': compact }]}
+  href="/"
+  aria-label={`${SITE.wordmark}: inicio`}
+>
+  <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="1" y="1" width="22" height="22" rx="6" class="wordmark__field"></rect>
+    <rect
+      x="4"
+      y="4"
+      width="16"
+      height="16"
+      rx="3.5"
+      fill="none"
+      class="wordmark__micro"
+      stroke-width="0.9"></rect>
+    <circle cx="16" cy="8" r="2.4" class="wordmark__hole"></circle>
+  </svg>
   <span class="wordmark__full">{SITE.wordmark}</span>
   <span class="wordmark__short">{SITE.wordmarkShort}</span>
 </a>
@@ -12,28 +34,46 @@ import { SITE } from '@/lib/config';
   .wordmark {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     min-width: 0;
     overflow: hidden;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     color: var(--ink);
+    text-decoration: none;
   }
   .wordmark:hover {
     color: var(--ink);
   }
   .wordmark__mark {
-    width: 22px;
-    height: 22px;
-    background: var(--green);
-    display: inline-block;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
+    transition: transform 0.3s var(--snap);
+  }
+  .wordmark:hover .wordmark__mark {
+    transform: rotate(-8deg);
+  }
+  .wordmark__field {
+    fill: var(--ch);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .wordmark__micro {
+    stroke: var(--on-ch);
+    opacity: 0.45;
+  }
+  .wordmark__hole {
+    fill: var(--paper);
+    stroke: var(--line);
+    stroke-width: 1.2;
   }
   .wordmark__full,
   .wordmark__short {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    font-stretch: 112%;
     font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-weight: 800;
+    letter-spacing: -0.015em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -42,12 +82,15 @@ import { SITE } from '@/lib/config';
   .wordmark__short {
     display: none;
   }
-  @media (max-width: 619px) {
+  @media (width <= 619px) {
     .wordmark__full {
       display: none;
     }
     .wordmark__short {
       display: inline;
+    }
+    .wordmark--compact .wordmark__short {
+      display: none;
     }
   }
 </style>

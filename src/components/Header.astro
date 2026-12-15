@@ -1,51 +1,98 @@
 ---
 import Wordmark from './Wordmark.astro';
-import ThemeControls from './react/ThemeControls.tsx';
+import MenuHub from './react/MenuHub.tsx';
 import ReadProgress from './react/ReadProgress.tsx';
-import { NAV, UPCOMING } from '@/lib/config';
-import { getChapters, getSections } from '@/lib/study';
+import { UPCOMING } from '@/lib/config';
+import { getChapters, getChapterNav, getSections } from '@/lib/study';
+import '@/styles/menu.css';
+
+/** One step of the "you are here" trail after the wordmark. The last one is
+ *  the current page; `ch` marks a chapter and draws its colour chip. */
+export interface Crumb {
+  label: string;
+  href?: string;
+  ch?: string;
+}
 
 interface Props {
   section?: 'home' | 'capitulos' | 'practica' | 'acerca';
+  crumbs?: Crumb[];
 }
-const { section = 'home' } = Astro.props;
+const { section = 'home', crumbs = [] } = Astro.props;
 
-// Section counts per published chapter + total, for the reading-progress bar.
+// One band per chapter (published + announced) for the header progress strip.
 const chapters = await getChapters();
-const sectionCounts = [];
+const bands = [];
 for (const c of chapters) {
-  sectionCounts.push({ slug: c.id, sections: (await getSections(c)).length });
+  bands.push({ slug: c.id, num: c.data.num, sections: (await getSections(c)).length });
 }
-const totalChapters = chapters.length + UPCOMING.length;
+for (const u of UPCOMING) bands.push({ slug: '', num: u.num, sections: 0 });
+
+const chapterNav = await getChapterNav();
+const upcoming = UPCOMING.map((u) => u.num);
 ---
 
 <header class="site-header">
-  <ReadProgress client:idle chapters={sectionCounts} total={totalChapters} />
+  <ReadProgress client:idle bands={bands} />
 
   <div class="site-header__bar">
-    <Wordmark />
-
-    <nav class="site-header__links" aria-label="Secciones">
-      {
-        NAV.map((item) => (
-          <a
-            href={item.href}
-            class="site-header__link"
-            aria-current={section === item.href.slice(1) ? 'page' : undefined}
-            data-active={section === item.href.slice(1)}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+    <nav class="crumbs" aria-label="Estás en">
+      <ol>
+        <li class="crumbs__home">
+          <Wordmark compact={crumbs.length > 0} />
+        </li>
+        {
+          crumbs.map((c, i) => {
+            const last = i === crumbs.length - 1;
+            const body = c.ch ? (
+              <span class="crumbs__chip" data-ch={c.ch}>
+                <span class="crumbs__num">{c.ch}</span>
+                <span class="crumbs__title">{c.label}</span>
+              </span>
+            ) : (
+              <span class="crumbs__text">{c.label}</span>
+            );
+            return (
+              <li>
+                {last || !c.href ? (
+                  <span class="crumbs__here" aria-current={last ? 'page' : undefined}>
+                    {body}
+                  </span>
+                ) : (
+                  <a class="crumbs__link" href={c.href}>
+                    {body}
+                  </a>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
     </nav>
 
-    <nav class="site-header__controls" aria-label="Preferencias">
-      <span class="site-header__rule" aria-hidden="true"></span>
-      <ThemeControls client:load />
-    </nav>
+    <button class="menu-btn" type="button" popovertarget="site-menu">
+      Menú
+      <span class="menu-btn__glyph" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div id="site-menu" class="site-menu" popover aria-label="Menú">
+    <MenuHub client:load chapters={chapterNav} upcoming={upcoming} section={section} />
   </div>
 </header>
+
+<script>
+  // Hang the menu under its button: the button can sit anywhere (the phone
+  // header scrolls), so place the popover from the button's live position.
+  const menu = document.getElementById('site-menu');
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  menu?.addEventListener('beforetoggle', (e) => {
+    if ((e as ToggleEvent).newState !== 'open' || !btn) return;
+    const r = btn.getBoundingClientRect();
+    menu.style.setProperty('--menu-top', `${Math.max(8, r.bottom + 8)}px`);
+    menu.style.setProperty('--menu-right', `${Math.max(8, window.innerWidth - r.right)}px`);
+  });
+</script>
 
 <style>
   .site-header {
@@ -53,84 +100,240 @@ const totalChapters = chapters.length + UPCOMING.length;
     top: 0;
     z-index: 50;
     background: var(--header);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--rule);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--line);
   }
   .site-header__bar {
     max-width: var(--measure);
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 0 var(--gutter);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 12px;
+    gap: 16px;
     min-width: 0;
     height: 60px;
   }
-  .site-header__links {
+
+  /* --- Trail ------------------------------------------------------------- */
+  .crumbs {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .crumbs ol {
     display: flex;
-    align-items: stretch;
-    gap: 26px;
-    font-size: 17px;
-    margin-right: 14px;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .crumbs li:last-child {
+    flex-shrink: 1;
+  }
+  /* A slanted cut between steps, drawn rather than typed. */
+  .crumbs li + li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1.5px;
+    height: 18px;
+    margin: 0 14px;
+    background: var(--mute);
+    transform: rotate(20deg);
+  }
+  .crumbs__link,
+  .crumbs__here {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-stretch: 106%;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--soft);
+    text-decoration: none;
     white-space: nowrap;
   }
-  .site-header__link {
-    color: var(--soft);
-    display: flex;
+  .crumbs__link:hover {
+    color: var(--ink);
+  }
+  .crumbs__link .crumbs__text {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-2);
+    text-underline-offset: 4px;
+  }
+  .crumbs__link:hover .crumbs__text {
+    text-decoration-color: currentColor;
+  }
+  .crumbs__here {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .crumbs__text,
+  .crumbs__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .crumbs__chip {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    transition:
-      color 0.2s ease,
-      box-shadow 0.2s ease;
+    gap: 8px;
+    min-width: 0;
+    padding: 3px 12px 3px 3px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--ch);
+    color: var(--on-ch);
   }
-  .site-header__link:hover {
-    color: var(--green);
-  }
-  .site-header__link[data-active='true'] {
-    color: var(--green);
-    box-shadow: inset 0 -2px 0 var(--green);
-  }
-  .site-header__controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .crumbs__num {
     flex-shrink: 0;
-    height: 60px;
-  }
-  .site-header__rule {
-    width: 1px;
-    height: 20px;
-    background: var(--rule);
-    margin-right: 6px;
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 7px;
+    /* Sits on the chapter colour, so it stays dark in both themes. */
+    background: var(--on-field);
+    color: var(--ch);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: 13px;
   }
 
-  @media (max-width: 619px) {
+  /* --- Menu button ------------------------------------------------------- */
+  .menu-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-stretch: 106%;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .menu-btn:hover {
+    background: var(--paper-2);
+  }
+  .menu-btn__glyph {
+    position: relative;
+    width: 14px;
+    height: 10px;
+  }
+  .menu-btn__glyph span {
+    position: absolute;
+    left: 0;
+    width: 14px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      transform 0.3s var(--snap),
+      top 0.3s var(--snap);
+  }
+  .menu-btn__glyph span:first-child {
+    top: 1px;
+  }
+  .menu-btn__glyph span:last-child {
+    top: 7px;
+  }
+  /* Open: the two bars cross into a close mark. */
+  .site-header:has(.site-menu:popover-open) .menu-btn {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .site-header:has(.site-menu:popover-open) .menu-btn__glyph span:first-child {
+    top: 4px;
+    transform: rotate(45deg);
+  }
+  .site-header:has(.site-menu:popover-open) .menu-btn__glyph span:last-child {
+    top: 4px;
+    transform: rotate(-45deg);
+  }
+
+  /* --- Menu panel (native popover: Esc and outside click close it) -------- */
+  .site-menu {
+    position: fixed;
+    inset: var(--menu-top, 68px) var(--menu-right, 16px) auto auto;
+    width: min(380px, calc(100vw - 16px));
+    max-height: calc(100dvh - var(--menu-top, 68px) - 12px);
+    margin: 0;
+    padding: 8px;
+    overflow: auto;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sticker);
+    background: var(--paper);
+    color: var(--ink);
+    transform-origin: top right;
+    transition:
+      opacity 0.16s ease,
+      transform 0.3s var(--snap),
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+  .site-menu:not(:popover-open) {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+  }
+  :global(:root[data-motion='off']) .site-menu {
+    transition: none;
+  }
+  @media (width <= 619px) {
+    /* On phones the header scrolls away, so reading keeps the screen; the
+       reader's own action bar stays pinned to the bottom. */
+    .site-header {
+      position: static;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
     .site-header__bar {
-      padding: 0 18px;
-      height: auto;
-      min-height: 54px;
+      height: 56px;
+      gap: 10px;
     }
-    .site-header__rule {
-      display: none;
+    .crumbs li + li::before {
+      margin: 0 10px;
     }
-    /* Nav links drop to their own full-width row under the wordmark. */
-    .site-header__links {
-      order: 3;
-      width: 100%;
-      margin-right: 0;
-      gap: 22px;
-      height: 48px;
-      border-top: 1px solid var(--rule);
-      justify-content: space-between;
-      font-size: 16px;
+    /* The chapter chip keeps only its number; the title is on the page. */
+    .crumbs__chip {
+      padding-right: 3px;
     }
-    .site-header__link {
-      flex: 1 1 0;
+    .crumbs__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-    .site-header__controls {
-      height: 54px;
+    .menu-btn {
+      padding: 0 12px 0 14px;
+    }
+    /* Full-width sheet under the header on phones. */
+    .site-menu {
+      inset: var(--menu-top, 64px) 8px auto 8px;
+      width: auto;
     }
   }
 </style>

@@ -1,98 +1,153 @@
 /* =============================================================================
    THEME — single source of truth for every colour in the app.
    -----------------------------------------------------------------------------
-   To re-theme the site, edit ONLY this file. Every component references these
-   custom properties (var(--green), var(--paper), …) and never hard-codes a hex
-   value, so changing a token here changes it everywhere, in both light & dark.
+   The look is "marchamo colours": white paper, ink, and one saturated colour
+   per chapter (like each year's windshield sticker). Every chapter screen uses
+   exactly two inks: its colour and ink.
 
-   Structure of each block:
-     1. BRAND      — the accent + its on-colour. Change these first.
-     2. SURFACES   — page/panel backgrounds.
-     3. TEXT       — foreground ink, from strongest to faintest.
-     4. LINES      — borders / rules / hairlines.
-     5. STATE      — success (green), error (red), and the celebratory sweep.
+   To re-theme, edit ONLY this file. Components reference these custom
+   properties and never hard-code a hex value.
 
-   The two blocks below (`:root` = light, `[data-theme="dark"]` = dark) MUST
-   define the same set of tokens. Add a token to one, add it to the other.
+   Blocks:
+     1. CHAPTER COLOURS — one field colour per chapter number (data-ch="NN").
+     2. SURFACES / TEXT / LINES — paper and ink, light and dark.
+     3. STATE — correct / incorrect.
+
+   Within a chapter context (any element with data-ch), three tokens resolve:
+     --ch       the chapter's field colour (sticker, track, buttons)
+     --on-ch    text/icons placed on --ch (always readable)
+     --ch-text  the chapter colour when used as text on paper (contrast-safe)
+   Outside a chapter they fall back to ink, so neutral pages stay two-ink too.
    ========================================================================== */
 
 :root {
-  /* 1. BRAND ---------------------------------------------------------------- */
-  --green: #1f6b45; /* accent: links, buttons, progress, "correct"    */
-  --on-green: #fff; /* text/icons placed on top of --green            */
-  --on-green-dim: #bedcc9; /* dimmed on-green (secondary text on accent)      */
+  /* 1. CHAPTER COLOURS (field) + their deep variant for text on white ------- */
+  --ch-01: #ff5a36;
+  --ch-01-deep: #c2361a;
+  --ch-02: #5b8cff;
+  --ch-02-deep: #2a55d6;
+  --ch-03: #f5bd0a;
+  --ch-03-deep: #8a6500;
+  --ch-04: #25c27a;
+  --ch-04-deep: #127a48;
+  --ch-05: #ff5fa2;
+  --ch-05-deep: #c0266a;
+  --ch-06: #22c3c9;
+  --ch-06-deep: #0b7c81;
+  --ch-07: #a487ff;
+  --ch-07-deep: #6a45d9;
+  --ch-08: #ff8f2e;
+  --ch-08-deep: #b35500;
+
+  /* Text placed on any chapter field. Same in both themes. */
+  --on-field: #111;
 
   /* 2. SURFACES ------------------------------------------------------------- */
-  --paper: #fff; /* base page background                            */
-  --tint: #f1f6f2; /* panels, selected chips, quiz explanation card   */
-  --tint-hi: #f8faf9; /* very light hover / inert card                   */
-  --tint-2: #e6efe9; /* pressed / deeper tint                           */
-  --select: #ddebe1; /* ::selection highlight                           */
-  --header: rgb(255 255 255 / 90%); /* sticky header (semi-transparent)       */
+  --paper: #fff; /* page                                         */
+  --paper-2: #f2f2f0; /* panels, pressed states, inert cards          */
+  --select: #ffe27a; /* ::selection                                  */
+  --header: rgb(255 255 255 / 92%);
 
-  /* 3. TEXT ----------------------------------------------------------------- */
-  --ink: #16211c; /* headings / strongest text                       */
-  --body: #1c2721; /* body copy                                       */
-  --soft: #5c6b62; /* secondary / lede text                           */
-  --mute: #8c978f; /* muted labels, metadata                          */
-  --mute2: #a8b2ab; /* fainter still                                   */
-  --faint: #b7c2ba; /* placeholder-level text                          */
+  /* TEXT */
+  --ink: #111; /* headings, strong UI, the second ink          */
+  --on-ink: #fff; /* text on an ink field                         */
+  --body: #1d1d1d; /* reading text                                 */
+  --soft: #474747; /* ledes, secondary text                        */
+  --mute: #686868; /* metadata (≥4.5:1 on paper)                   */
+  --faint: #a3a3a0; /* decorative only, never text                  */
 
-  /* 4. LINES ---------------------------------------------------------------- */
-  --rule: #e4eae5; /* default hairline border                         */
-  --rule-soft: #edf2ee; /* faint track behind progress bars                */
-  --rule-2: #d5e0d8; /* stronger border (unselected chips, checkboxes)  */
+  /* LINES */
+  --rule: #e3e3e0; /* hairlines                                    */
+  --rule-2: #c8c8c4; /* control outlines at rest                     */
+  --line: #111; /* the ink outline of stickers and controls     */
 
-  /* 5. STATE ---------------------------------------------------------------- */
-  --red: #a6462f; /* error / "incorrect"                             */
-  --red-bg: #faf1ee; /* error background                                */
-  /* Celebration sweep (correct-answer shimmer) — soft fills + saturated stops */
-  --sweep-a: #dff0e3;
-  --sweep-b: #d6eee8;
-  --sweep-c: #e4efd9;
-  --sweep-t1: #2e8c5a;
-  --sweep-t2: #1e8577;
-  --sweep-t3: #4e9339;
+  /* 3. STATE ---------------------------------------------------------------- */
+  --ok: #127a48; /* "correct" text on paper                      */
+  --ok-field: #25c27a; /* "correct" field                              */
+  --bad: #c2361a; /* "incorrect" text on paper                    */
+  --bad-field: #ff5a36; /* "incorrect" field                            */
+  --bad-bg: #ffece6;
+  --ok-bg: #e3f7ec;
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  /* 1. BRAND */
-  --green: #5fb183;
-  --on-green: #0e1411;
-  --on-green-dim: #1f3a2a;
+  /* Chapter fields keep their colour; on dark paper the field colour itself is
+     contrast-safe as text, so the deep variants point back at the fields. */
+  --ch-01-deep: var(--ch-01);
+  --ch-02-deep: var(--ch-02);
+  --ch-03-deep: var(--ch-03);
+  --ch-04-deep: var(--ch-04);
+  --ch-05-deep: var(--ch-05);
+  --ch-06-deep: var(--ch-06);
+  --ch-07-deep: var(--ch-07);
+  --ch-08-deep: var(--ch-08);
 
-  /* 2. SURFACES */
-  --paper: #0e1411;
-  --tint: #161e1a;
-  --tint-hi: #131a16;
-  --tint-2: #1d2721;
-  --select: #21402f;
-  --header: rgb(14 20 17 / 90%);
+  --paper: #141414;
+  --paper-2: #1f1f1e;
+  --select: #5a4a00;
+  --header: rgb(20 20 20 / 92%);
 
-  /* 3. TEXT */
-  --ink: #e9eeea;
-  --body: #d3dcd6;
-  --soft: #97a69c;
-  --mute: #7c8a82;
-  --mute2: #66736b;
-  --faint: #3e4b44;
+  --ink: #f1f1ee;
+  --on-ink: #141414;
+  --body: #dededa;
+  --soft: #b4b4af;
+  --mute: #92928d;
+  --faint: #55554f;
 
-  /* 4. LINES */
-  --rule: #212c26;
-  --rule-soft: #1a231e;
-  --rule-2: #2c3a33;
+  --rule: #2a2a28;
+  --rule-2: #3d3d3a;
+  --line: #f1f1ee;
 
-  /* 5. STATE */
-  --red: #d08a70;
-  --red-bg: #241915;
-  --sweep-a: #1b3226;
-  --sweep-b: #16332f;
-  --sweep-c: #21331c;
-  --sweep-t1: #6fc896;
-  --sweep-t2: #5cc4b4;
-  --sweep-t3: #8bcb6b;
+  --ok: #25c27a;
+  --ok-field: #25c27a;
+  --bad: #ff7a5c;
+  --bad-field: #ff5a36;
+  --bad-bg: #2c1a15;
+  --ok-bg: #12261b;
 
   color-scheme: dark;
+}
+
+/* --- Chapter context ------------------------------------------------------ */
+html {
+  --ch: var(--ink);
+  --on-ch: var(--on-ink);
+  --ch-text: var(--ink);
+}
+[data-ch='01'] {
+  --ch: var(--ch-01);
+  --ch-text: var(--ch-01-deep);
+}
+[data-ch='02'] {
+  --ch: var(--ch-02);
+  --ch-text: var(--ch-02-deep);
+}
+[data-ch='03'] {
+  --ch: var(--ch-03);
+  --ch-text: var(--ch-03-deep);
+}
+[data-ch='04'] {
+  --ch: var(--ch-04);
+  --ch-text: var(--ch-04-deep);
+}
+[data-ch='05'] {
+  --ch: var(--ch-05);
+  --ch-text: var(--ch-05-deep);
+}
+[data-ch='06'] {
+  --ch: var(--ch-06);
+  --ch-text: var(--ch-06-deep);
+}
+[data-ch='07'] {
+  --ch: var(--ch-07);
+  --ch-text: var(--ch-07-deep);
+}
+[data-ch='08'] {
+  --ch: var(--ch-08);
+  --ch-text: var(--ch-08-deep);
+}
+[data-ch]:not([data-ch='']) {
+  --on-ch: var(--on-field);
 }

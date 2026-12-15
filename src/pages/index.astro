@@ -6,12 +6,15 @@ import { UPCOMING } from '@/lib/config';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
+const tiles = [
+  ...chapters.map((c) => ({ num: c.num, title: c.title, soon: false })),
+  ...UPCOMING.map((c) => ({ num: c.num, title: c.title, soon: true })),
+];
 ---
 
 <BaseLayout section="home">
-  <main class="home">
+  <main class="home" id="main">
     <section class="home__hero">
-      <p class="kicker">Teórico · Costa Rica</p>
       <h1>Todo lo que hay que saber antes de tomar el volante.</h1>
       <p class="home__lede">
         El examen teórico se rinde por separado para automóvil y motocicleta. Elegí con cuál vas a
@@ -19,20 +22,38 @@ const total = chapters.length + UPCOMING.length;
       </p>
     </section>
 
-    <section class="home__tracks">
+    <section class="home__tracks" aria-label="Elegí tu licencia">
       <a class="track track--active" href="/capitulos">
-        <span class="track__kicker">Licencia B1</span>
-        <span class="track__title">Automóvil</span>
+        <span class="track__head">
+          <span class="track__title">Automóvil</span>
+          <span class="track__licence">Licencia B1</span>
+        </span>
         <span class="track__desc">
           Ocho capítulos de estudio con preguntas de práctica, a partir del manual oficial y la Ley
           de Tránsito 9078.
         </span>
+
+        <span class="windshield" aria-hidden="true">
+          {
+            tiles.map((t) => (
+              <span
+                class:list={['windshield__tile', { 'windshield__tile--soon': t.soon }]}
+                data-ch={t.num}
+              >
+                <span class="numeral windshield__num">{t.num}</span>
+              </span>
+            ))
+          }
+        </span>
+
         <HomeTrackCta client:idle chapters={chapters} total={total} />
       </a>
 
       <div class="track track--soon">
-        <span class="track__kicker">Licencia A</span>
-        <span class="track__title">Motocicleta</span>
+        <span class="track__head">
+          <span class="track__title">Motocicleta</span>
+          <span class="track__licence">Licencia A</span>
+        </span>
         <span class="track__desc">
           Capítulos específicos de conducción en dos ruedas: equipo de protección, maniobras y
           circulación entre carriles.
@@ -47,136 +68,206 @@ const total = chapters.length + UPCOMING.length;
   .home {
     max-width: var(--measure);
     margin: 0 auto;
-    padding: 0 28px 100px;
+    padding: 0 var(--gutter) 96px;
   }
   .home__hero {
-    padding: 104px 0 88px;
-    max-width: 760px;
+    padding: 72px 0 52px;
   }
   .home__hero h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(42px, 6.2vw, 70px);
-    line-height: 1.03;
-    letter-spacing: -0.03em;
-    font-weight: 600;
+    font-stretch: 120%;
+    font-weight: 900;
+    font-size: clamp(44px, 7.4vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
     margin: 0 0 26px;
-    text-wrap: balance;
-  }
-  .kicker {
-    margin: 0 0 28px;
+    max-width: 13em;
   }
   .home__lede {
     font-size: 21px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--soft);
     margin: 0;
-    max-width: 600px;
+    max-width: 32em;
     text-wrap: pretty;
   }
 
   .home__tracks {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 20px;
-    padding-bottom: 40px;
+    align-items: stretch;
   }
 
   .track {
     display: flex;
     flex-direction: column;
-    text-align: left;
-    padding: 44px 40px 40px;
+    gap: 14px;
+    padding: 30px 30px 28px;
+    border-radius: var(--r-sticker);
+    color: var(--ink);
+    text-decoration: none;
   }
-  .track__kicker {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 22px;
+  .track__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
   }
   .track__title {
-    font-family: var(--font-serif);
-    font-size: 38px;
-    font-weight: 600;
-    letter-spacing: -0.024em;
-    line-height: 1.1;
-    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .track__licence {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1.5px solid currentcolor;
   }
   .track__desc {
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--soft);
-    margin-bottom: 32px;
-    max-width: 340px;
+    max-width: 30em;
     text-wrap: pretty;
   }
 
   .track--active {
-    border: 1px solid var(--rule);
+    border: 1.5px solid var(--line);
     background: var(--paper);
-    color: var(--ink);
-    transition:
-      border-color 0.2s ease,
-      background 0.2s ease;
+    transition: background 0.2s ease;
   }
   .track--active:hover {
-    border-color: var(--green);
-    background: var(--tint-hi);
+    background: var(--paper-2);
     color: var(--ink);
   }
 
+  /* The windshield: one sticker per chapter, in chapter order. */
+  .windshield {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 8px;
+  }
+  .windshield__tile {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: end start;
+    padding: 6px 7px;
+    border-radius: 10px;
+    background: var(--ch);
+    color: var(--on-ch);
+    transition: transform 0.34s var(--snap);
+  }
+  .windshield__tile::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in srgb, var(--on-ch) 38%, transparent);
+    border-radius: 7px;
+  }
+  .windshield__tile--soon {
+    background: transparent;
+    color: var(--mute);
+    border: 1.5px dashed var(--rule-2);
+  }
+  .windshield__tile--soon::before {
+    inset: 6px 6px auto auto;
+    width: 12px;
+    height: 5px;
+    border: none;
+    border-radius: 3px;
+    background: var(--ch);
+  }
+  .windshield__num {
+    font-size: clamp(20px, 2.6vw, 30px);
+  }
+  .track--active:hover .windshield__tile {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  .track--active:hover .windshield__tile:nth-child(2n) {
+    transform: translateY(-2px) rotate(2deg);
+    transition-delay: 30ms;
+  }
+
   .track--soon {
-    border: 1px solid var(--rule-soft);
-    background: var(--tint-hi);
+    border: 1.5px dashed var(--rule-2);
+    color: var(--mute);
   }
-  .track--soon .track__title,
   .track--soon .track__desc {
-    color: var(--mute2);
-  }
-  .track--soon .track__kicker {
-    color: var(--faint);
+    color: var(--mute);
   }
   .track__soon {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--faint);
     margin-top: auto;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
   }
 
   /* CTA line rendered by the HomeTrackCta island. */
   :global(.track-cta) {
     display: flex;
-    align-items: baseline;
-    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
     margin-top: auto;
   }
   :global(.track-cta__label) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 22px;
+    border-radius: var(--r-ctl);
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 800;
     font-size: 17px;
-    color: var(--green);
-    font-weight: 600;
+  }
+  :global(.track-cta__label svg) {
+    width: 18px;
+    height: 18px;
   }
   :global(.track-cta__status) {
     font-size: 15px;
-    color: var(--mute);
+    color: var(--soft);
   }
 
-  @media (max-width: 939px) {
+  @media (width <= 939px) {
     .home__tracks {
       grid-template-columns: 1fr;
     }
   }
-  @media (max-width: 619px) {
-    .home {
-      padding: 0 18px 100px;
-    }
+  @media (width <= 619px) {
     .home__hero {
-      padding: 56px 0 52px;
+      padding: 40px 0 32px;
+    }
+    .home__lede {
+      font-size: 18px;
     }
     .track {
-      padding: 30px 24px 28px;
+      padding: 22px 18px 20px;
+    }
+    .track__title {
+      font-size: 34px;
+    }
+    .windshield {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .windshield__tile {
+      aspect-ratio: 5 / 4;
+    }
+    .windshield__num {
+      font-size: 24px;
     }
   }
 </style>

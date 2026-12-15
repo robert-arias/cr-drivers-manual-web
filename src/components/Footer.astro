@@ -2,14 +2,34 @@
 import { SITE } from '@/lib/config';
 ---
 
-<footer>{SITE.footer}</footer>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p>{SITE.footer}</p>
+    <p class="site-footer__note">
+      Proyecto independiente. Sin relación con el MOPT ni el COSEVI. Sin cuentas, sin anuncios y sin
+      costo.
+    </p>
+  </div>
+</footer>
 
 <style>
-  footer {
-    border-top: 1px solid var(--rule);
-    padding: 40px 28px;
-    font-size: 15px;
-    color: var(--mute2);
-    text-align: center;
+  .site-footer {
+    border-top: 1.5px solid var(--line);
+    padding: 32px var(--gutter) 40px;
+  }
+  .site-footer__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    justify-content: space-between;
+  }
+  .site-footer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--mute);
+    max-width: 52ch;
   }
 </style>

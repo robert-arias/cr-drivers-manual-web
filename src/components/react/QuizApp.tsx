@@ -182,68 +182,81 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   const answered = picked !== null;
   const ok = picked !== null && picked >= 0 && q.options[picked]?.id === q.answer;
   const qd = q.d ?? 2;
-  const diffColor = qd === 3 ? 'var(--red)' : qd === 2 ? 'var(--ink)' : 'var(--green)';
   const party = ok && motionEnabled();
   const source = sourceInfo(q.src, manifest);
+  const chapter = manifest.chapters.find((c) => c.slug === q.chapter);
+  const chNum = chapter?.num ?? '';
 
   return (
-    <main className="quiz">
+    <main className="quiz" id="main" data-ch={chNum}>
       <div className="quiz__top">
-        <a className="link-mono" href="/capitulos">
-          <span>←</span>
-          <span>Salir</span>
-        </a>
         <span className="quiz__set">{config.name}</span>
         <span className="quiz__meta">
           {config.timerMode !== 'off' && (
             <span
-              className="quiz__timer"
-              style={{
-                color: config.timerMode === 'race' && qLeft <= 5 ? 'var(--red)' : 'var(--mute)',
-              }}
+              className="quiz__timer tabular"
+              data-urgent={config.timerMode === 'race' && qLeft <= 5}
             >
               {config.timerMode === 'race' ? clock(qLeft) : clock(elapsed)}
             </span>
           )}
-          <span className="quiz__counter">
+          <span className="quiz__counter tabular">
             {qIndex + 1} / {questions.length}
           </span>
         </span>
       </div>
 
-      <div className="quiz__dots">
+      <ol className="quiz__dots" aria-label="Progreso de la práctica">
         {questions.map((_, i) => {
           const a = answers[i];
-          const color = a
-            ? a.ok
-              ? 'var(--green)'
-              : 'var(--red)'
-            : i === qIndex
-              ? 'var(--ink)'
-              : 'var(--rule)';
-          return <span key={i} className="quiz__dot" style={{ background: color }} />;
+          const state = a ? (a.ok ? 'ok' : 'bad') : i === qIndex ? 'here' : 'todo';
+          const label = a
+            ? `Pregunta ${i + 1}: ${a.ok ? 'correcta' : 'fallada'}`
+            : `Pregunta ${i + 1}${i === qIndex ? ' (actual)' : ''}`;
+          return (
+            <li key={i} className="quiz__dot" data-state={state}>
+              <span className="sr-only">{label}</span>
+            </li>
+          );
         })}
-      </div>
+      </ol>
 
-      <div className="quiz__diff">
-        <span className="bars">
-          {[1, 2, 3].map((k) => (
-            <span
-              key={k}
-              className="bars__bar"
-              style={{
-                height: `${3 + k * 3}px`,
-                background: k <= qd ? diffColor : 'var(--rule-2)',
-              }}
-            />
-          ))}
+      <div className="sticker quiz__card">
+        <span className="sticker__micro" aria-hidden="true">
+          <span>
+            {`${chapter ? `Capítulo ${chapter.num} · ${chapter.title} · ` : ''}${config.name} · `.repeat(
+              6,
+            )}
+          </span>
         </span>
-        <span className="quiz__diff-label" style={{ color: diffColor }}>
-          {DIFFICULTY_LABELS[qd]}
-        </span>
+        <div className="quiz__card-top">
+          {chapter && (
+            <span className="quiz__chapter">
+              <span className="numeral quiz__chapter-num" aria-hidden="true">
+                {chapter.num}
+              </span>
+              <span className="quiz__chapter-title">
+                <span className="sr-only">Capítulo {chapter.num}: </span>
+                {chapter.title}
+              </span>
+            </span>
+          )}
+          <span className="quiz__diff">
+            <span className="bars" aria-hidden="true">
+              {[1, 2, 3].map((k) => (
+                <span
+                  key={k}
+                  className="bars__bar"
+                  data-lit={k <= qd}
+                  style={{ height: `${4 + k * 3}px` }}
+                />
+              ))}
+            </span>
+            {DIFFICULTY_LABELS[qd]}
+          </span>
+        </div>
+        <h1 className="quiz__q">{q.q}</h1>
       </div>
-
-      <h1 className="quiz__q">{q.q}</h1>
 
       <div className="quiz__options">
         {q.options.map((opt, i) => {
@@ -265,7 +278,9 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
               disabled={answered}
               onClick={() => pick(i)}
             >
-              <span className="option__key">{i + 1}</span>
+              <span className="option__key" aria-hidden="true">
+                {i + 1}
+              </span>
               <span className="option__text">{opt.text}</span>
               <span className="option__mark">
                 {answered && isAnswer ? 'Correcta' : answered && isPicked ? 'Tu respuesta' : ''}
@@ -278,18 +293,25 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
 
       {answered ? (
         <>
-          <div className="verdict" style={{ borderLeftColor: ok ? 'var(--green)' : 'var(--red)' }}>
-            <p
-              className={`verdict__tag${party ? ' verdict__tag--party' : ''}`}
-              style={{ color: ok ? 'var(--green)' : 'var(--red)' }}
-            >
+          <div className="verdict" data-ok={ok} role="status">
+            <p className={`verdict__tag${party ? ' verdict__tag--party' : ''}`}>
+              <span className="verdict__icon" aria-hidden="true" />
               {ok ? 'Correcto' : 'Incorrecto'}
             </p>
             <p className="verdict__why">{q.why}</p>
             <div className="verdict__source">
               <p className="verdict__source-label">Fuente</p>
               <button type="button" className="verdict__source-link" onClick={openSource}>
-                {source.label} →
+                {source.label}
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 10h12M11 5l5 5-5 5"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
               <p className="verdict__law">{manifest.law}</p>
             </div>
@@ -297,6 +319,15 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
           <div className="quiz__advance">
             <button type="button" className="btn btn--primary" onClick={next}>
               {qIndex + 1 >= questions.length ? 'Ver resultados' : 'Siguiente pregunta'}
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 10h12M11 5l5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
             <span className="quiz__advance-hint">o presioná Enter</span>
           </div>

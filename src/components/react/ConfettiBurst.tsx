@@ -13,7 +13,8 @@ export interface Seed {
   delay: string;
 }
 
-const HUES = ['var(--green)', 'var(--sweep-t2)', 'var(--sweep-t3)'];
+/** Confetti in the eight chapter colours. */
+const HUES = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `var(--ch-0${n})`);
 
 /** Animation phase: `seed` (placed, not yet moving) → `fly` (animating) → null. */
 export type BurstPhase = 'seed' | 'fly' | null;
@@ -38,7 +39,7 @@ export function useConfetti() {
         rot: Math.round(Math.random() * 320 - 160),
         size: `${(3 + Math.random() * 5).toFixed(1)}px`,
         round: Math.random() > 0.45,
-        hue: n % 3,
+        hue: n % HUES.length,
         dur: `${Math.round(620 + Math.random() * 480)}ms`,
         delay: `${Math.round(Math.random() * 150)}ms`,
       });

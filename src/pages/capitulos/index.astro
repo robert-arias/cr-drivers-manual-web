@@ -10,27 +10,31 @@ const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
 ---
 
-<BaseLayout section="capitulos" title="Capítulos">
-  <main class="index">
+<BaseLayout section="capitulos" title="Capítulos" crumbs={[{ label: 'Capítulos' }]}>
+  <main class="index" id="main">
     <section class="index__hero">
-      <a class="back" href="/"><span>←</span><span>Inicio</span></a>
-      <p class="kicker">Licencia B1 · Automóvil</p>
       <h1>Ocho capítulos, en orden.</h1>
+      <p class="index__track">Licencia B1 · Automóvil</p>
       <StartCta client:idle chapters={chapters} />
     </section>
 
     <ol class="chapters" role="list">
       {
         chapters.map((c) => (
-          <li>
+          <li data-ch={c.num}>
             <a class="chapter-row" href={`/capitulos/${c.slug}`} data-chapter-row>
-              <span class="chapter-row__num">{c.num}</span>
-              <span class="chapter-row__body">
-                <span class="chapter-row__title">{c.title}</span>
-                <span class="chapter-row__blurb">{c.blurb}</span>
+              <span class="chapter-tile" aria-hidden="true">
+                <span class="numeral chapter-tile__num">{c.num}</span>
               </span>
-              <span class="chapter-row__status">
-                <ChapterBadge client:visible slug={c.slug} sections={c.sectionCount} />
+              <span class="chapter-row__body">
+                <span class="chapter-row__title">
+                  <span class="sr-only">Capítulo {c.num}: </span>
+                  {c.title}
+                </span>
+                <span class="chapter-row__blurb">{c.blurb}</span>
+                <span class="chapter-row__status">
+                  <ChapterBadge client:visible slug={c.slug} sections={c.sectionCount} />
+                </span>
               </span>
             </a>
           </li>
@@ -38,14 +42,19 @@ const total = chapters.length + UPCOMING.length;
       }
       {
         UPCOMING.map((c) => (
-          <li>
+          <li data-ch={c.num}>
             <div class="chapter-row chapter-row--soon">
-              <span class="chapter-row__num">{c.num}</span>
-              <span class="chapter-row__body">
-                <span class="chapter-row__title">{c.title}</span>
-                <span class="chapter-row__blurb">{c.blurb}</span>
+              <span class="chapter-tile chapter-tile--soon" aria-hidden="true">
+                <span class="numeral chapter-tile__num">{c.num}</span>
               </span>
-              <span class="chapter-row__status chapter-row__status--soon">Próximamente</span>
+              <span class="chapter-row__body">
+                <span class="chapter-row__title">
+                  <span class="sr-only">Capítulo {c.num}: </span>
+                  {c.title}
+                </span>
+                <span class="chapter-row__blurb">{c.blurb}</span>
+                <span class="chapter-row__status chapter-row__status--soon">Próximamente</span>
+              </span>
             </div>
           </li>
         ))
@@ -54,129 +63,181 @@ const total = chapters.length + UPCOMING.length;
 
     <ProgressLine client:idle chapters={chapters} total={total} />
 
-    <section class="exam-panel">
+    <section class="exam-panel sticker" aria-labelledby="exam-title">
+      <span class="sticker__micro" aria-hidden="true">
+        <span>{'Simulacro · Todos los capítulos · '.repeat(10)}</span>
+      </span>
       <div>
-        <h2>Simulacro de examen</h2>
+        <h2 id="exam-title">Simulacro de examen</h2>
         <p>
           Preguntas mezcladas de todos los capítulos disponibles, con explicación inmediata y enlace
           a la fuente después de cada respuesta.
         </p>
       </div>
-      <a class="btn btn--primary" href="/practica/examen?set=all">Comenzar práctica</a>
+      <a class="btn btn--ink" href="/practica/examen?set=all">
+        Comenzar práctica
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+          ><path
+            d="M3.5 10h12M11 5l5 5-5 5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path></svg
+        >
+      </a>
     </section>
   </main>
 </BaseLayout>
 
 <style>
   .index {
-    max-width: var(--measure);
+    max-width: 980px;
     margin: 0 auto;
-    padding: 0 28px 100px;
+    padding: 0 var(--gutter) 96px;
   }
   .index__hero {
-    padding: 104px 0 56px;
-    max-width: 760px;
-  }
-  .back {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 38px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .back:hover {
-    color: var(--green);
-  }
-  .kicker {
-    margin: 0 0 22px;
+    padding: 48px 0 40px;
   }
   .index__hero h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(38px, 5.4vw, 58px);
-    line-height: 1.05;
-    letter-spacing: -0.028em;
-    font-weight: 600;
-    margin: 0 0 26px;
-    text-wrap: balance;
+    font-stretch: 118%;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+    max-width: 11em;
+  }
+  .index__track {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--soft);
+    margin: 0 0 28px;
   }
 
   .chapters {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1.5px solid var(--line);
   }
   .chapter-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 36px;
+    gap: 24px;
     align-items: flex-start;
-    width: 100%;
-    text-align: left;
-    padding: 36px 14px;
+    padding: 22px 8px;
     border-bottom: 1px solid var(--rule);
     color: var(--ink);
+    text-decoration: none;
     transition: background 0.16s ease;
   }
   a.chapter-row:hover {
-    background: var(--tint-hi);
+    background: var(--paper-2);
     color: var(--ink);
   }
-  .chapter-row--soon {
-    opacity: 0.42;
+  a.chapter-row:hover .chapter-tile {
+    transform: rotate(-3deg);
   }
-  .chapter-row__num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
+
+  /* Each chapter's sticker tile. Read chapters get a punch. */
+  .chapter-tile {
+    position: relative;
+    display: grid;
+    place-items: end start;
+    width: 96px;
+    height: 84px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--ch);
+    color: var(--on-ch);
+    transition: transform 0.3s var(--snap);
+  }
+  .chapter-tile::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid color-mix(in srgb, var(--on-ch) 38%, transparent);
+    border-radius: 11px;
+  }
+  .chapter-tile::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--on-ch);
+    transform: scale(0);
+    transition: transform 0.34s var(--snap);
+  }
+  .chapter-row[data-read='true'] .chapter-tile::after {
+    transform: scale(1);
+  }
+  .chapter-tile__num {
+    font-size: 46px;
+  }
+  .chapter-tile--soon {
+    background: transparent;
     color: var(--mute);
-    padding-top: 12px;
-    min-width: 34px;
+    border: 1.5px dashed var(--rule-2);
   }
-  .chapter-row[data-read='true'] .chapter-row__num {
-    color: var(--green);
+  .chapter-tile--soon::before {
+    inset: auto 10px 10px auto;
+    width: 22px;
+    height: 6px;
+    border: none;
+    border-radius: 3px;
+    background: var(--ch);
   }
+
   .chapter-row__body {
     flex: 1;
-    min-width: 200px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .chapter-row__title {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 29px;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-    line-height: 1.22;
-    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-stretch: 108%;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
     text-wrap: balance;
   }
   .chapter-row__blurb {
-    display: block;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--soft);
-    max-width: 560px;
+    max-width: 38em;
     text-wrap: pretty;
   }
   .chapter-row__status {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding-top: 14px;
-    text-align: right;
-    min-width: 130px;
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
   }
   .chapter-row__status--soon {
     color: var(--mute);
   }
+  .chapter-row--soon .chapter-row__title,
+  .chapter-row--soon .chapter-row__blurb {
+    color: var(--mute);
+  }
 
   /* ChapterBadge island */
+  :global(.ch-status) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
   :global(.ch-status[data-state='done']) {
-    color: var(--green);
+    color: var(--ink);
   }
   :global(.ch-status[data-state='progress']) {
     color: var(--ink);
@@ -184,79 +245,104 @@ const total = chapters.length + UPCOMING.length;
   :global(.ch-status[data-state='new']) {
     color: var(--mute);
   }
+  :global(.ch-status__dot) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+  }
+  :global(.ch-status[data-state='progress'] .ch-status__dot) {
+    background: linear-gradient(90deg, var(--ch) 50%, transparent 50%);
+  }
+  :global(.ch-status[data-state='done'] .ch-status__dot) {
+    background: var(--ch);
+  }
 
   /* StartCta island */
   :global(.start-cta) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
-  }
-  :global(.start-cta .btn) {
-    padding: 18px 42px;
+    gap: 14px 18px;
   }
   :global(.start-cta__hint) {
     font-size: 16px;
-    color: var(--mute);
+    color: var(--soft);
   }
 
-  .progress-line {
-    margin: 34px 0 0;
-    padding: 0 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--mute);
+  .progress-line,
+  :global(.progress-line) {
+    margin: 24px 0 0;
+    padding: 0 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--soft);
   }
 
   .exam-panel {
-    margin-top: 72px;
-    padding: 44px;
-    background: var(--tint);
+    margin-top: 56px;
+    padding: 36px 36px 34px;
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
-    align-items: center;
+    gap: 24px 32px;
+    align-items: flex-end;
     justify-content: space-between;
   }
   .exam-panel h2 {
-    font-family: var(--font-serif);
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.05;
+    margin: 0 0 10px;
   }
   .exam-panel p {
     font-size: 17px;
-    line-height: 1.6;
-    color: var(--soft);
+    line-height: 1.55;
     margin: 0;
-    max-width: 480px;
+    max-width: 30em;
     text-wrap: pretty;
+    color: color-mix(in srgb, var(--on-ch) 82%, var(--ch));
   }
 
-  @media (max-width: 619px) {
-    .index {
-      padding: 0 18px 100px;
-    }
+  @media (width <= 619px) {
     .index__hero {
-      padding: 56px 0 40px;
+      padding: 28px 0 28px;
+    }
+    .index__hero h1 {
+      font-size: 42px;
     }
     .chapter-row {
-      gap: 14px 0;
-      padding: 28px 2px;
+      gap: 16px;
+      padding: 18px 2px;
     }
-    .chapter-row__num {
-      padding-top: 4px;
+    .chapter-tile {
+      width: 70px;
+      height: 64px;
+      padding: 8px 9px;
+      border-radius: 13px;
     }
-    .chapter-row__status {
-      padding-top: 0;
-      text-align: left;
-      min-width: 0;
-      padding-left: 34px;
+    .chapter-tile::before {
+      border-radius: 9px;
+    }
+    .chapter-tile::after {
+      top: 9px;
+      right: 9px;
+      width: 11px;
+      height: 11px;
+    }
+    .chapter-tile__num {
+      font-size: 34px;
+    }
+    .chapter-row__title {
+      font-size: 20px;
+    }
+    .chapter-row__blurb {
+      font-size: 15px;
     }
     .exam-panel {
-      padding: 28px 22px;
+      padding: 28px 20px 22px;
+    }
+    .exam-panel h2 {
+      font-size: 27px;
     }
   }
 </style>

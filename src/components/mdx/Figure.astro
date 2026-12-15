@@ -30,41 +30,48 @@ const { caption, src, alt } = Astro.props;
 
 <style>
   .chapter-figure {
-    margin: 40px 0 34px;
+    margin: 32px 0 30px;
   }
   .chapter-figure img {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--rule);
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
   }
   .chapter-figure__frame {
-    height: 250px;
+    height: 230px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background-color: var(--paper-2);
     background-image: repeating-linear-gradient(
       135deg,
-      var(--rule-soft) 0px,
-      var(--rule-soft) 9px,
-      var(--tint-hi) 9px,
-      var(--tint-hi) 18px
+      transparent 0 10px,
+      color-mix(in srgb, var(--ch) 28%, transparent) 10px 11.5px
     );
-    border: 1px solid var(--rule);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .chapter-figure__label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--mute);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
     background: var(--paper);
-    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+  @media (width <= 619px) {
+    .chapter-figure__frame {
+      height: 120px;
+    }
   }
   .chapter-figure figcaption {
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--mute);
-    margin-top: 12px;
+    margin-top: 10px;
   }
 </style>

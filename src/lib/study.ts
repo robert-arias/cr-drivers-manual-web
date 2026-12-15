@@ -10,6 +10,20 @@ export interface SectionMeta {
   title: string;
   /** DOM id of the section block, for deep links. */
   id: string;
+  /** Word count of the section's prose: sizes its segment in the reading track. */
+  words: number;
+}
+
+/** Count words per `## H2` section in a chapter's raw MDX body (tags stripped). */
+function sectionWordCounts(body: string): number[] {
+  const parts = body.split(/^## .*$/m).slice(1);
+  return parts.map((part) => {
+    const text = part
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[#*_>`[\]()]/g, ' ')
+      .trim();
+    return text ? text.split(/\s+/).length : 0;
+  });
 }
 
 /** All published chapters, ordered by their `order` field. */
@@ -21,7 +35,10 @@ export async function getChapters(): Promise<ChapterEntry[]> {
 /** Section titles/ids for a chapter, derived from its `## H2` headings. */
 export async function getSections(entry: ChapterEntry): Promise<SectionMeta[]> {
   const { headings } = await render(entry);
-  return headings.filter((h) => h.depth === 2).map((h) => ({ title: h.text, id: `sec-${h.slug}` }));
+  const words = sectionWordCounts(entry.body ?? '');
+  return headings
+    .filter((h) => h.depth === 2)
+    .map((h, i) => ({ title: h.text, id: `sec-${h.slug}`, words: words[i] ?? 0 }));
 }
 
 /** Compact chapter metadata used by home/index/reader islands. */

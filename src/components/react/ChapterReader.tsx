@@ -7,13 +7,13 @@ import {
   setChapterRead,
   type Progress,
 } from '@/lib/progress';
-import { motionEnabled, soundEnabled } from '@/lib/prefs';
-import { blip } from '@/lib/sound';
+import { motionEnabled } from '@/lib/prefs';
 import { SummaryController } from '@/lib/summary-controller';
 
 export interface SectionMeta {
   title: string;
   id: string;
+  words: number;
 }
 export interface AdjacentChapter {
   slug: string;
@@ -34,6 +34,9 @@ interface Props {
 }
 
 const OVERVIEW = -1;
+
+/** Reading time in whole minutes (≈200 words per minute, at least 1). */
+const minutes = (words: number) => Math.max(1, Math.round(words / 200));
 
 export default function ChapterReader({
   slug,
@@ -56,6 +59,7 @@ export default function ChapterReader({
   const sectionEls = useRef<HTMLElement[]>([]);
   const summaryCtl = useRef<SummaryController | null>(null);
   const mounted = useRef(false);
+  const lastIndex = useRef<number>(OVERVIEW);
 
   // One-time: relocate the server-rendered prose into the article column,
   // wire up section elements, teasers, initial section from the URL.
@@ -99,6 +103,7 @@ export default function ChapterReader({
       setResume({ href: '/practica/examen?resume=1' });
     }
     mounted.current = true;
+    lastIndex.current = start;
     setIndex(start);
     if (start >= 0) markSeen(slug, start);
 
@@ -116,7 +121,22 @@ export default function ChapterReader({
     if (index >= 0) {
       markSeen(slug, index);
       window.scrollTo({ top: 0 });
+      // Paging snaps one section: in from the side you're heading, one overshoot.
+      const from = lastIndex.current;
+      const el = sectionEls.current[index];
+      if (el && from >= 0 && from !== index && motionEnabled()) {
+        const dx = index > from ? 28 : -28;
+        el.animate(
+          [
+            { transform: `translateX(${dx}px)`, opacity: 0 },
+            { transform: `translateX(${dx * -0.08}px)`, opacity: 1, offset: 0.62 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' },
+        );
+      }
     }
+    lastIndex.current = index;
   }, [index, slug]);
 
   const activeEl = () => sectionEls.current[index];
@@ -124,15 +144,13 @@ export default function ChapterReader({
   const toggleSummary = () => {
     const el = activeEl();
     if (!el || !summaryCtl.current) return;
-    const next = !summary;
-    blip(next ? 540 : 660, 0.07, soundEnabled());
-    setSummary(next);
-    if (next) void summaryCtl.current.enter(el);
+    const nextOn = !summary;
+    setSummary(nextOn);
+    if (nextOn) void summaryCtl.current.enter(el);
     else void summaryCtl.current.exit(el);
   };
 
   const goSection = (i: number) => {
-    blip(620, 0.04, soundEnabled());
     setIndex(i);
   };
 
@@ -141,6 +159,8 @@ export default function ChapterReader({
   const done = total > 0 && seenN >= total;
   const overview = index === OVERVIEW;
   const isLast = index === total - 1;
+  // Sum of the per-section times, so the masthead total matches the track.
+  const totalMin = sections.reduce((a, s) => a + minutes(s.words), 0);
 
   const startLabel =
     seenN === 0 ? 'Empezar capítulo' : done ? 'Releer desde el inicio' : 'Continuar';
@@ -150,7 +170,7 @@ export default function ChapterReader({
   };
 
   // --- prev / next targets --------------------------------------------------
-  const prevBtn = useMemo(() => {
+  const prevBtn = useMemo<PagerTarget>(() => {
     if (index > 0) {
       return { label: sections[index - 1].title, onClick: () => goSection(index - 1) };
     }
@@ -160,7 +180,7 @@ export default function ChapterReader({
     return { label: 'Índice', href: '/capitulos' };
   }, [index, sections, prev]);
 
-  const nextBtn = useMemo(() => {
+  const nextBtn = useMemo<PagerTarget>(() => {
     if (index < total - 1) {
       return { label: sections[index + 1].title, onClick: () => goSection(index + 1) };
     }
@@ -172,173 +192,204 @@ export default function ChapterReader({
 
   const toggleSectionRead = () => {
     const isSeen = !!seen[index];
-    blip(isSeen ? 460 : 740, 0.07, soundEnabled());
     setSectionSeen(slug, index, !isSeen);
   };
   const toggleChapterRead = () => {
-    blip(done ? 460 : 760, 0.08, soundEnabled());
     setChapterRead(slug, total, !done);
   };
 
+  const micro = `${title} · Capítulo ${num} · Licencia B1 · `.repeat(6);
+
   return (
     <div className="reader">
-      <aside className="reader__outline">
-        <p className="outline__kicker">Capítulo {num}</p>
-        <p className="outline__title">{title}</p>
-        <div className="outline__track">
-          <div
-            className="outline__track-fill"
-            style={{ width: `${total ? Math.round((seenN / total) * 100) : 0}%` }}
-          />
-        </div>
-        <p className="outline__count">
-          {seenN} de {total} secciones
-        </p>
+      {/* Outline rail (wide screens) */}
+      <aside className="reader__outline" aria-label="Secciones del capítulo">
         <nav className="outline__nav">
           <button
             type="button"
             className="outline__item"
-            data-active={overview}
+            aria-current={overview ? 'step' : undefined}
             onClick={() => setIndex(OVERVIEW)}
           >
-            <span className="outline__item-num">—</span>
+            <span className="outline__dot outline__dot--plain" aria-hidden="true" />
             <span className="outline__item-title">Vista general</span>
-            <span className="outline__check" />
           </button>
           {sections.map((s, j) => (
             <button
               key={s.id}
               type="button"
               className="outline__item"
-              data-active={!overview && j === index}
+              aria-current={!overview && j === index ? 'step' : undefined}
               data-seen={!!seen[j]}
               onClick={() => goSection(j)}
             >
-              <span className="outline__item-num">{String(j + 1).padStart(2, '0')}</span>
-              <span className="outline__item-title">{s.title}</span>
-              <span className="outline__check">
-                <span className="check-mark" />
+              <span className="outline__dot" aria-hidden="true">
+                {j + 1}
+              </span>
+              <span className="outline__item-title">
+                {s.title}
+                {seen[j] && <span className="sr-only"> (leída)</span>}
               </span>
             </button>
           ))}
         </nav>
-        <div className="outline__back">
-          <a className="link-mono" href="/capitulos">
-            <span>←</span>
-            <span>Capítulos</span>
-          </a>
-        </div>
+        <p className="outline__count">
+          {seenN} de {total} secciones leídas
+        </p>
       </aside>
 
       <div className="reader__article">
         {resume && (
           <a className="resume-banner" href={resume.href}>
-            Volver a la práctica →
+            <ArrowLeft />
+            Volver a la práctica
           </a>
         )}
 
-        {/* Overview chrome */}
+        {/* The chapter's sticker: colour, numeral, counts, punched track */}
+        <header className="sticker masthead" data-overview={overview}>
+          <span className="sticker__micro" aria-hidden="true">
+            <span>{micro}</span>
+          </span>
+          <div className="masthead__row">
+            <span className="numeral masthead__num" aria-hidden="true">
+              {num}
+            </span>
+            <span className="masthead__meta">
+              <span>
+                <b className="tabular">{total}</b> secciones
+              </span>
+              <span>
+                <b className="tabular">{questionCount}</b> preguntas
+              </span>
+              <span>
+                <b className="tabular">{totalMin}</b> min
+              </span>
+            </span>
+          </div>
+          <h1 className="masthead__title">
+            <span className="sr-only">Capítulo {num}: </span>
+            {title}
+          </h1>
+          <ol className="punch masthead__track" aria-label="Secciones">
+            {sections.map((s, j) => (
+              <li key={s.id} style={{ display: 'contents' }}>
+                <button
+                  type="button"
+                  className="punch__seg"
+                  style={{ ['--w' as string]: Math.max(1, s.words) }}
+                  data-seen={!!seen[j]}
+                  data-here={!overview && j === index}
+                  aria-current={!overview && j === index ? 'step' : undefined}
+                  aria-label={`Sección ${j + 1}: ${s.title}${seen[j] ? ' (leída)' : ''}`}
+                  onClick={() => goSection(j)}
+                />
+              </li>
+            ))}
+          </ol>
+        </header>
+
+        {/* Overview */}
         {overview && (
           <div className="overview">
-            <p className="kicker overview__kicker">Capítulo {num}</p>
-            <h1>{title}</h1>
             <p className="overview__blurb">{blurb}</p>
-            <div className="overview__stats">
-              <span>
-                <span className="overview__stat-num">{total}</span>
-                <span className="overview__stat-label">Secciones</span>
-              </span>
-              <span>
-                <span className="overview__stat-num">{questionCount}</span>
-                <span className="overview__stat-label">Preguntas</span>
-              </span>
-              <span>
-                <span className="overview__stat-num" data-done={done}>
-                  {seenN === 0 ? 'Nuevo' : done ? 'Leído' : `${seenN}/${total}`}
-                </span>
-                <span className="overview__stat-label">Progreso</span>
-              </span>
-            </div>
-            <p className="overview__toc-label">Contenido</p>
-            {sections.map((s, j) => (
-              <button
-                key={s.id}
-                type="button"
-                className="overview__item"
-                data-seen={!!seen[j]}
-                onClick={() => goSection(j)}
-              >
-                <span className="overview__item-num">{String(j + 1).padStart(2, '0')}</span>
-                <span style={{ flex: 1 }}>
-                  <span className="overview__item-title">{s.title}</span>
-                  <span className="overview__item-teaser">{teasers[j] ?? ''}</span>
-                </span>
-                <span className="overview__item-check">
-                  <span className="check-mark" />
-                </span>
-              </button>
-            ))}
+
+            <h2 className="overview__toc-label">Contenido</h2>
+            <ol className="overview__list">
+              {sections.map((s, j) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className="overview__item"
+                    data-seen={!!seen[j]}
+                    onClick={() => goSection(j)}
+                  >
+                    <span className="overview__item-num tabular">{j + 1}</span>
+                    <span className="overview__item-body">
+                      <span className="overview__item-title">{s.title}</span>
+                      <span className="overview__item-teaser">{teasers[j] ?? ''}</span>
+                    </span>
+                    <span className="overview__item-state">
+                      {seen[j] ? 'Leída' : `${minutes(s.words)} min`}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
             <div className="overview__actions">
               <button type="button" className="btn btn--primary" onClick={startAt}>
                 {startLabel}
+                <ArrowRight />
               </button>
-              <a className="link-plain" href={`/practica/examen?set=${slug}`}>
-                Ir directo a la práctica →
+              <a className="btn btn--ghost" href={`/practica/examen?set=${slug}`}>
+                Ir directo a la práctica
               </a>
             </div>
           </div>
         )}
 
-        {/* Section chrome (top) */}
+        {/* Section position */}
         {!overview && (
-          <>
-            <div className="reader-kicker">
-              <span className="reader-kicker__ch">Capítulo {num}</span>
-              <span className="reader-kicker__sep">/</span>
-              <span className="reader-kicker__pos">
-                Sección {index + 1} de {total}
-              </span>
-            </div>
-            <div className="summary-toggle" data-on={summary}>
-              <button type="button" className="summary-toggle__btn" onClick={toggleSummary}>
-                <span className="summary-toggle__switch">
-                  <span className="summary-toggle__fill" />
-                  <span className="summary-toggle__knob" />
-                </span>
-                <span className="summary-toggle__label">Resumen</span>
-              </button>
-              <span className="summary-toggle__hint">
-                {summary ? 'Solo lo esencial' : 'Texto completo del manual'}
-              </span>
-            </div>
-          </>
+          <p className="reader-pos">
+            <span className="reader-pos__n tabular">{index + 1}</span>
+            <span>
+              de {total}
+              <span className="reader-pos__min"> · {minutes(sections[index]?.words ?? 0)} min</span>
+            </span>
+          </p>
         )}
 
         {/* Prose (server-rendered sections, relocated here on mount) */}
-        <div className="prose" ref={proseRef} data-hidden={overview} hidden={overview} />
+        <div
+          className="prose"
+          ref={proseRef}
+          data-hidden={overview}
+          data-summary={summary}
+          hidden={overview}
+        />
 
-        {/* Section chrome (bottom) */}
         {!overview && (
           <>
+            <div className="section-foot">
+              <button
+                type="button"
+                className="read-chip"
+                aria-pressed={!!seen[index]}
+                onClick={toggleSectionRead}
+              >
+                <span className="read-punch" aria-hidden="true" />
+                <span className="read-chip__label">
+                  {seen[index] ? 'Sección leída' : 'Marcar sección como leída'}
+                </span>
+              </button>
+              <button type="button" className="link-plain" onClick={() => setIndex(OVERVIEW)}>
+                Índice del capítulo
+              </button>
+            </div>
+
             {isLast && (
-              <div className="chapter-end">
-                <p className="chapter-end__kicker">Fin del capítulo</p>
-                <h2>{questionCount} preguntas sobre este capítulo</h2>
+              <section className="chapter-end sticker" aria-labelledby="chapter-end-title">
+                <span className="sticker__micro" aria-hidden="true">
+                  <span>{`Práctica · Capítulo ${num} · `.repeat(10)}</span>
+                </span>
+                <h2 id="chapter-end-title">{questionCount} preguntas sobre este capítulo</h2>
                 <p>
                   Respondé y vas viendo al instante si acertaste, con la explicación y el punto
                   exacto del capítulo de donde sale.
                 </p>
-                <a className="btn btn--primary" href={`/practica/examen?set=${slug}`}>
+                <a className="btn btn--ink" href={`/practica/examen?set=${slug}`}>
                   Practicar este capítulo
+                  <ArrowRight />
                 </a>
                 <div className="chapter-end__read">
-                  <button type="button" className="read-toggle" onClick={toggleChapterRead}>
-                    <span className="read-box" data-on={done}>
-                      <span className="read-box__check" />
-                    </span>
-                    <span className="read-toggle__label" data-on={done}>
-                      {done ? 'Capítulo completo' : 'Marcar capítulo como leído'}
-                    </span>
+                  <button
+                    type="button"
+                    className="read-toggle"
+                    aria-pressed={done}
+                    onClick={toggleChapterRead}
+                  >
+                    <span className="read-punch read-punch--lg" aria-hidden="true" />
+                    <span>{done ? 'Capítulo completo' : 'Marcar capítulo como leído'}</span>
                   </button>
                   <p className="chapter-end__read-hint">
                     {done
@@ -346,29 +397,28 @@ export default function ChapterReader({
                       : `Marca las ${total} secciones de una vez.`}
                   </p>
                 </div>
-              </div>
+              </section>
             )}
 
-            <div className="section-foot">
+            {/* Action bar: sticks to the bottom of the screen while reading */}
+            <div className="reader-bar">
               <button
                 type="button"
-                className="read-chip"
-                data-on={!!seen[index]}
-                onClick={toggleSectionRead}
+                className="summary-switch"
+                role="switch"
+                aria-checked={summary}
+                onClick={toggleSummary}
               >
-                <span className="read-box">
-                  <span className="read-box__check" />
+                <span className="switch__track" aria-hidden="true">
+                  <span className="switch__knob" />
                 </span>
-                <span className="read-chip__label">
-                  {seen[index] ? 'Sección leída' : 'Marcar sección como leída'}
+                <span className="summary-switch__text">
+                  <span className="summary-switch__label">Resumen</span>
+                  <span className="summary-switch__hint">
+                    {summary ? 'Solo lo esencial' : 'Texto completo'}
+                  </span>
                 </span>
               </button>
-              <button type="button" className="link-mono" onClick={() => setIndex(OVERVIEW)}>
-                Índice del capítulo
-              </button>
-            </div>
-
-            <div className="section-pager">
               <Pager dir="prev" {...prevBtn} />
               <Pager dir="next" {...nextBtn} />
             </div>
@@ -379,37 +429,74 @@ export default function ChapterReader({
   );
 }
 
-interface PagerProps {
-  dir: 'prev' | 'next';
+interface PagerTarget {
   label: string;
   href?: string;
   onClick?: () => void;
   disabled?: boolean;
 }
+interface PagerProps extends PagerTarget {
+  dir: 'prev' | 'next';
+}
 function Pager({ dir, label, href, onClick, disabled }: PagerProps) {
-  const inner = (
+  const isNext = dir === 'next';
+  const cls = isNext ? 'btn btn--primary pager pager--next' : 'btn btn--ghost pager pager--prev';
+  const aria = `${isNext ? 'Siguiente' : 'Anterior'}: ${label}`;
+  const inner = isNext ? (
     <>
-      <span className="section-pager__dir">{dir === 'prev' ? 'Anterior' : 'Siguiente'}</span>
-      <span className="section-pager__label">{label}</span>
+      <span className="pager__text">
+        <span className="pager__dir">Siguiente</span>
+        <span className="pager__label">{label}</span>
+      </span>
+      <ArrowRight />
     </>
+  ) : (
+    <ArrowLeft />
   );
   if (disabled) {
     return (
-      <span className="section-pager__btn" data-dir={dir} aria-disabled="true">
-        {inner}
+      <span className={cls} aria-disabled="true" aria-label={aria}>
+        {isNext ? <span className="pager__text">{label}</span> : <ArrowLeft />}
       </span>
     );
   }
   if (href) {
     return (
-      <a className="section-pager__btn" data-dir={dir} href={href}>
+      <a className={cls} href={href} aria-label={aria}>
         {inner}
       </a>
     );
   }
   return (
-    <button type="button" className="section-pager__btn" data-dir={dir} onClick={onClick}>
+    <button type="button" className={cls} onClick={onClick} aria-label={aria}>
       {inner}
     </button>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M3.5 10h12M11 5l5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+function ArrowLeft() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.5 10h-12M9 5l-5 5 5 5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

@@ -1,23 +1,50 @@
 /* =============================================================================
-   GLOBAL — fonts, reset, base element styles, shared keyframes.
+   GLOBAL — fonts, reset, base elements, the shared "sticker" vocabulary
+   (sticker field, punched track, buttons), and shared keyframes.
    Colours live in theme.css; type/spacing tokens live here under `:root`.
    ========================================================================== */
 
 @import url('./theme.css');
-@import url('./controls.css');
 
 /* Fonts are self-hosted via Fontsource and imported in BaseLayout.astro. */
 
 :root {
-  /* Typography tokens — the three roles the design uses. */
-  --font-serif:
-    'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; /* display / headings */
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif; /* UI / body            */
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace; /* labels / kickers    */
+  /* Two voices: a wide, black grotesk for numerals and headings, and a
+     legibility-first face for reading and UI. */
+  --font-display: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif;
+  --font-text:
+    'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
-  /* Layout tokens */
+  /* Layout */
   --measure: 1180px; /* wide content max-width  */
-  --measure-read: 760px; /* reading column max-width */
+  --measure-read: 680px; /* reading column (≈68ch at 18px) */
+  --gutter: 28px;
+
+  /* Shape */
+  --r-sticker: 22px;
+  --r-ctl: 12px;
+
+  /* Motion: one snap curve (one overshoot, then settle) and one ease-out. */
+  --snap: cubic-bezier(0.34, 1.45, 0.5, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Primary action colours (see .btn--primary). */
+  --cta-bg: var(--ink);
+  --cta-fg: var(--paper);
+}
+[data-ch]:not([data-ch='']) {
+  --cta-fg: var(--ch);
+}
+[data-theme='dark'] [data-ch]:not([data-ch='']) {
+  --cta-bg: var(--ch);
+  --cta-fg: var(--on-field);
+}
+
+@media (width <= 619px) {
+  :root {
+    --gutter: 18px;
+    --r-sticker: 18px;
+  }
 }
 
 *,
@@ -29,26 +56,49 @@
 html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.5;
+  caret-color: var(--ch-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
 a {
-  color: var(--green);
-  text-decoration: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 a:hover {
-  color: var(--ink);
+  color: var(--ch-text);
 }
 
 ::selection {
   background: var(--select);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 button {
@@ -62,75 +112,290 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Mono "back / index" style links used across pages. */
-.link-mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mute);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.link-mono:hover {
-  color: var(--green);
+.num,
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Reusable buttons. Solid accent (`--primary`) and outlined (`--ghost`). */
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Back / small text links --------------------------------------------- */
+/* On/off switch (role=switch): an ink knob that snaps across a track the
+   page colour fills when on. Used by Resumen and the menu's settings. */
+.switch__track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  transition: background 0.3s var(--out);
+}
+.switch__knob {
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.34s var(--snap);
+}
+[aria-checked='true'] .switch__track {
+  background: var(--ch);
+}
+[aria-checked='true'] .switch__knob {
+  transform: translateX(20px);
+  background: var(--on-ch);
+}
+
+/* Quiet underlined text link (secondary actions). */
+.link-plain {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-plain:hover {
+  color: var(--ink);
+}
+
+/* =============================================================================
+   STICKER — a die-cut field in the current chapter colour, with an inset
+   microprint border carrying running text. <div class="sticker"> wraps any
+   content; add <span class="sticker__micro" aria-hidden="true">TEXT</span>.
+   ========================================================================== */
+.sticker {
+  position: relative;
+  isolation: isolate;
+  background: var(--ch);
+  color: var(--on-ch);
+  border-radius: var(--r-sticker);
+  padding: 22px 24px 24px;
+  overflow: hidden;
+}
+.sticker::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--on-ch) 38%, transparent);
+  border-radius: calc(var(--r-sticker) - 7px);
+  pointer-events: none;
+  z-index: -1;
+}
+.sticker__micro {
+  position: absolute;
+  top: 4px;
+  left: 30px;
+  right: 30px;
+  height: 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 700;
+  font-size: 6.5px;
+  line-height: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--on-ch) 75%, transparent);
+  pointer-events: none;
+  /* The text sits on a band of the field colour so it "cuts" the border. */
+}
+.sticker__micro > span {
+  background: var(--ch);
+  padding: 0 5px;
+}
+
+/* Giant chapter numeral. */
+.numeral {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============================================================================
+   PUNCHED TRACK — one segment per section. Segment length = reading time.
+   Read segments are filled and punched; the current one has a folded corner.
+   Colours come from --t-line (outline/fill) and --t-hole (what shows through
+   a punch), so the same track works on a sticker and on paper.
+   ========================================================================== */
+.punch {
+  --t-line: var(--on-ch);
+  --t-hole: var(--ch);
+  --t-h: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.punch--paper {
+  --t-line: var(--line);
+  --t-hole: var(--paper);
+}
+.punch__seg {
+  position: relative;
+  flex: var(--w, 1) 1 0;
+  min-width: 14px;
+  height: var(--t-h);
+  border-radius: calc(var(--t-h) / 2);
+  border: 1.5px solid var(--t-line);
+  background: transparent;
+  transition: background 0.24s var(--out);
+}
+.punch__seg[data-seen='true'] {
+  background: var(--t-line);
+}
+/* The punch: a hole near the segment's end. */
+.punch__seg::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: calc(var(--t-h) - 9px);
+  height: calc(var(--t-h) - 9px);
+  margin-top: calc((var(--t-h) - 9px) / -2);
+  border-radius: 50%;
+  background: var(--t-hole);
+  transform: scale(0);
+  transition: transform 0.32s var(--snap);
+}
+.punch__seg[data-seen='true']::after {
+  transform: scale(1);
+}
+/* The folded corner on the section you're on. */
+.punch__seg[data-here='true'] {
+  border-top-right-radius: 3px;
+}
+.punch__seg[data-here='true']::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  right: -1.5px;
+  width: calc(var(--t-h) * 0.8);
+  height: calc(var(--t-h) * 0.8);
+  border-bottom-left-radius: 2px;
+  background: linear-gradient(225deg, var(--t-hole) 50%, var(--t-line) 50%);
+}
+/* Current and already read: the flap shows its underside in the hole colour,
+   with an ink fold line, and the punch steps left out of its way. */
+.punch__seg[data-here='true'][data-seen='true']::before {
+  background: linear-gradient(225deg, var(--t-hole) 44%, var(--t-line) 44% 56%, var(--t-hole) 56%);
+}
+.punch__seg[data-here='true'][data-seen='true']::after {
+  right: calc(var(--t-h) * 0.95);
+}
+button.punch__seg {
+  cursor: pointer;
+}
+
+/* =============================================================================
+   BUTTONS — primary (ink field, chapter-colour label), ghost (ink outline).
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  padding: 18px 40px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: var(--r-ctl);
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-decoration: none;
   cursor: pointer;
   transition:
+    transform 0.18s var(--snap),
     background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 .btn--primary {
-  background: var(--green);
-  color: var(--on-green);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
 }
 .btn--primary:hover {
-  background: var(--ink);
-  color: var(--on-green);
+  color: var(--cta-fg);
+  background: color-mix(in srgb, var(--cta-bg) 86%, var(--paper));
 }
 .btn--ghost {
-  border: 1px solid var(--rule-2);
-  color: var(--soft);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
 }
 .btn--ghost:hover {
-  border-color: var(--green);
-  color: var(--green);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+/* On a sticker field: the field's ink with the field colour as label. */
+.btn--ink {
+  background: var(--on-ch);
+  color: var(--ch);
+}
+.btn--ink:hover {
+  color: var(--ch);
+  background: color-mix(in srgb, var(--on-ch) 84%, var(--ch));
+}
+.btn--ink:focus-visible {
+  outline-color: var(--on-ch);
 }
 .btn[aria-disabled='true'] {
-  background: var(--rule-2);
+  background: var(--paper-2);
   color: var(--mute);
   cursor: default;
   pointer-events: none;
 }
 
-/* Reading-progress hairline at the top of the header. */
+/* Reading-progress strip at the top of the header: one band per chapter. */
 .read-progress {
-  height: 3px;
-  background: var(--rule-soft);
+  display: flex;
+  gap: 2px;
+  height: 5px;
 }
-.read-progress__fill {
-  height: 3px;
-  background: var(--green);
-  transition: width 0.3s ease;
+.read-progress__band {
+  flex: 1;
+  background: var(--rule);
+  position: relative;
+  overflow: hidden;
 }
-
-/* Small helper used by mono "kicker" labels throughout the UI. */
-.kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--green);
+.read-progress__band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ch);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 0.5s var(--out);
 }
 
 /* --- Shared keyframes ----------------------------------------------------- */
@@ -140,6 +405,21 @@ button {
     transform: translateY(6px);
   }
   to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Paging: the new section snaps in, overshoots once, settles. */
+@keyframes snapIn {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--from, 28px));
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(calc(var(--from, 28px) * -0.08));
+  }
+  100% {
     opacity: 1;
     transform: none;
   }
@@ -161,16 +441,6 @@ button {
   }
   100% {
     transform: scale(1);
-  }
-}
-@keyframes tetrisSettle {
-  from {
-    transform: translateY(-16px);
-    opacity: 0.4;
-  }
-  to {
-    transform: none;
-    opacity: 1;
   }
 }
 

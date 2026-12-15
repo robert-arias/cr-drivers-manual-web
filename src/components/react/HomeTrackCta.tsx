@@ -17,7 +17,18 @@ export default function HomeTrackCta({ chapters, total }: Props) {
 
   return (
     <span className="track-cta">
-      <span className="track-cta__label">{label} →</span>
+      <span className="track-cta__label">
+        {label}
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 10h12M11 5l5 5-5 5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
       <span className="track-cta__status">{status}</span>
     </span>
   );

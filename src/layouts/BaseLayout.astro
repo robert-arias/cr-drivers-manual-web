@@ -1,15 +1,10 @@
 ---
 // Self-hosted fonts (Fontsource). Bundled + fingerprinted at build; no external
-// request. Serif is a variable font with the optical-size (opsz) axis.
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+// request. Archivo carries the width (wdth) axis for the wide display numerals.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '@/styles/global.css';
-import Header from '@/components/Header.astro';
+import Header, { type Crumb } from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { STORAGE, SITE } from '@/lib/config';
 
@@ -18,12 +13,18 @@ interface Props {
   description?: string;
   /** Which nav item to highlight, and header layout hints. */
   section?: 'home' | 'capitulos' | 'practica' | 'acerca';
+  /** Chapter number ("03") when the page belongs to one chapter: sets its colour. */
+  chapter?: string;
+  /** The header's "you are here" trail after the wordmark (last = this page). */
+  crumbs?: Crumb[];
 }
 
 const {
   title,
   description = 'Material de preparación para el examen teórico de conducir en Costa Rica. Sin cuentas, sin anuncios y sin costo.',
   section = 'home',
+  chapter,
+  crumbs = [],
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
@@ -68,8 +69,9 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
     </script>
   </head>
   <body>
-    <div class="app">
-      <Header section={section} />
+    <div class="app" data-ch={chapter}>
+      <a class="skip-link" href="#main">Saltar al contenido</a>
+      <Header section={section} crumbs={crumbs} />
       <slot />
       <Footer />
     </div>
@@ -85,5 +87,21 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
   }
   .app > :global(main) {
     flex: 1;
+  }
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--r-ctl);
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 12px;
+    color: var(--paper);
   }
 </style>

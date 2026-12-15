@@ -1,0 +1,204 @@
+/* =============================================================================
+   MENU HUB — the header's Menú popover (MenuHub.tsx): keep-reading sticker,
+   chapter and practice tiles, the about link and the three settings.
+   ========================================================================== */
+.hub {
+  display: grid;
+  gap: 8px;
+}
+.hub-arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--snap);
+}
+a:hover > .hub-arrow {
+  transform: translateX(3px);
+}
+
+/* Keep reading: a sticker in the next chapter's colour. */
+.hub-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 18px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+.hub-next::before {
+  inset: 6px;
+  border-radius: 9px;
+}
+.hub-next:hover {
+  color: var(--on-ch);
+}
+.hub-next__num {
+  font-size: 50px;
+}
+.hub-next__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hub-next__title {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.hub-next__meta {
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--on-ch) 78%, transparent);
+}
+
+/* Chapters + practice tiles. */
+.hub-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hub-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  min-height: 116px;
+  padding: 14px 14px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+.hub-tile:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.hub-tile__title {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.hub-tile__meta {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub-tile__score {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.hub-tile__score--none {
+  color: var(--mute);
+}
+
+/* One punch per chapter: open ring, half-filled when started, filled and
+   punched when read, dashed for announced chapters. */
+.hub-punches {
+  display: flex;
+  gap: 4px;
+}
+.hub-punch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+}
+.hub-punch[data-state='started'] {
+  background: linear-gradient(90deg, var(--ch) 50%, transparent 50%);
+}
+.hub-punch[data-state='read'] {
+  background: radial-gradient(circle, var(--paper) 0 1.75px, var(--ch) 2.25px);
+}
+.hub-punch[data-state='soon'] {
+  border: 1.5px dashed var(--rule-2);
+}
+
+/* About: a plain row. */
+.hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hub-link:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+/* "You are here": the punched mark used for here / done across the site. */
+.hub-tile[aria-current='page']::after,
+.hub-link[aria-current='page']::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ch) 0 3px, var(--line) 3.5px);
+}
+.hub-tile[aria-current='page']::after {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.hub-link[aria-current='page'] {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.hub-link[aria-current='page'] .hub-arrow {
+  margin-left: auto;
+}
+
+/* Settings: three compact switches in a row. */
+.hub-prefs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.hub-pref {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 4px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hub-pref:hover {
+  background: var(--paper-2);
+}
