@@ -6,3 +6,6 @@ package-lock.json
 *.md
 # Chapter prose is hand-authored; keep the formatter out of content.
 *.mdx
+
+# Design-tool working files (impeccable)
+.impeccable

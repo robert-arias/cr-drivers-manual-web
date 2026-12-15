@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T07:18:20+00:00",
+  "title": "Design System: Manual de Conducción",
+  "extensions": {
+    "colorMeta": {
+      "ch-01-red-orange": {
+        "role": "primary",
+        "displayName": "Chapter 01 Red-orange",
+        "canonical": "#ff5a36",
+        "cssVar": "--ch-01",
+        "tonalRamp": [
+          "#3b1911",
+          "#77200d",
+          "#bd2200",
+          "#f52c00",
+          "#ff5833",
+          "#ff8a70",
+          "#f7c1b6",
+          "#f9eeeb"
+        ]
+      },
+      "ch-01-deep": {
+        "role": "primary",
+        "displayName": "Chapter 01 Deep (text on paper)",
+        "canonical": "#c2361a",
+        "cssVar": "--ch-01-deep",
+        "tonalRamp": [
+          "#361c16",
+          "#6b271a",
+          "#a62e16",
+          "#d83c1d",
+          "#e7654b",
+          "#ee9381",
+          "#efc6bd",
+          "#f8efed"
+        ]
+      },
+      "ch-02-blue": {
+        "role": "primary",
+        "displayName": "Chapter 02 Blue",
+        "canonical": "#5b8cff",
+        "cssVar": "--ch-02",
+        "tonalRamp": [
+          "#111e3b",
+          "#0d2d77",
+          "#0038bd",
+          "#0049f5",
+          "#3370ff",
+          "#709bff",
+          "#b6c9f7",
+          "#ebeff9"
+        ]
+      },
+      "ch-02-deep": {
+        "role": "primary",
+        "displayName": "Chapter 02 Deep (text on paper)",
+        "canonical": "#2a55d6",
+        "cssVar": "--ch-02-deep",
+        "tonalRamp": [
+          "#181f34",
+          "#1e3066",
+          "#1e3e9e",
+          "#2851cd",
+          "#5476de",
+          "#879fe8",
+          "#c0cbec",
+          "#eef0f7"
+        ]
+      },
+      "ch-03-yellow": {
+        "role": "primary",
+        "displayName": "Chapter 03 Yellow",
+        "canonical": "#f5bd0a",
+        "cssVar": "--ch-03",
+        "tonalRamp": [
+          "#3a3013",
+          "#735c11",
+          "#b58c07",
+          "#ebb50a",
+          "#f7ca3b",
+          "#f9da76",
+          "#f4e6b8",
+          "#f9f6ec"
+        ]
+      },
+      "ch-03-deep": {
+        "role": "primary",
+        "displayName": "Chapter 03 Deep (text on paper)",
+        "canonical": "#8a6500",
+        "cssVar": "--ch-03-deep",
+        "tonalRamp": [
+          "#3b3011",
+          "#775b0d",
+          "#bd8a00",
+          "#f5b300",
+          "#ffc833",
+          "#ffd970",
+          "#f7e5b6",
+          "#f9f6eb"
+        ]
+      },
+      "ch-04-green": {
+        "role": "primary",
+        "displayName": "Chapter 04 Green",
+        "canonical": "#25c27a",
+        "cssVar": "--ch-04",
+        "tonalRamp": [
+          "#183527",
+          "#1e6645",
+          "#1e9e64",
+          "#27ce81",
+          "#54de9f",
+          "#87e8bc",
+          "#c0ecd8",
+          "#edf7f3"
+        ]
+      },
+      "ch-04-deep": {
+        "role": "primary",
+        "displayName": "Chapter 04 Deep (text on paper)",
+        "canonical": "#127a48",
+        "cssVar": "--ch-04-deep",
+        "tonalRamp": [
+          "#173627",
+          "#1b6a44",
+          "#18a461",
+          "#1fd57e",
+          "#4de59c",
+          "#83edba",
+          "#beeed7",
+          "#edf7f2"
+        ]
+      },
+      "ch-05-fuchsia": {
+        "role": "primary",
+        "displayName": "Chapter 05 Fuchsia",
+        "canonical": "#ff5fa2",
+        "cssVar": "--ch-05",
+        "tonalRamp": [
+          "#3b1123",
+          "#770d3a",
+          "#bd004f",
+          "#f50067",
+          "#ff3388",
+          "#ff70ac",
+          "#f7b6d1",
+          "#f9ebf1"
+        ]
+      },
+      "ch-05-deep": {
+        "role": "primary",
+        "displayName": "Chapter 05 Deep (text on paper)",
+        "canonical": "#c0266a",
+        "cssVar": "--ch-05-deep",
+        "tonalRamp": [
+          "#341825",
+          "#661f3e",
+          "#9e1f57",
+          "#cc2871",
+          "#dd5591",
+          "#e788b2",
+          "#ecc0d4",
+          "#f7eef2"
+        ]
+      },
+      "ch-06-teal": {
+        "role": "primary",
+        "displayName": "Chapter 06 Teal",
+        "canonical": "#22c3c9",
+        "cssVar": "--ch-06",
+        "tonalRamp": [
+          "#173435",
+          "#1d6568",
+          "#1b9da1",
+          "#23cbd1",
+          "#51dce1",
+          "#85e7ea",
+          "#bfeced",
+          "#edf7f7"
+        ]
+      },
+      "ch-06-deep": {
+        "role": "primary",
+        "displayName": "Chapter 06 Deep (text on paper)",
+        "canonical": "#0b7c81",
+        "cssVar": "--ch-06-deep",
+        "tonalRamp": [
+          "#153638",
+          "#166b6f",
+          "#0fa7ae",
+          "#13d9e2",
+          "#43e8ef",
+          "#7beff4",
+          "#bbeff2",
+          "#ecf8f8"
+        ]
+      },
+      "ch-07-violet": {
+        "role": "primary",
+        "displayName": "Chapter 07 Violet",
+        "canonical": "#a487ff",
+        "cssVar": "--ch-07",
+        "tonalRamp": [
+          "#1b113b",
+          "#270d77",
+          "#2e00bd",
+          "#3b00f5",
+          "#6433ff",
+          "#9370ff",
+          "#c5b6f7",
+          "#efebf9"
+        ]
+      },
+      "ch-07-deep": {
+        "role": "primary",
+        "displayName": "Chapter 07 Deep (text on paper)",
+        "canonical": "#6a45d9",
+        "cssVar": "--ch-07-deep",
+        "tonalRamp": [
+          "#1f1834",
+          "#311f65",
+          "#3f209d",
+          "#522acb",
+          "#7756dc",
+          "#a088e7",
+          "#cbc1ec",
+          "#f0eef7"
+        ]
+      },
+      "ch-08-orange": {
+        "role": "primary",
+        "displayName": "Chapter 08 Orange",
+        "canonical": "#ff8f2e",
+        "cssVar": "--ch-08",
+        "tonalRamp": [
+          "#3b2511",
+          "#773e0d",
+          "#bd5800",
+          "#f57200",
+          "#ff9233",
+          "#ffb270",
+          "#f7d4b6",
+          "#f9f2eb"
+        ]
+      },
+      "ch-08-deep": {
+        "role": "primary",
+        "displayName": "Chapter 08 Deep (text on paper)",
+        "canonical": "#b35500",
+        "cssVar": "--ch-08-deep",
+        "tonalRamp": [
+          "#3b2511",
+          "#77400d",
+          "#bd5a00",
+          "#f57400",
+          "#ff9433",
+          "#ffb470",
+          "#f7d5b6",
+          "#f9f2eb"
+        ]
+      },
+      "on-field": {
+        "role": "neutral",
+        "displayName": "On Field",
+        "canonical": "#111111",
+        "cssVar": "--on-field",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "#f2f2f0",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#282825",
+          "#46463f",
+          "#656558",
+          "#838372",
+          "#a0a092",
+          "#bdbdb2",
+          "#d9d9d4",
+          "#f3f3f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111111",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "#ffffff",
+        "cssVar": "--on-ink",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body",
+        "canonical": "#1d1d1d",
+        "cssVar": "--body",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#474747",
+        "cssVar": "--soft",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#686868",
+        "cssVar": "--mute",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#a3a3a0",
+        "cssVar": "--faint",
+        "tonalRamp": [
+          "#272726",
+          "#434341",
+          "#60605d",
+          "#7c7c78",
+          "#9b9b97",
+          "#b9b9b6",
+          "#d7d7d6",
+          "#f2f2f2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e3e3e0",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#272725",
+          "#454540",
+          "#63635a",
+          "#818174",
+          "#9e9e94",
+          "#bbbbb4",
+          "#d8d8d5",
+          "#f3f3f2"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Rule 2",
+        "canonical": "#c8c8c4",
+        "cssVar": "--rule-2",
+        "tonalRamp": [
+          "#272726",
+          "#444440",
+          "#62625b",
+          "#7f7f76",
+          "#9d9d95",
+          "#babab5",
+          "#d7d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "select": {
+        "role": "neutral",
+        "displayName": "Select",
+        "canonical": "#ffe27a",
+        "cssVar": "--select",
+        "tonalRamp": [
+          "#3b3211",
+          "#77600d",
+          "#bd9400",
+          "#f5bf00",
+          "#ffd333",
+          "#ffe070",
+          "#f7e9b6",
+          "#f9f6eb"
+        ]
+      },
+      "ok": {
+        "role": "state",
+        "displayName": "Ok",
+        "canonical": "#127a48",
+        "cssVar": "--ok",
+        "tonalRamp": [
+          "#173627",
+          "#1b6a44",
+          "#18a461",
+          "#1fd57e",
+          "#4de59c",
+          "#83edba",
+          "#beeed7",
+          "#edf7f2"
+        ]
+      },
+      "ok-field": {
+        "role": "state",
+        "displayName": "Ok Field",
+        "canonical": "#25c27a",
+        "cssVar": "--ok-field",
+        "tonalRamp": [
+          "#183527",
+          "#1e6645",
+          "#1e9e64",
+          "#27ce81",
+          "#54de9f",
+          "#87e8bc",
+          "#c0ecd8",
+          "#edf7f3"
+        ]
+      },
+      "ok-bg": {
+        "role": "state",
+        "displayName": "Ok Bg",
+        "canonical": "#e3f7ec",
+        "cssVar": "--ok-bg",
+        "tonalRamp": [
+          "#1b3225",
+          "#25603f",
+          "#2a9359",
+          "#36be74",
+          "#60d293",
+          "#90dfb4",
+          "#c4e8d4",
+          "#eef6f2"
+        ]
+      },
+      "bad": {
+        "role": "state",
+        "displayName": "Bad",
+        "canonical": "#c2361a",
+        "cssVar": "--bad",
+        "tonalRamp": [
+          "#361c16",
+          "#6b271a",
+          "#a62e16",
+          "#d83c1d",
+          "#e7654b",
+          "#ee9381",
+          "#efc6bd",
+          "#f8efed"
+        ]
+      },
+      "bad-field": {
+        "role": "state",
+        "displayName": "Bad Field",
+        "canonical": "#ff5a36",
+        "cssVar": "--bad-field",
+        "tonalRamp": [
+          "#3b1911",
+          "#77200d",
+          "#bd2200",
+          "#f52c00",
+          "#ff5833",
+          "#ff8a70",
+          "#f7c1b6",
+          "#f9eeeb"
+        ]
+      },
+      "bad-bg": {
+        "role": "state",
+        "displayName": "Bad Bg",
+        "canonical": "#ffece6",
+        "cssVar": "--bad-bg",
+        "tonalRamp": [
+          "#3b1b11",
+          "#77270d",
+          "#bd2d00",
+          "#f53b00",
+          "#ff6433",
+          "#ff9270",
+          "#f7c5b6",
+          "#f9efeb"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark theme)",
+        "canonical": "#141414",
+        "cssVar": "--paper [data-theme=dark]",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Paper 2 (dark theme)",
+        "canonical": "#1f1f1e",
+        "cssVar": "--paper-2 [data-theme=dark]",
+        "tonalRamp": [
+          "#272726",
+          "#434341",
+          "#60605d",
+          "#7c7c78",
+          "#9b9b97",
+          "#b9b9b6",
+          "#d7d7d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "#f1f1ee",
+        "cssVar": "--ink [data-theme=dark]",
+        "tonalRamp": [
+          "#282824",
+          "#47473d",
+          "#676755",
+          "#86866f",
+          "#a3a38f",
+          "#bfbfb1",
+          "#d9d9d3",
+          "#f3f3f2"
+        ]
+      },
+      "body-dark": {
+        "role": "neutral",
+        "displayName": "Body (dark theme)",
+        "canonical": "#dededa",
+        "cssVar": "--body [data-theme=dark]",
+        "tonalRamp": [
+          "#272725",
+          "#45453f",
+          "#646459",
+          "#818173",
+          "#9f9f93",
+          "#bcbcb4",
+          "#d8d8d4",
+          "#f3f3f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Giant chapter numerals: masthead, tiles, quiz card, results score."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only; page heroes 60-64px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter title on the masthead sticker."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section H2s, panel headings, quiz questions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Chapter prose at the 680px reading measure."
+      },
+      "ui": {
+        "displayName": "Ui",
+        "purpose": "Base body text and running UI copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, position lines, chips, status, back links."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button labels."
+      },
+      "microprint": {
+        "displayName": "Microprint",
+        "purpose": "Decorative running text in sticker borders only; aria-hidden."
+      }
+    },
+    "chapterContext": {
+      "selector": "[data-ch='NN']",
+      "tokens": {
+        "--ch": "chapter field colour (falls back to --ink)",
+        "--on-ch": "text on the field: --on-field #111 inside a chapter, --on-ink outside",
+        "--ch-text": "chapter colour as text on paper: --ch-NN-deep in light, --ch-NN in dark"
+      },
+      "darkTheme": "[data-theme='dark'] points every --ch-NN-deep at its field; primary button inside a chapter becomes --ch field with --on-field label."
+    },
+    "shadows": [
+      {
+        "name": "mark-ring",
+        "value": "0 0 0 1.5px var(--line)",
+        "purpose": "Ink ring around small chapter-colour marks (list bullets, outline rail punch)."
+      },
+      {
+        "name": "tile-hole-rim",
+        "value": "inset 0 0 0 1.5px var(--on-ch)",
+        "purpose": "Rim of the punched hole on a read chapter tile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "snap",
+        "value": "cubic-bezier(0.34, 1.45, 0.5, 1)",
+        "purpose": "Landings with one overshoot: punches, knobs, button press, tile tilt, section paging."
+      },
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Fades and fills: track fill, progress bands, riseIn."
+      },
+      {
+        "name": "snapIn",
+        "value": "keyframes, translateX(var(--from, 28px)) -> -8% overshoot at 60% -> 0",
+        "purpose": "Paging one section per screen."
+      },
+      {
+        "name": "riseIn",
+        "value": "keyframes, 6px rise + fade, 0.3s var(--out)",
+        "purpose": "Overview and verdict entrance."
+      },
+      {
+        "name": "hueSweep + correctPop",
+        "value": "1.9s sweep, 0.5s 1.018 pop",
+        "purpose": "Correct-answer celebration only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion and [data-motion='off'] collapse durations to 0.001ms",
+        "purpose": "Motion off-switch."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-narrow",
+        "value": "479px"
+      },
+      {
+        "name": "phone",
+        "value": "619px"
+      },
+      {
+        "name": "reader-rail",
+        "value": "939px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px",
+      "onField": "outline-color: var(--on-ch)"
+    },
+    "backdrop": {
+      "value": "blur(12px) on var(--header) (paper at 92%)",
+      "purpose": "Sticky header on desktop only."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button (in a chapter)",
+      "kind": "button",
+      "refersTo": "button-primary-chapter",
+      "description": "Main forward action: ink field, chapter-colour label.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Siguiente <svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 10h12m-5-5 5 5-5 5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:12px;border:none;font-family:var(--fd);font-stretch:110%;font-weight:800;font-size:17px;letter-spacing:-0.01em;line-height:1.1;cursor:pointer;transition:transform .18s var(--snap),background .18s ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-btn-primary{background:var(--ink);color:var(--ch)}.ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}"
+    },
+    {
+      "name": "Ink Button (on a sticker)",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Action placed on a chapter field: on-ch field, chapter-colour label.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn ds-btn-ink\">Practicar este capítulo <svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 10h12m-5-5 5 5-5 5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:12px;border:none;font-family:var(--fd);font-stretch:110%;font-weight:800;font-size:17px;letter-spacing:-0.01em;line-height:1.1;cursor:pointer;transition:transform .18s var(--snap),background .18s ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-field{background:var(--ch);padding:20px;border-radius:22px}.ds-btn-ink{background:var(--on-ch);color:var(--ch)}.ds-btn-ink:hover{background:color-mix(in srgb,var(--on-ch) 84%,var(--ch))}.ds-btn-ink:focus-visible{outline-color:var(--on-ch)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: 1.5px ink outline.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Índice del capítulo</button>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:12px;border:none;font-family:var(--fd);font-stretch:110%;font-weight:800;font-size:17px;letter-spacing:-0.01em;line-height:1.1;cursor:pointer;transition:transform .18s var(--snap),background .18s ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.ds-btn-ghost:hover{background:var(--paper-2)}"
+    },
+    {
+      "name": "Chapter Sticker Masthead",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Die-cut chapter field with microprint border, giant numeral, counts, title and punched section track.",
+      "html": "<header class=\"ds-sticker\"><span class=\"ds-micro\" aria-hidden=\"true\"><span>Capítulo 03 · Manual de Conducción · Capítulo 03 · Manual de Conducción · Capítulo 03 ·</span></span><div class=\"ds-row\"><span class=\"ds-num\">03</span><span class=\"ds-meta\"><span><b>4</b> secciones</span><span><b>12</b> preguntas</span><span><b>9</b> min</span></span></div><h1 class=\"ds-title\">Señales verticales</h1><ol class=\"ds-punch\"><li class=\"ds-seg\" data-seen=\"true\" style=\"--w:3\"></li><li class=\"ds-seg\" data-here=\"true\" style=\"--w:2\"></li><li class=\"ds-seg\" style=\"--w:4\"></li><li class=\"ds-seg\" style=\"--w:1.5\"></li></ol></header>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-sticker{position:relative;isolation:isolate;background:var(--ch);color:var(--on-ch);border-radius:22px;padding:22px 24px;overflow:hidden}.ds-sticker::before{content:\"\";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--on-ch) 38%,transparent);border-radius:15px;z-index:-1}.ds-micro{position:absolute;top:4px;left:30px;right:30px;height:9px;overflow:hidden;white-space:nowrap;font-family:var(--fd);font-weight:700;font-size:6.5px;line-height:9px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--on-ch) 75%,transparent)}.ds-micro>span{background:var(--ch);padding:0 5px}.ds-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.ds-num{font-family:var(--fd);font-stretch:125%;font-weight:900;font-size:124px;line-height:.78;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.ds-meta{display:flex;flex-direction:column;align-items:flex-end;font-family:var(--fd);font-weight:700;font-size:13px;line-height:1.25;padding-bottom:6px}.ds-meta b{font-stretch:125%;font-weight:900;font-size:22px;margin-right:3px}.ds-title{margin:18px 0 0;font-family:var(--fd);font-stretch:112%;font-weight:800;font-size:32px;line-height:1;letter-spacing:-.03em}.ds-punch{--t-h:18px;display:flex;gap:4px;margin:18px 0 0;padding:0;list-style:none}.ds-seg{position:relative;flex:var(--w,1) 1 0;min-width:14px;height:var(--t-h);border-radius:9px;border:1.5px solid var(--on-ch)}.ds-seg[data-seen=\"true\"]{background:var(--on-ch)}.ds-seg[data-seen=\"true\"]::after{content:\"\";position:absolute;top:50%;right:4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ch)}.ds-seg[data-here=\"true\"]{border-top-right-radius:3px}.ds-seg[data-here=\"true\"]::before{content:\"\";position:absolute;top:-1.5px;right:-1.5px;width:14px;height:14px;border-bottom-left-radius:2px;background:linear-gradient(225deg,var(--ch) 50%,var(--on-ch) 50%)}"
+    },
+    {
+      "name": "Read Chip",
+      "kind": "chip",
+      "refersTo": "read-chip",
+      "description": "Marks a section read; the punch fills and a hole snaps in.",
+      "html": "<button class=\"ds-read\" aria-pressed=\"false\" onclick=\"this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')\"><span class=\"ds-punchdot\"></span>Marcar como leída</button>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-read{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--fd);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s ease}.ds-read:hover{background:var(--paper-2)}.ds-read:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-read[aria-pressed=\"true\"]{background:var(--ch);color:var(--on-ch)}.ds-punchdot{position:relative;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor}.ds-punchdot::after{content:\"\";position:absolute;inset:6px;border-radius:50%;background:var(--ch);transform:scale(0);transition:transform .34s var(--snap)}[aria-pressed=\"true\"]>.ds-punchdot{background:currentColor}[aria-pressed=\"true\"]>.ds-punchdot::after{transform:scale(1)}"
+    },
+    {
+      "name": "Chapter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Practice builder choice with a mini sticker numeral; on = chapter field.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><button class=\"ds-chip\" data-on=\"true\"><span class=\"ds-chipnum\">03</span>Señales verticales</button><button class=\"ds-chip\"><span class=\"ds-chipnum\">01</span>Antes de conducir</button></div>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px 8px 8px;border-radius:12px;border:1.5px solid var(--rule-2);background:var(--paper);font-family:var(--fd);font-weight:700;font-size:15px;color:var(--soft);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .2s var(--snap)}.ds-chip:hover{border-color:var(--line);color:var(--ink)}.ds-chip:active{transform:scale(.97)}.ds-chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-chip[data-on=\"true\"]{border-color:var(--line);background:var(--ch);color:var(--on-ch)}.ds-chipnum{display:inline-grid;place-items:center;width:34px;height:30px;border-radius:8px;background:var(--ch);color:var(--on-ch);font-weight:900;font-stretch:125%;font-size:16px}.ds-chip[data-on=\"true\"] .ds-chipnum{background:var(--on-ch);color:var(--ch)}"
+    },
+    {
+      "name": "Quiz Option",
+      "kind": "custom",
+      "refersTo": "quiz-option",
+      "description": "Answer row with numbered key; correct and wrong states.",
+      "html": "<div style=\"display:flex;flex-direction:column;gap:8px\"><button class=\"ds-opt\"><span class=\"ds-key\">1</span><span>Detenerse por completo</span></button><button class=\"ds-opt ds-opt--ok\"><span class=\"ds-key\">2</span><span>Ceder el paso</span><span class=\"ds-mark\">Correcta</span></button></div>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px 12px 12px;text-align:left;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--ft);font-size:18px;line-height:1.45;cursor:pointer;transition:background .18s ease,transform .2s var(--snap)}.ds-opt:hover{background:var(--paper-2)}.ds-opt:active{transform:scale(.99)}.ds-opt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-key{display:inline-grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:9px;border:1.5px solid var(--line);font-family:var(--fd);font-weight:800;font-size:15px}.ds-opt--ok{background:var(--ok-bg);border:2px solid var(--ok)}.ds-opt--ok .ds-key{background:var(--ok-field);border-color:var(--ok-field);color:#111}.ds-mark{margin-left:auto;font-family:var(--fd);font-weight:800;font-size:13px;color:var(--ok)}"
+    },
+    {
+      "name": "Summary Switch",
+      "kind": "custom",
+      "refersTo": "read-chip-on",
+      "description": "Resumen toggle in the reader bar; knob snaps, track fills chapter colour.",
+      "html": "<button class=\"ds-sw\" role=\"switch\" aria-checked=\"true\" onclick=\"this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')\"><span class=\"ds-track\"><span class=\"ds-knob\"></span></span><span class=\"ds-lbl\">Resumen</span></button>",
+      "css": ":host{--ch:#f5bd0a;--on-ch:#111;--ink:#111;--paper:#fff;--paper-2:#f2f2f0;--line:#111;--rule-2:#c8c8c4;--soft:#474747;--mute:#686868;--ok:#127a48;--ok-field:#25c27a;--ok-bg:#e3f7ec;--snap:cubic-bezier(0.34,1.45,0.5,1);--out:cubic-bezier(0.16,1,0.3,1);--fd:\"Archivo Variable\",Archivo,\"Arial Narrow\",sans-serif;--ft:\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif;font-family:var(--ft);color:var(--ink)}.ds-sw{display:flex;align-items:center;gap:12px;min-height:50px;background:none;border:none;cursor:pointer;color:var(--ink)}.ds-sw:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ds-track{position:relative;width:48px;height:28px;border-radius:14px;border:1.5px solid var(--line);transition:background .3s var(--out)}.ds-knob{position:absolute;top:3.5px;left:3.5px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .34s var(--snap)}.ds-sw[aria-checked=\"true\"] .ds-track{background:var(--ch)}.ds-sw[aria-checked=\"true\"] .ds-knob{transform:translateX(20px);background:var(--on-ch)}.ds-lbl{font-family:var(--fd);font-weight:800;font-size:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Marchamo Colours",
+    "overview": "Every chapter is issued its own colour, the way each year's marchamo is issued its own colour on the windshield. The reader always knows which chapter they are in from two signals together: the chapter's field colour and a giant wide-black numeral. Everything else is white paper (near-black in dark mode) and ink. A chapter screen carries exactly two inks, its colour and ink; neutral pages fall back to ink alone, so they stay two-ink as well.\n\nThe material language is the windshield sticker and the ticket punch. Chapter mastheads, the chapter-end practice panel, the quiz card, results card and the simulacro panel are die-cut sticker fields: generous radius, an inset hairline border, and a line of running microprint cutting through that border. Progress is a mark, not a hue: a section that has been read is punched (a filled segment with a hole), the section you are on has a folded corner, a wrong answer is slashed. Sections appear as a punched track whose segment lengths are their real reading time.\n\nThe world was built as a replacement for a white study app with one green accent, serif headings and mono labels; that look is an anti-reference. Rounded generic cards, a single brand accent and small uppercase labels above headings do not belong here.",
+    "keyCharacteristics": [
+      "Eight saturated chapter field colours, each with a deep variant that is safe as text on white.",
+      "Two inks per screen: the chapter colour and ink. Never a third chapter colour in a resting state.",
+      "Archivo, wide (106–125% width) and black, for numerals and headings; Atkinson Hyperlegible Next for reading and UI.",
+      "Sticker fields with inset microprint borders; punched tracks; folded corners.",
+      "Flat: outlines (1.5px ink) and fills do the work; no drop shadows.",
+      "One snap curve with a single overshoot for anything that lands; one ease-out for everything that fades or fills."
+    ],
+    "rules": [
+      {
+        "name": "The Two Inks Rule",
+        "body": "A chapter screen uses its chapter colour and ink, nothing else. Quiz screens take the colour of the current question's chapter (`data-ch` on `<main>`); mixed results stay ink. The only sanctioned exception is the momentary correct-answer sweep, which passes through other chapter colours for under two seconds and settles back.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Never Alone Rule",
+        "body": "Chapter colour always travels with its numeral (masthead, chapter tile, chip numeral, windshield tile, quiz card). Colour is never the only carrier of identity or state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep for Text Rule",
+        "body": "A chapter colour used as text or link hover on paper uses `--ch-text` (the deep variant), never the field colour; text on a field is always `--on-ch`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Microprint Is Border Rule",
+        "body": "Uppercase tracked text exists only as sticker microprint: repeated, decorative, hidden from assistive tech, sitting in the border line. It is never a label, kicker or eyebrow above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Lift Rule",
+        "body": "Nothing floats. If an element needs to stand out it gets an ink outline or a field fill, not a drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Punch Not Paint Rule",
+        "body": "State is a mark. Read = a filled shape with a hole; current = folded corner or heavier ink outline; wrong = diagonal slashes. A state change never relies on a colour shift alone.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set `data-ch=\"NN\"` on the nearest container and use `--ch`, `--on-ch` and `--ch-text`; never write a chapter hex in a component.",
+      "**Do** pair every chapter colour with its numeral.",
+      "**Do** show state as a mark: punched hole for read, folded corner for current, slashes for wrong, ink outline for selected.",
+      "**Do** use Archivo wide and heavy (`font-stretch` 106–125%, weight 700–900) for numbers, headings, buttons and labels, and Atkinson Hyperlegible Next for prose at 18–19px with 1.65–1.7 line-height.",
+      "**Do** outline in ink at 1.5px (`--line`) and use 1px `--rule` hairlines between rows.",
+      "**Do** animate landings with `--snap` (cubic-bezier(0.34, 1.45, 0.5, 1), one overshoot) and fades or fills with `--out` (cubic-bezier(0.16, 1, 0.3, 1)), and honour both `prefers-reduced-motion` and `[data-motion='off']`.",
+      "**Do** keep primary actions at least 50px tall and reachable at the bottom of the phone screen."
+    ],
+    "donts": [
+      "**Don't** put a second chapter colour on a chapter screen at rest.",
+      "**Don't** use drop shadows or lifted cards; this world is flat.",
+      "**Don't** put small uppercase kickers or eyebrows above headings; uppercase tracking belongs only to sticker microprint.",
+      "**Don't** return to the discarded look: white page with one green accent, serif headings, monospace labels, soft rounded cards.",
+      "**Don't** use `--faint` for text, or the field colour as text on white paper (use the deep variant).",
+      "**Don't** reproduce official marks, coats of arms, or INS or COSEVI wording on stickers or microprint."
+    ]
+  }
+}

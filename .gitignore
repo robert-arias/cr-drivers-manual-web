@@ -14,3 +14,7 @@ pnpm-debug.log*
 .env.production
 # macOS
 .DS_Store
+
+# Impeccable working files (screenshots, session cache)
+.impeccable/review/
+.impeccable/hook.cache.json
