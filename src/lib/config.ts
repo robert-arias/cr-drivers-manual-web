@@ -69,7 +69,7 @@ export const FAQS: Faq[] = [
     q: '¿De dónde sale el contenido?',
     a: [
       'De la Ley de Tránsito 9078 y del material oficial de preparación. Cada pregunta de práctica indica la sección exacta del capítulo de la que proviene, para que se pueda verificar.',
-      'Cuando una respuesta no le cierre, el enlace «Fuente» lo lleva directo al párrafo correspondiente.',
+      'Cuando una respuesta no te cierre, el enlace «Fuente» te lleva directo al párrafo correspondiente.',
     ],
   },
   {
@@ -89,7 +89,7 @@ export const FAQS: Faq[] = [
   {
     q: '¿Dónde se guarda mi progreso?',
     a: [
-      'En su propio navegador. No hay servidor ni cuenta y no se envía nada a ningún lado: si cambia de dispositivo o borra los datos del navegador, el progreso vuelve a cero.',
+      'En tu propio navegador. No hay servidor ni cuenta y no se envía nada a ningún lado: si cambiás de dispositivo o borrás los datos del navegador, el progreso vuelve a cero.',
     ],
   },
   {
