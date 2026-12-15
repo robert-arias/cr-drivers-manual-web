@@ -9,6 +9,11 @@
  *   drop    — they collapse; surviving blocks fall into place (FLIP), Tetris-like
  * Figures and quotes are hidden wholesale. Exiting reverses it.
  *
+ * Blocks nested inside a block (a sub-list, or the paragraphs of a loose list
+ * item) are filtered on their own, never dropped wholesale by their parent.
+ * Blocks with nothing left to show (and the rules that framed them) are hidden.
+ * A <Keep short="…"> redacts its full wording and shows the short one instead.
+ *
  * The animation is pure DOM/WAAPI work (React owns the chrome, not the prose).
  */
 
@@ -17,6 +22,33 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function isKeep(node: Node): boolean {
   return node.nodeType === Node.ELEMENT_NODE && (node as HTMLElement).hasAttribute('data-keep');
 }
+
+/** Block-level children are filtered on their own pass, not as a fragment of their parent. */
+const STRUCTURAL = new Set([
+  'P',
+  'UL',
+  'OL',
+  'LI',
+  'BLOCKQUOTE',
+  'TABLE',
+  'PRE',
+  'DIV',
+  'FIGURE',
+  'HR',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+]);
+
+function isStructural(node: Node): boolean {
+  return node.nodeType === Node.ELEMENT_NODE && STRUCTURAL.has((node as HTMLElement).tagName);
+}
+
+/** Containers whose visibility follows their contents. Everything else always shows. */
+const FILTERED = new Set(['P', 'LI', 'UL', 'OL', 'BLOCKQUOTE']);
 
 export class SummaryController {
   private built = new WeakSet<HTMLElement>();
@@ -28,12 +60,60 @@ export class SummaryController {
     if (this.built.has(section)) return;
     this.built.add(section);
     section.querySelectorAll<HTMLElement>('p, li').forEach((block) => this.wrapBlock(block));
+    // <Keep short="…">: the full wording is redacted and erased like dropped text.
+    section.querySelectorAll<HTMLElement>('[data-short] > .keep-full').forEach((full, i) => {
+      full.classList.add('sum-drop');
+      full.style.setProperty('--i', String(i));
+    });
+    this.markEmpty(section);
+  }
+
+  /** Does this element still show something in summary mode? */
+  private survives(el: HTMLElement): boolean {
+    if (el.hasAttribute('data-figure') || el.hasAttribute('data-quote')) return false;
+    if (!FILTERED.has(el.tagName)) return true;
+    if (el.tagName === 'P' || el.tagName === 'LI') {
+      for (const child of Array.from(el.childNodes)) {
+        if (child.nodeType !== Node.ELEMENT_NODE) continue;
+        const c = child as HTMLElement;
+        if (c.classList.contains('sum-keep') && (c.textContent || '').trim()) return true;
+        if (isStructural(c) && this.survives(c)) return true;
+      }
+      return false;
+    }
+    // UL / OL / BLOCKQUOTE: visible if any element inside it is.
+    return Array.from(el.children).some((c) => this.survives(c as HTMLElement));
+  }
+
+  /** Flag blocks that would be empty in summary mode, plus orphaned rules. */
+  private markEmpty(section: HTMLElement): void {
+    section.querySelectorAll<HTMLElement>('p, li, ul, ol, blockquote').forEach((el) => {
+      if (!this.survives(el)) el.classList.add('sum-empty');
+    });
+    // A rule (---) framing a note that was dropped would leave two rules in a
+    // row, or one dangling next to a heading or the section's edge.
+    const visible = Array.from(section.children).filter(
+      (c) => c.tagName === 'HR' || this.survives(c as HTMLElement),
+    );
+    visible.forEach((el, i) => {
+      if (el.tagName !== 'HR') return;
+      const prev = visible
+        .slice(0, i)
+        .reverse()
+        .find((x) => !x.classList.contains('sum-empty'));
+      const next = visible[i + 1];
+      const dangling = !prev || prev.tagName === 'HR';
+      const closesNothing = !next || next.tagName === 'HR' || /^H[1-6]$/.test(next.tagName);
+      if (dangling || closesNothing) el.classList.add('sum-empty');
+    });
   }
 
   private wrapBlock(block: HTMLElement): void {
     const nodes = Array.from(block.childNodes);
     const frags = nodes.map((node) => {
       if (isKeep(node)) return { node, keep: true, ws: false };
+      // Nested blocks (sub-lists, paragraphs of a loose list item) stay as they are.
+      if (isStructural(node)) return { node, keep: true, ws: true };
       if (node.nodeType === Node.TEXT_NODE) {
         const t = node.textContent || '';
         if (/^\s*$/.test(t)) return { node, keep: true, ws: true };
@@ -45,7 +125,7 @@ export class SummaryController {
     const out = document.createDocumentFragment();
     frags.forEach((f, k) => {
       if (f.keep) {
-        if (f.node.nodeType === Node.ELEMENT_NODE) {
+        if (isKeep(f.node)) {
           (f.node as HTMLElement).classList.add('sum-keep');
         }
         out.appendChild(f.node);

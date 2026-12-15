@@ -55,7 +55,7 @@ These are available in every chapter file automatically (no import):
 
 | Component | Use |
 | --- | --- |
-| `<Keep>…</Keep>` | Marks text as **essential**. In *Resumen* mode everything **not** wrapped in `<Keep>` is removed. Wrap the sentence(s) that must survive. |
+| `<Keep>…</Keep>` | Marks text as **essential**. In *Resumen* mode everything **not** wrapped in `<Keep>` is removed. Wrap the sentence(s) that must survive. Add `short="…"` to show a condensed wording in *Resumen* mode instead of the full one. |
 | `<Figure caption="…">Label</Figure>` | A captioned illustration. Renders a labelled placeholder frame; pass `src="/path.png" alt="…"` to show a real image. Hidden in *Resumen* mode. |
 | `<Quote>…</Quote>` | A pull quote (e.g. the literal wording of a law). Hidden in *Resumen* mode. |
 
@@ -63,6 +63,29 @@ These are available in every chapter file automatically (no import):
 `<Keep>` fragments back to back — they should form a coherent, minimal version
 of the section. Keep punctuation with the fragment (e.g. `…prohibición<Keep>.</Keep>`)
 so the summary reads cleanly.
+
+Where `<Keep>` can go:
+
+- **Inside a paragraph or list item**, around any part of it:
+  `Contexto. <Keep>Lo esencial.</Keep>` or `- <Keep>Un punto.</Keep> detalle`.
+- **Around a whole paragraph on its own line**: `<Keep>Todo el párrafo.</Keep>`.
+- **Around a block** (several paragraphs, a whole list) with the tags on their own
+  lines and blank lines inside. Every paragraph and list item in it is kept.
+- **Nested blocks** (sub-lists, indented paragraphs of a list item) are filtered
+  on their own: tag them like any other paragraph or list item.
+
+Headings and tables always show in *Resumen* mode, so they don't need tags. A
+paragraph, list item, list or blockquote with nothing kept disappears entirely,
+and so do the `---` rules that framed a dropped note.
+
+**`short`** — when cutting can't make a fragment brief or readable, give the
+summary its own wording. It replaces only what the `<Keep>` wraps, so leave out
+punctuation that sits outside the tag:
+
+```mdx
+La licencia <Keep short="B-1: vehículos de hasta 4000 kg">B-1 autoriza a conducir
+vehículos de hasta 4000 kilogramos de peso bruto o PMA…</Keep><Keep>.</Keep>
+```
 
 ## 2. The questions — `src/content/questions/<slug>.json`
 

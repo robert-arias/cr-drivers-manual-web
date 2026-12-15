@@ -91,6 +91,9 @@ Key pieces:
   `<section data-section data-title="…">`. This is what lets the reader page
   through sections and build its outline, while the raw MDX stays simple to
   author.
+- **`remark-keep.mjs`** — a custom remark plugin (also wired in
+  `astro.config.mjs`) that normalises `<Keep>` into inline `<Keep>` inside
+  paragraphs and list items, the one shape summary mode reads (see below).
 - **MDX components** — `src/components/mdx/` provides `<Keep>`, `<Figure>`, and
   `<Quote>`, passed to `<Content components={…} />` in the chapter page so
   authors can use them without imports. `<Keep>` marks the text that survives
@@ -136,7 +139,15 @@ wrapped in `<Keep>` is *essential*; everything else in a paragraph or list item
 is *droppable*. Entering summary runs three beats — **redact** (droppable
 fragments become black boxes, staggered), **erase** (they fade), **drop** (they
 collapse and the surviving lines fall into place via a FLIP animation). Figures
-and quotes are hidden wholesale. It's pure DOM/WAAPI work because it operates on
+and quotes are hidden wholesale, as are blocks left with nothing to show and the
+`---` rules around a dropped note. A `<Keep short="…">` redacts its full wording
+like dropped text and shows the short one in its place. Nested blocks (sub-lists,
+paragraphs of a loose list item) are filtered on their own pass.
+
+`src/lib/remark-keep.mjs` runs at build time so the controller only ever sees
+inline `<Keep>` inside paragraphs and list items: it restores the paragraph MDX
+strips from a whole-paragraph `<Keep>`, and turns a block `<Keep>` (around a
+list or several paragraphs) into one inline `<Keep>` per paragraph. It's pure DOM/WAAPI work because it operates on
 the prose React doesn't own, and it respects the motion preference (instant when
 motion is off).
 
@@ -208,6 +219,7 @@ src/
 │  ├─ progress.ts prefs.ts sound.ts
 │  ├─ quiz.ts                 # set-building, source resolution, timer helpers
 │  ├─ summary-controller.ts   # Resumen animation
+│  ├─ remark-keep.mjs         # <Keep> normalisation build step
 │  └─ rehype-sectionize.mjs   # H2 → <section> build step
 ├─ pages/                     # routes
 └─ styles/                    # theme.css + global.css + per-area CSS

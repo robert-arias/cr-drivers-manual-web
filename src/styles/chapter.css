@@ -442,6 +442,17 @@
 .chapter-section[data-mode='summary'] [data-quote] {
   display: none;
 }
+/* Blocks left with nothing to show (and rules framing a dropped note). */
+.chapter-section[data-mode='summary'] .sum-empty {
+  display: none;
+}
+/* <Keep short="…">: the short wording replaces the full one in summary mode. */
+.keep-short {
+  display: none;
+}
+.chapter-section[data-mode='summary'] .keep-short {
+  display: inline;
+}
 /* --- Section foot --------------------------------------------------------- */
 .section-foot {
   margin-top: 40px;

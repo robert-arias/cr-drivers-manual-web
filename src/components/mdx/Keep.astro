@@ -8,7 +8,33 @@
  *
  *   <Keep>Conducir es manejar un vehículo por la vía pública…</Keep> El resto
  *   del párrafo es contexto y desaparece en el resumen.
+ *
+ * `short` gives a condensed wording for the summary. The full text shows in the
+ * normal reading view; in Resumen mode it is redacted like dropped text and the
+ * short form takes its place:
+ *
+ *   <Keep short="B-1: vehículos de hasta 4000 kg.">La licencia B-1 autoriza…</Keep>
  */
+interface Props {
+  short?: string;
+}
+const { short } = Astro.props;
 ---
 
-<span data-keep><slot /></span>
+{/* prettier-ignore */}
+{
+  short ? (
+    <span data-keep data-short>
+      <>
+        <span class="keep-full">
+          <slot />
+        </span>
+        <span class="keep-short">{short}</span>
+      </>
+    </span>
+  ) : (
+    <span data-keep>
+      <slot />
+    </span>
+  )
+}
