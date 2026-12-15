@@ -102,6 +102,9 @@ export function setChapterRead(slug: string, sectionCount: number, read: boolean
 
 export function setScore(key: string, score: Score): Progress {
   const p = loadProgress();
+  // Re-insert so key order stays "oldest → newest" (the menu and the recent
+  // list read the last keys as the latest results).
+  delete p.scores[key];
   p.scores[key] = score;
   saveProgress(p);
   return p;
