@@ -8,7 +8,7 @@ export interface Prefs {
   sound: boolean;
 }
 
-const DEFAULTS: Prefs = { theme: 'light', motion: true, sound: false };
+const DEFAULTS: Prefs = { theme: 'light', motion: true, sound: true };
 
 /**
  * The inline head script (BaseLayout) has already resolved and applied the
@@ -47,6 +47,7 @@ export function applyPrefs(prefs: Prefs): void {
   const root = document.documentElement;
   root.setAttribute('data-theme', prefs.theme);
   root.setAttribute('data-motion', prefs.motion ? 'on' : 'off');
+  root.setAttribute('data-sound', prefs.sound ? 'on' : 'off');
 }
 
 /** Is animation currently enabled? (Reads the live pref each call.) */

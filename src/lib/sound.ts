@@ -1,5 +1,6 @@
-// Short, soft WebAudio blips used for feedback. Off unless the user opts in
-// (prefs.sound); callers pass the current enabled flag.
+// Short WebAudio tones for quiz feedback (right / wrong / time up). Button
+// clicks live in button-sounds.ts. Both follow prefs.sound; callers pass the
+// current enabled flag.
 
 let ac: AudioContext | null = null;
 

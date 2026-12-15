@@ -47,7 +47,7 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
         try {
           const reduced =
             window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const prefs = { theme: null, motion: !reduced, sound: false };
+          const prefs = { theme: null, motion: !reduced, sound: true };
           const raw = localStorage.getItem(prefsKey);
           if (raw) {
             const saved = JSON.parse(raw);
@@ -62,6 +62,7 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
           const root = document.documentElement;
           root.setAttribute('data-theme', prefs.theme);
           root.setAttribute('data-motion', prefs.motion ? 'on' : 'off');
+          root.setAttribute('data-sound', prefs.sound ? 'on' : 'off');
         } catch {
           /* pre-paint best-effort; ignore storage/JSON errors */
         }
@@ -75,6 +76,10 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
       <slot />
       <Footer />
     </div>
+    <script>
+      import { initButtonSounds } from '@/lib/button-sounds';
+      initButtonSounds();
+    </script>
   </body>
 </html>
 

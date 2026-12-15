@@ -167,8 +167,15 @@ Two independent slices of `localStorage`, both namespaced/versioned in
 
 - **Preferences** (`src/lib/prefs.ts`) — `theme`, `motion`, `sound`. To avoid a
   flash of the wrong theme, an inline script in `BaseLayout.astro` reads these
-  and sets `data-theme` / `data-motion` on `<html>` **before first paint**. The
-  `ThemeControls` island then keeps them in sync.
+  and sets `data-theme` / `data-motion` / `data-sound` on `<html>` **before
+  first paint**. The settings in the `MenuHub` island (the header's Menú) then keep
+  them in sync. Sound is on by default.
+- **Button sounds** (`src/lib/button-sounds.ts`) — one delegated listener plays
+  the `hi75-soft` press/release clicks from the
+  [button-sounds](https://buttons.joshwcomeau.com/) package on every button,
+  switch and button-like link while `data-sound` is on. The MP3 is self-hosted
+  at `public/sounds/hi75-soft.mp3` (copied from `node_modules/button-sounds/assets/`;
+  copy again if you change the sound).
 - **Progress** (`src/lib/progress.ts`) — which sections have been seen per
   chapter, and the latest score per quiz set. Writes dispatch a `cr:progress`
   event (and listen for cross-tab `storage` events) so any island on the page —

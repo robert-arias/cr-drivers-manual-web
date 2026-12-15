@@ -15,6 +15,15 @@ export default defineConfig({
   // Interactive parts ship as hydrated React islands (client:* directives).
   output: 'static',
   integrations: [react(), mdx(), sitemap()],
+  vite: {
+    optimizeDeps: {
+      // button-sounds loads howler with a dynamic import, which Vite only
+      // discovers on the first click. Pre-bundle both up front so the dev server
+      // never re-optimizes mid-session (and drops the audio library) after a
+      // check, build or test run rewrites node_modules/.vite.
+      include: ['button-sounds', 'howler'],
+    },
+  },
   markdown: {
     // Keep authoring plain; the app styles prose with its own component styles.
     shikiConfig: { theme: 'css-variables' },
