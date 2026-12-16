@@ -216,7 +216,7 @@ src/
 │  ├─ mdx/                    # <Keep> <Figure> <Quote> for MDX
 │  └─ react/                  # islands (.tsx)
 ├─ layouts/BaseLayout.astro   # <html> shell, fonts, no-flash theme init
-├─ site/                      # site text, nav, FAQs, upcoming chapters, storage keys
+├─ site/                      # site text, FAQs, upcoming chapters, storage keys
 ├─ study/                     # build-time data from the content collections
 │  ├─ chapters.ts             # getChapters / getSections / getChapterNav
 │  ├─ manifest.ts             # buildManifest for the quiz/practice islands

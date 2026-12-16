@@ -11,9 +11,6 @@ export const DIFFICULTY_LABELS: Record<number, string> = {
 export const QUIZ_CONFIG_KEY = 'cr:quiz-config';
 export const QUIZ_RESUME_KEY = 'cr:quiz-resume';
 
-/** Timer mode for a practice session. */
-export type TimerMode = 'off' | 'count' | 'race';
-
 /** A ready-to-run quiz session. */
 export interface QuizConfig {
   /** 'all' | 'custom' | a chapter slug. Used as the score key too. */
