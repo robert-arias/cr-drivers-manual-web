@@ -16,7 +16,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 
 ## Positioning
 
-- **Free, no account, no ads.** Everything in this repo works offline from the browser with nothing sent anywhere.
+- **Free, no account.** Everything in this repo works offline from the browser with nothing sent anywhere.
 - **Every practice question links to the exact section it comes from** (the «Fuente» link), so an answer can always be checked against the manual itself.
 - **Resumen mode is the same chapter, reduced**, not a separate summary: non-essential text is struck and removed, and only the essential sentences remain.
 - **Not official.** Independent study project with no affiliation to the MOPT, COSEVI, or any state entity. This must stay explicit wherever it matters.
@@ -45,7 +45,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 - **Name:** "Manual de Conducción" (short wordmark "Manual" on phones). Tagline line: "Teórico · Costa Rica".
 - **Language:** Spanish (`lang="es"`), Costa Rican.
 - **Voice:** **voseo throughout** ("Elegí", "Empezá", "Repasá", "si no te cierra"). Warm, local, peer-to-peer, plain. Existing usted phrasing (e.g. in the FAQ) is a known inconsistency to fix, not a pattern to follow.
-- **Promises in copy:** sin cuentas, sin anuncios, sin costo. The non-official disclaimer stays.
+- **Promises in copy:** sin cuentas, sin costo. The non-official disclaimer stays.
 - **Assets:** `public/favicon.svg`; wordmark component `src/components/Wordmark.astro`.
 
 ## Evidence on Hand
@@ -59,7 +59,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 1. **The manual is the product.** The text and questions are the durable value; the app around them is an enhancement, never a gate.
 2. **Every claim is checkable.** Questions point back to their source section; nothing asserts what the manual does not say.
 3. **Short sessions, saved progress.** Design for a phone, a few minutes at a time, picking up exactly where the reader left off.
-4. **Free without asterisks.** No account, ads, or cost for the study material, now or after paid add-ons exist.
+4. **Free without asterisks.** No account or cost for the study material, now or after paid add-ons exist.
 5. **Honest about what it is.** An independent study aid, clearly not an official channel.
 
 ## Accessibility & Inclusion

@@ -3,7 +3,7 @@
 A free, source-available study guide for the **Costa Rica driving-theory exam**
 (examen teórico de conducir). It turns the official material and the *Ley de
 Tránsito 9078* into short, readable chapters with practice questions — no
-account, no ads, no cost.
+account, no cost.
 
 > **Not an official site.** This is an independent study project with no
 > affiliation to the MOPT, COSEVI, or any state entity. The exam, requirements,
