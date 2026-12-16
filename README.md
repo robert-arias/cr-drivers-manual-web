@@ -57,7 +57,7 @@ npm run dev        # re-imports, then http://localhost:4321
 git-ignored `src/content/chapters/` and `src/content/questions/` folders.
 Without the content checkout they skip the import with a warning, and the site
 has no chapters. Run `npm run content:import` after changing the content while the dev
-server is running, or set `MANUAL_DIR` to use a checkout somewhere else.
+server is running, or set `CONTENT_DIR` to use a checkout somewhere else.
 
 ### Scripts
 

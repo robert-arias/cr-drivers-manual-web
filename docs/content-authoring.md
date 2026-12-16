@@ -2,7 +2,8 @@
 
 All the study content (the manual's chapters and their practice questions) is
 written in the [cr-drivers-manual-content](https://github.com/robert-arias/cr-drivers-manual-content)
-repository, not here: Markdown, one file per section, plus `preguntas/*.json`.
+repository, not here: Markdown in `MD/`, one file per section, plus
+`questions/*.json`.
 This repository only **generates** its two content folders from it:
 
 - `src/content/chapters/` — one MDX file per chapter
@@ -21,7 +22,7 @@ with a warning if `../cr-drivers-manual-content` is missing), and strictly in
 CI. To pick up source edits while the dev server runs:
 
 ```sh
-npm run content:import   # reads ../cr-drivers-manual-content/MD (override with MANUAL_DIR)
+npm run content:import   # reads ../cr-drivers-manual-content (override with CONTENT_DIR)
 ```
 
 Two tags in the source control it:

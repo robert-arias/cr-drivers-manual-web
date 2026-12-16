@@ -19,8 +19,8 @@ pnpm-debug.log*
 .impeccable/review/
 .impeccable/hook.cache.json
 
-# Generated from car-theory-md by `npm run content:import` (never committed)
+# Generated from cr-drivers-manual-content by `npm run content:import` (never committed)
 src/content/chapters/
 src/content/questions/
-# car-theory-md checkout used by CI
+# cr-drivers-manual-content checkout used by CI
 .content-src/
