@@ -5,6 +5,8 @@
  * is the placeholder label; `caption` is the line below. Pass `src`/`alt` to
  * show a real image instead of the placeholder.
  */
+import { withBase } from '@/site/url';
+
 interface Props {
   caption?: string;
   src?: string;
@@ -16,7 +18,7 @@ const { caption, src, alt } = Astro.props;
 <figure class="chapter-figure" data-figure>
   {
     src ? (
-      <img src={src} alt={alt ?? caption ?? ''} loading="lazy" />
+      <img src={withBase(src)} alt={alt ?? caption ?? ''} loading="lazy" />
     ) : (
       <div class="chapter-figure__frame">
         <span class="chapter-figure__label">

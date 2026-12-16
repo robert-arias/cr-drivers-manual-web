@@ -5,6 +5,7 @@ import ChapterReader from '@/components/react/ChapterReader.tsx';
 import * as mdxComponents from '@/components/mdx';
 import { getChapters, getSections } from '@/study/chapters';
 import { questionsFor } from '@/study/questions';
+import { withBase } from '@/site/url';
 import '@/styles/chapter.css';
 
 export async function getStaticPaths() {
@@ -32,7 +33,7 @@ const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.d
   title={entry.data.title}
   chapter={entry.data.num}
   crumbs={[
-    { label: 'Capítulos', href: '/capitulos' },
+    { label: 'Capítulos', href: withBase('/capitulos') },
     { label: entry.data.title, ch: entry.data.num },
   ]}
 >

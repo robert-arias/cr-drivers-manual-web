@@ -8,6 +8,10 @@ name: CI
 #   - variable CONTENT_REPO        another owner/name for the content (optional)
 #   - secret   CONTENT_REPO_TOKEN  read access to it, only if it becomes private
 #
+# A custom domain (Settings → Pages) needs no change here: configure-pages then
+# reports an empty base path, and the site builds for the domain root. Internal
+# links go through withBase() (src/site/url.ts), so they follow either way.
+#
 # The content repository triggers a rebuild on its own pushes by sending a
 # `content-updated` repository_dispatch event (see its notify-site workflow).
 

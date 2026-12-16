@@ -5,6 +5,7 @@ import ChapterBadge from '@/components/react/ChapterBadge.tsx';
 import ProgressLine from '@/components/react/ProgressLine.tsx';
 import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
+import { withBase } from '@/site/url';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
@@ -22,7 +23,7 @@ const total = chapters.length + UPCOMING.length;
       {
         chapters.map((c) => (
           <li data-ch={c.num}>
-            <a class="chapter-row" href={`/capitulos/${c.slug}`} data-chapter-row>
+            <a class="chapter-row" href={withBase(`/capitulos/${c.slug}`)} data-chapter-row>
               <span class="chapter-tile" aria-hidden="true">
                 <span class="numeral chapter-tile__num">{c.num}</span>
               </span>
@@ -74,7 +75,7 @@ const total = chapters.length + UPCOMING.length;
           a la fuente después de cada respuesta.
         </p>
       </div>
-      <a class="btn btn--ink" href="/practica/examen?set=all">
+      <a class="btn btn--ink" href={withBase('/practica/examen?set=all')}>
         Comenzar práctica
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
           ><path

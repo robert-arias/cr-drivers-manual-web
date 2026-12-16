@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import QuizApp from '@/components/react/QuizApp.tsx';
 import { buildManifest } from '@/study/manifest';
+import { withBase } from '@/site/url';
 import '@/styles/practice.css';
 
 const manifest = await buildManifest();
@@ -10,7 +11,7 @@ const manifest = await buildManifest();
 <BaseLayout
   section="practica"
   title="Examen de práctica"
-  crumbs={[{ label: 'Práctica', href: '/practica' }, { label: 'Examen' }]}
+  crumbs={[{ label: 'Práctica', href: withBase('/practica') }, { label: 'Examen' }]}
 >
   <QuizApp client:only="react" manifest={manifest} />
 </BaseLayout>

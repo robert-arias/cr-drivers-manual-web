@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeTrackCta from '@/components/react/HomeTrackCta.tsx';
 import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
+import { withBase } from '@/site/url';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
@@ -23,7 +24,7 @@ const tiles = [
     </section>
 
     <section class="home__tracks" aria-label="Elegí tu licencia">
-      <a class="track track--active" href="/capitulos">
+      <a class="track track--active" href={withBase('/capitulos')}>
         <span class="track__head">
           <span class="track__title">Automóvil</span>
           <span class="track__licence">Licencia B1</span>

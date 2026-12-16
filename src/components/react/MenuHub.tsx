@@ -3,6 +3,7 @@ import { seenCount, isSectionSeen, type Progress } from '@/progress/progress';
 import { useProgress } from '@/progress/useProgress';
 import { loadPrefs, savePrefs, applyPrefs, type Prefs } from '@/prefs/prefs';
 import type { ChapterNav } from '@/study/chapters';
+import { withBase } from '@/site/url';
 
 type Section = 'home' | 'capitulos' | 'practica' | 'acerca';
 
@@ -42,7 +43,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
           <Arrow />
         </a>
       ) : (
-        <a className="hub-next sticker" href="/practica">
+        <a className="hub-next sticker" href={withBase('/practica')}>
           <span className="hub-next__body">
             <span className="hub-next__title">Todo leído</span>
             <span className="hub-next__meta">Repasá con una práctica</span>
@@ -54,7 +55,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
       <div className="hub-tiles">
         <a
           className="hub-tile"
-          href="/capitulos"
+          href={withBase('/capitulos')}
           aria-current={section === 'capitulos' ? 'page' : undefined}
         >
           <span className="hub-tile__title">Capítulos</span>
@@ -75,7 +76,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
 
         <a
           className="hub-tile"
-          href="/practica"
+          href={withBase('/practica')}
           aria-current={section === 'practica' ? 'page' : undefined}
         >
           <span className="hub-tile__title">Práctica</span>
@@ -99,7 +100,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
 
       <a
         className="hub-link"
-        href="/acerca"
+        href={withBase('/acerca')}
         aria-current={section === 'acerca' ? 'page' : undefined}
       >
         Acerca de
@@ -117,7 +118,7 @@ function nextRead(chapters: ChapterNav[], p: Progress) {
   if (!ch) return null;
   let section = 0;
   while (section < ch.sectionCount - 1 && isSectionSeen(p, ch.slug, section)) section++;
-  return { ch, section, href: `/capitulos/${ch.slug}?s=${section}` };
+  return { ch, section, href: withBase(`/capitulos/${ch.slug}?s=${section}`) };
 }
 
 /** The most recently saved practice score (scores keep insertion order). */

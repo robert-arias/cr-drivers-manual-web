@@ -9,6 +9,7 @@ import {
   type QuizConfig,
 } from '@/quiz/quiz';
 import { useProgress } from '@/progress/useProgress';
+import { withBase } from '@/site/url';
 
 const TIMERS = [
   { id: 'off', label: 'Sin reloj', hint: 'A tu ritmo' },
@@ -51,7 +52,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
       timerMode: timer,
     };
     sessionStorage.setItem(QUIZ_CONFIG_KEY, JSON.stringify(config));
-    location.href = '/practica/examen';
+    location.href = withBase('/practica/examen');
   };
 
   const n = pool.length;

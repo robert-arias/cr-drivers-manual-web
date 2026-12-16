@@ -1,5 +1,6 @@
 ---
 import { SITE } from '@/site/site';
+import { withBase } from '@/site/url';
 
 interface Props {
   /** Inside a breadcrumb trail: on phones only the mark shows. */
@@ -10,7 +11,7 @@ const { compact = false } = Astro.props;
 
 <a
   class:list={['wordmark', { 'wordmark--compact': compact }]}
-  href="/"
+  href={withBase('/')}
   aria-label={`${SITE.wordmark}: inicio`}
 >
   <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true">

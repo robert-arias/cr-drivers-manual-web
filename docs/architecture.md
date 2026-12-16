@@ -235,6 +235,20 @@ src/
 ## Build & deploy
 
 `npm run build` emits a static site to `dist/`. There is no adapter and no
-server runtime — deploy `dist/` to any static host. Set `site` in
-`astro.config.mjs` to the production URL first; it feeds the sitemap and
-canonical URLs.
+server runtime — deploy `dist/` to any static host.
+
+Two environment variables, read in `astro.config.mjs`, describe where the site
+lives. CI sets both from GitHub Pages:
+
+- `SITE_URL` — the production origin; it feeds the sitemap.
+- `BASE_PATH` — the sub-path the site is served under: `/<repo>` on a GitHub
+  Pages project site, empty on a custom domain. Astro uses it as `base`.
+
+Because of `BASE_PATH`, internal links and asset URLs are never written as bare
+`/…` paths: they go through `withBase()` in `src/site/url.ts`, which adds the
+base and is a no-op at a domain root. Switching to a custom domain needs no code
+change: set it under Settings → Pages and the next CI run builds with an empty
+base. To try a sub-path build locally:
+`BASE_PATH=/cr-drivers-manual-web npm run build`, then serve `dist/` from a
+folder of that name (`astro preview` only honours the base if the variable is
+set for it too).

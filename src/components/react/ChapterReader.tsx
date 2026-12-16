@@ -9,6 +9,7 @@ import {
 } from '@/progress/progress';
 import { motionEnabled } from '@/prefs/prefs';
 import { SummaryController } from '@/reader/summary-controller';
+import { withBase } from '@/site/url';
 
 export interface SectionMeta {
   title: string;
@@ -100,7 +101,7 @@ export default function ChapterReader({
       start = Math.min(parseInt(s, 10), sections.length - 1);
     }
     if (params.get('from') === 'quiz') {
-      setResume({ href: '/practica/examen?resume=1' });
+      setResume({ href: withBase('/practica/examen?resume=1') });
     }
     mounted.current = true;
     lastIndex.current = start;
@@ -175,9 +176,9 @@ export default function ChapterReader({
       return { label: sections[index - 1].title, onClick: () => goSection(index - 1) };
     }
     if (prev) {
-      return { label: `Capítulo ${prev.num}`, href: `/capitulos/${prev.slug}?s=last` };
+      return { label: `Capítulo ${prev.num}`, href: withBase(`/capitulos/${prev.slug}?s=last`) };
     }
-    return { label: 'Índice', href: '/capitulos' };
+    return { label: 'Índice', href: withBase('/capitulos') };
   }, [index, sections, prev]);
 
   const nextBtn = useMemo<PagerTarget>(() => {
@@ -185,7 +186,10 @@ export default function ChapterReader({
       return { label: sections[index + 1].title, onClick: () => goSection(index + 1) };
     }
     if (next) {
-      return { label: `Capítulo ${next.num} · ${next.title}`, href: `/capitulos/${next.slug}` };
+      return {
+        label: `Capítulo ${next.num} · ${next.title}`,
+        href: withBase(`/capitulos/${next.slug}`),
+      };
     }
     return { label: 'Fin de lo publicado', disabled: true };
   }, [index, total, sections, next]);
@@ -321,7 +325,7 @@ export default function ChapterReader({
                 {startLabel}
                 <ArrowRight />
               </button>
-              <a className="btn btn--ghost" href={`/practica/examen?set=${slug}`}>
+              <a className="btn btn--ghost" href={withBase(`/practica/examen?set=${slug}`)}>
                 Ir directo a la práctica
               </a>
             </div>
@@ -377,7 +381,7 @@ export default function ChapterReader({
                   Respondé y vas viendo al instante si acertaste, con la explicación y el punto
                   exacto del capítulo de donde sale.
                 </p>
-                <a className="btn btn--ink" href={`/practica/examen?set=${slug}`}>
+                <a className="btn btn--ink" href={withBase(`/practica/examen?set=${slug}`)}>
                   Practicar este capítulo
                   <ArrowRight />
                 </a>

@@ -6,6 +6,7 @@
 // alike. It reads <html data-sound> on every press, so the menu switch takes
 // effect at once.
 import { load, press, release, setPath } from 'button-sounds';
+import { withBase } from '@/site/url';
 
 const SOUND = 'hi75-soft';
 const VOLUME = 0.4;
@@ -25,7 +26,7 @@ function pressable(target: EventTarget | null): Element | null {
 }
 
 export function initButtonSounds(): void {
-  setPath('/sounds/');
+  setPath(withBase('/sounds/'));
   let loaded = false;
   const warm = () => {
     if (loaded || !enabled()) return;

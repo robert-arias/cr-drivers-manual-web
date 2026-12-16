@@ -1,5 +1,6 @@
 import type { StudyManifest } from '@/study/manifest';
 import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/quiz/quiz';
+import { withBase } from '@/site/url';
 
 interface Props {
   config: QuizConfig;
@@ -91,10 +92,10 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
         <button type="button" className="btn btn--primary" onClick={onRetry}>
           Repetir
         </button>
-        <a className="btn btn--ghost" href="/practica">
+        <a className="btn btn--ghost" href={withBase('/practica')}>
           Otra práctica
         </a>
-        <a className="link-plain" href="/capitulos">
+        <a className="link-plain" href={withBase('/capitulos')}>
           Volver al índice
         </a>
       </div>

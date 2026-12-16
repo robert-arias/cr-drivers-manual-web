@@ -1,5 +1,6 @@
 import type { Question } from '@/study/types';
 import type { ManifestChapter, StudyManifest } from '@/study/manifest';
+import { withBase } from '@/site/url';
 
 export const DIFFICULTY_LABELS: Record<number, string> = {
   1: 'Fácil',
@@ -89,7 +90,7 @@ export function sourceInfo(src: string, manifest: StudyManifest) {
   if (!ch) return { label: src, href: null as string | null };
   return {
     label: `Capítulo ${ch.num} · ${src}`,
-    href: `/capitulos/${ch.slug}?sec=${encodeURIComponent(src)}&from=quiz`,
+    href: withBase(`/capitulos/${ch.slug}?sec=${encodeURIComponent(src)}&from=quiz`),
   };
 }
 

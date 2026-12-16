@@ -20,6 +20,7 @@ import { blip } from '@/quiz/feedback-sound';
 import { useQuizKeyboard } from '@/quiz/useQuizKeyboard';
 import ConfettiBurst, { useConfetti } from './ConfettiBurst';
 import QuizResults from './QuizResults';
+import { withBase } from '@/site/url';
 
 export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   const [config, setConfig] = useState<QuizConfig | null>(null);
@@ -73,7 +74,7 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     } catch {
       /* ignore */
     }
-    location.replace('/practica');
+    location.replace(withBase('/practica'));
   }, [manifest]);
 
   const questions = config?.questions ?? [];
