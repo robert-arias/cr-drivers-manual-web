@@ -34,7 +34,7 @@ CI (`.github/workflows/ci.yml`) checks out the content repo, imports strictly, r
 
 `src/content/chapters/*.mdx` and `src/content/questions/*.json` are git-ignored and **rebuilt from scratch** by `scripts/import-manual.mjs` from the sibling checkout `../cr-drivers-manual-content` (override with `CONTENT_DIR`). It runs on `postinstall`, `predev` and `prebuild` with `--optional` (skips with a warning if the checkout is missing, leaving the site without chapters). Never hand-edit those folders: fix content in the content repo, or fix the transformation in the import script (tested by `scripts/import-manual.test.ts`).
 
-The importer turns each source section file into one `## H2` reader section, strips `<Ignore>`, splits long sections (> `SPLIT_LINES`, default 175) into sub-sections labelled via `<SectionParent>`, and makes the text MDX-safe.
+The importer turns each source section file into one `## H2` reader section, strips `<Ignore>`, splits long sections (> `SPLIT_LINES`, default 175) into sub-sections labelled via `<SectionParent>`, turns each `> [Imagen]` marker into a `<Figure>` placeholder (a one-line quote after the marker becomes its caption), and makes the text MDX-safe.
 
 Tests under `src/study/content-integrity.test.ts` read the imported files, so they need content imported to be meaningful.
 

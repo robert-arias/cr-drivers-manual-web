@@ -33,6 +33,8 @@
  * - anything inside <Ignore>…</Ignore> is dropped before any of this: inline
  *   (`## <Ignore>1. </Ignore>Rotonda`) or as a block, with `<Ignore>` and
  *   `</Ignore>` each on a line of their own (a whole learning activity);
+ * - each `> [Imagen]` marker (a picture from the book, not reproduced) becomes a
+ *   <Figure> placeholder frame, at the same indentation (inside a list item too);
  * - the text is made MDX-safe (`<br>` → `<br />`, stray braces and `<` escaped).
  *
  * Practice questions: every `questions/<slug>.json` in the source is copied to
@@ -100,8 +102,45 @@ export function stripIgnore(text, where = 'source') {
   return out.replace(/\n{3,}/g, '\n\n');
 }
 
+/** Placeholder label for a picture the source marks but doesn't reproduce. */
+export const FIGURE_LABEL = 'Imagen del manual';
+
+/**
+ * Turn each quote that opens with the `> [Imagen]` marker into a <Figure>
+ * placeholder, keeping its indentation so one inside a list item stays there.
+ * Text the quote carries after the marker is the picture's own text: a single
+ * line becomes the caption; anything longer (the labels, as a list) follows
+ * the figure as plain text, as in the sources that write it unquoted. A quote
+ * that doesn't open with the marker, or a marker mid-sentence, is left alone.
+ */
+export function figures(text) {
+  const lines = text.split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length;) {
+    const m = lines[i].match(/^(\s*)>\s*\[Imagen\]\s*$/);
+    if (!m || (i > 0 && /^\s*>/.test(lines[i - 1]))) {
+      out.push(lines[i++]);
+      continue;
+    }
+    const indent = m[1];
+    const rest = [];
+    for (i++; i < lines.length && lines[i].startsWith(`${indent}>`); i++) {
+      rest.push(lines[i].slice(indent.length + 1).replace(/^ /, ''));
+    }
+    while (rest.length && !rest[0].trim()) rest.shift();
+    const caption = rest.length === 1 && !/^([-*+]|\d+\.)\s|["{}<>]/.test(rest[0]);
+    out.push(
+      caption
+        ? `${indent}<Figure caption="${rest[0].trim()}">${FIGURE_LABEL}</Figure>`
+        : `${indent}<Figure>${FIGURE_LABEL}</Figure>`,
+    );
+    if (rest.length && !caption) out.push('', ...rest.map((l) => (l ? indent + l : l)));
+  }
+  return out.join('\n');
+}
+
 /** Make Markdown text safe for MDX. The source only uses <Keep> and <br>. */
-function mdxSafe(text) {
+export function mdxSafe(text) {
   let fenced = false;
   return text
     .split('\n')
@@ -111,7 +150,7 @@ function mdxSafe(text) {
       return line
         .replace(/<br\s*\/?>/g, '<br />')
         .replace(/[{}]/g, (c) => `\\${c}`)
-        .replace(/<(?!\/?(?:Keep|SectionParent)\b|br \/>)/g, '&lt;');
+        .replace(/<(?!\/?(?:Keep|SectionParent|Figure)\b|br \/>)/g, '&lt;');
     })
     .join('\n');
 }
@@ -166,7 +205,7 @@ function buildChapter(folder, titles) {
   const note = `{/* ${MARKER} from cr-drivers-manual-content/MD/${folder}. Edit the source there, not this file. */}`;
   return {
     sections: sections.length,
-    text: `${front}\n\n${note}\n\n${mdxSafe(sections.join('\n\n'))}\n`,
+    text: `${front}\n\n${note}\n\n${mdxSafe(figures(sections.join('\n\n')))}\n`,
   };
 }
 

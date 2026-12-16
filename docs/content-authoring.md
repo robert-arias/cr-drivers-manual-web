@@ -86,7 +86,7 @@ These are available in every chapter file automatically (no import):
 | Component | Use |
 | --- | --- |
 | `<Keep>…</Keep>` | Marks text as **essential**. In *Resumen* mode everything **not** wrapped in `<Keep>` is removed. Wrap the sentence(s) that must survive. Add `short="…"` to show a condensed wording in *Resumen* mode instead of the full one. |
-| `<Figure caption="…">Label</Figure>` | A captioned illustration. Renders a labelled placeholder frame; pass `src="/path.png" alt="…"` to show a real image. Hidden in *Resumen* mode. |
+| `<Figure caption="…">Label</Figure>` | A captioned illustration. Renders a labelled placeholder frame; pass `src="/path.png" alt="…"` to show a real image. Hidden in *Resumen* mode. The importer writes one, labelled "Imagen del manual", for every `> [Imagen]` marker in the source. |
 | `<Quote>…</Quote>` | A pull quote (e.g. the literal wording of a law). Hidden in *Resumen* mode. |
 
 **Tip on `<Keep>`:** think of it as writing the summary in place. Read only the
