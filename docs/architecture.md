@@ -161,15 +161,22 @@ motion is off).
 state). A session is described by a `QuizConfig` (`src/quiz/quiz.ts`):
 
 - **Direct sets** come from the URL: `?set=all` (mixed exam) or
-  `?set=<chapterSlug>` (one chapter). Resolved from the manifest, timer off.
+  `?set=<chapterSlug>` (one chapter), optionally with `&n=<count>`. Resolved
+  from the manifest by `directSet()`, timer off. Mixed sets are shuffled; a whole
+  chapter keeps its reading order; `n` below the set size draws that many at
+  random (a sampled `all` is scored as `simulacro`). The count tiles on the
+  Capítulos simulacro panel and the chapter-end panel are plain links
+  plus a GET form for any other amount, so they work before hydration.
+- **Custom sets** can also be cut to a count: the builder's Cantidad row
+  (10 / 20 / 40 / Todas / Otra) slices the shuffled pool.
 - **Custom sets** are built by the practice page, which writes a `QuizConfig`
   (chosen chapters/difficulties, shuffled pool, timer mode) to `sessionStorage`
   and navigates to `/practica/examen`.
-- **Source links** — after answering, "Fuente" resolves the question's `src`
-  (a section title) back to its chapter via the manifest and links to
-  `/capitulos/<slug>?sec=…&from=quiz`. The current quiz state is saved to
-  `sessionStorage` first, and the chapter shows a "Volver a la práctica" banner
-  that restores it (`?resume=1`).
+- **Source links** — after answering, the Fuente link ("Leer en el manual: …")
+  resolves the question's `src` (a section title) back to its chapter via the
+  manifest and links to `/capitulos/<slug>?sec=…`. It opens in a new tab, so the
+  quiz (whose state lives only in the page) is never left by a stray tap; the
+  results review's source links do the same.
 
 Correct answers trigger a particle burst and a colour sweep (motion permitting);
 `race` mode counts down 30s per question. Keyboard: `1–4` to answer, `Enter` to

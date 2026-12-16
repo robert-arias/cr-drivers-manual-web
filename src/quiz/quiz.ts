@@ -10,7 +10,6 @@ export const DIFFICULTY_LABELS: Record<number, string> = {
 
 /** sessionStorage keys for handing a configured session to the quiz page. */
 export const QUIZ_CONFIG_KEY = 'cr:quiz-config';
-export const QUIZ_RESUME_KEY = 'cr:quiz-resume';
 
 /** A ready-to-run quiz session. */
 export interface QuizConfig {
@@ -19,15 +18,6 @@ export interface QuizConfig {
   name: string;
   questions: Question[];
   timerMode: 'off' | 'count' | 'race';
-}
-
-/** In-progress state saved before jumping to a source, restored on return. */
-export interface QuizResume {
-  config: QuizConfig;
-  qIndex: number;
-  picked: number | null;
-  answers: Answer[];
-  elapsed: number;
 }
 
 export interface Answer {
@@ -41,6 +31,7 @@ export interface Answer {
 /** Human label for a score/set key. */
 export function setName(set: string, manifest: StudyManifest, customName?: string): string {
   if (set === 'all') return 'Examen completo';
+  if (set === 'simulacro') return 'Simulacro de examen';
   if (set === 'custom') return customName ?? 'Práctica personalizada';
   const ch = manifest.chapters.find((c) => c.slug === set);
   return ch ? `Capítulo ${ch.num} · ${ch.title}` : 'Práctica';
@@ -51,6 +42,45 @@ export function questionsForSet(set: string, manifest: StudyManifest): Question[
   if (set === 'all') return manifest.chapters.flatMap((c) => c.questions);
   const ch = manifest.chapters.find((c) => c.slug === set);
   return ch ? ch.questions : [];
+}
+
+/** How many questions a practice can be: these, or all of them. */
+export const COUNT_CHOICES = [10, 20, 40] as const;
+
+/** The fixed counts worth offering for a pool of `available` questions (the
+ * "all" choice covers any count that would take the whole pool anyway). */
+export function countChoices(available: number): number[] {
+  return COUNT_CHOICES.filter((c) => c < available);
+}
+
+/** A positive whole number from the `n` URL parameter, else undefined. */
+export function parseCount(raw: string | null): number | undefined {
+  if (!raw || !/^\d+$/.test(raw)) return undefined;
+  const n = parseInt(raw, 10);
+  return n > 0 ? n : undefined;
+}
+
+/**
+ * A direct set from the URL (`?set=all|<slug>&n=20`). Mixed sets are shuffled;
+ * a whole chapter keeps its reading order. With `n` below the set's size it
+ * draws `n` at random, and a sampled "all" is scored apart as "simulacro".
+ */
+export function directSet(
+  set: string,
+  n: number | undefined,
+  manifest: StudyManifest,
+): QuizConfig | null {
+  const questions = questionsForSet(set, manifest);
+  if (!questions.length) return null;
+  const take = n && n < questions.length ? n : undefined;
+  const key = set === 'all' && take ? 'simulacro' : set;
+  const ordered = set === 'all' || take ? shuffle(questions) : questions;
+  return {
+    set: key,
+    name: setName(key, manifest),
+    questions: take ? ordered.slice(0, take) : ordered,
+    timerMode: 'off',
+  };
 }
 
 /** Filter the whole pool by chapters + difficulties (practice builder). */
@@ -90,7 +120,7 @@ export function sourceInfo(src: string, manifest: StudyManifest) {
   if (!ch) return { label: src, href: null as string | null };
   return {
     label: `Capítulo ${ch.num} · ${src}`,
-    href: withBase(`/capitulos/${ch.slug}?sec=${encodeURIComponent(src)}&from=quiz`),
+    href: withBase(`/capitulos/${ch.slug}?sec=${encodeURIComponent(src)}`),
   };
 }
 
@@ -98,4 +128,20 @@ export function clock(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+/** Columns for `n` marks wrapped into balanced rows of at most `max`. */
+export function balancedCols(n: number, max: number): number {
+  if (n <= max) return Math.max(1, n);
+  return Math.ceil(n / Math.ceil(n / max));
+}
+
+/**
+ * The block of the question track that holds question `index`: a long quiz
+ * is shown in equal blocks of at most `max`, so the track never overflows.
+ */
+export function trackBlock(total: number, index: number, max = 20) {
+  const size = balancedCols(total, max);
+  const from = Math.floor(index / size) * size;
+  return { from, size, count: Math.min(size, total - from) };
 }

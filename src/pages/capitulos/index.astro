@@ -3,12 +3,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import StartCta from '@/components/react/StartCta.tsx';
 import ChapterBadge from '@/components/react/ChapterBadge.tsx';
 import ProgressLine from '@/components/react/ProgressLine.tsx';
+import CountTiles from '@/components/react/CountTiles.tsx';
 import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
 import { withBase } from '@/site/url';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
+const questionTotal = chapters.reduce((a, c) => a + c.questionCount, 0);
 ---
 
 <BaseLayout section="capitulos" title="Capítulos" crumbs={[{ label: 'Capítulos' }]}>
@@ -75,17 +77,7 @@ const total = chapters.length + UPCOMING.length;
           a la fuente después de cada respuesta.
         </p>
       </div>
-      <a class="btn btn--ink" href={withBase('/practica/examen?set=all')}>
-        Comenzar práctica
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
-          ><path
-            d="M3.5 10h12M11 5l5 5-5 5"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path></svg
-        >
-      </a>
+      <CountTiles set="all" available={questionTotal} />
     </section>
   </main>
 </BaseLayout>
@@ -289,6 +281,12 @@ const total = chapters.length + UPCOMING.length;
     gap: 24px 32px;
     align-items: flex-end;
     justify-content: space-between;
+  }
+  /* The tiles are a size container, which has no width of its own in a flex
+     row: give them one, beside the text on desktop and below it on phones. */
+  .exam-panel > :global(.count-tiles) {
+    flex: 1 1 340px;
+    max-width: 440px;
   }
   .exam-panel h2 {
     font-size: 34px;

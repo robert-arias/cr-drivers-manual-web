@@ -4,6 +4,7 @@ import {
   DIFFICULTY_LABELS,
   QUIZ_CONFIG_KEY,
   buildPool,
+  countChoices,
   setName,
   shuffle,
   type QuizConfig,
@@ -22,6 +23,9 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
   const [picked, setPicked] = useState<string[]>(chapters.map((c) => c.slug));
   const [diffs, setDiffs] = useState<number[]>([1, 2, 3]);
   const [timer, setTimer] = useState<'off' | 'count' | 'race'>('off');
+  const [count, setCount] = useState<number | 'all'>(20);
+  // What's typed in the "Otra" field; a valid number there sets the count.
+  const [custom, setCustom] = useState('');
   const scores = useProgress().scores;
 
   const pool = useMemo(() => buildPool(chapters, picked, diffs), [chapters, picked, diffs]);
@@ -48,7 +52,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
     const config: QuizConfig = {
       set: 'custom',
       name,
-      questions: shuffle(pool),
+      questions: shuffle(pool).slice(0, take),
       timerMode: timer,
     };
     sessionStorage.setItem(QUIZ_CONFIG_KEY, JSON.stringify(config));
@@ -56,6 +60,9 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
   };
 
   const n = pool.length;
+  // A count the pool can't fill (or "all") takes the whole pool.
+  const take = count === 'all' ? n : Math.min(count, n);
+  const choices = countChoices(n);
   const recent = Object.keys(scores).slice(-4).reverse();
 
   return (
@@ -141,6 +148,60 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         })}
       </div>
 
+      <h2 className="field-label">Cantidad</h2>
+      <div className="chip-row">
+        {choices.map((c) => (
+          <button
+            key={c}
+            type="button"
+            className="chip chip--count"
+            data-on={take === c && !custom}
+            aria-pressed={take === c && !custom}
+            onClick={() => {
+              setCount(c);
+              setCustom('');
+            }}
+          >
+            <span className="chip__big numeral tabular">{c}</span> <span>preguntas</span>
+          </button>
+        ))}
+        <button
+          type="button"
+          className="chip chip--count"
+          data-on={take === n && !custom}
+          aria-pressed={take === n && !custom}
+          onClick={() => {
+            setCount('all');
+            setCustom('');
+          }}
+        >
+          <span>Todas</span>
+          <span className="chip__count">{n}</span>
+        </button>
+        {n > 1 && (
+          <label className="chip chip--other" data-on={!!custom}>
+            <span>Otra</span>
+            <input
+              className="chip__input tabular"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={n}
+              placeholder={`1–${n}`}
+              aria-label={`Otra cantidad, de 1 a ${n}`}
+              value={custom}
+              onChange={(e) => {
+                const v = e.target.value;
+                setCustom(v);
+                const k = parseInt(v, 10);
+                // Clearing the field goes back to the default.
+                setCount(k > 0 ? k : 20);
+              }}
+            />
+          </label>
+        )}
+      </div>
+
       <h2 className="field-label">Tiempo</h2>
       <div className="chip-row chip-row--timers">
         {TIMERS.map((t) => (
@@ -176,7 +237,9 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         <span className="practice-start__pool">
           {n === 0
             ? 'Elegí al menos un capítulo y una dificultad.'
-            : `${n} ${n === 1 ? 'pregunta lista' : 'preguntas listas'}`}
+            : take < n
+              ? `${take} preguntas al azar de ${n}`
+              : `${n} ${n === 1 ? 'pregunta lista' : 'preguntas listas'}`}
         </span>
       </div>
 

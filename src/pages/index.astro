@@ -23,6 +23,32 @@ const tiles = [
       </p>
     </section>
 
+    <!-- For people who only want to practise: one compact link, first thing
+         after the hero, to the practice page (where they pick how many). -->
+    <a class="home-practice sticker" href={withBase('/practica')}>
+      <span class="sticker__micro" aria-hidden="true">
+        <span>{'Práctica · Licencia B1 · '.repeat(16)}</span>
+      </span>
+      <span class="home-practice__text">
+        <h2 class="home-practice__title">¿Solo querés practicar?</h2>
+        <span class="home-practice__desc">
+          Preguntas al azar de todos los capítulos, con la explicación y la fuente después de cada
+          respuesta.
+        </span>
+      </span>
+      <span class="home-practice__cta">
+        Ir a la práctica
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+          ><path
+            d="M3.5 10h12M11 5l5 5-5 5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path></svg
+        >
+      </span>
+    </a>
+
     <section class="home__tracks" aria-label="Elegí tu licencia">
       <a class="track track--active" href={withBase('/capitulos')}>
         <span class="track__head">
@@ -197,6 +223,71 @@ const tiles = [
     transition-delay: 30ms;
   }
 
+  /* An ink sticker (it sits outside any chapter) between the hero and the
+     licence cards: one link to the practice page, text left and the CTA
+     right on desktop, stacked on phones. */
+  .home-practice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    margin-bottom: 20px;
+    padding: 28px 32px 26px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .home-practice:hover {
+    color: var(--on-ch);
+    background: color-mix(in srgb, var(--ch) 88%, var(--on-ch));
+  }
+  .home-practice:focus-visible {
+    outline-color: var(--ink);
+  }
+  .home-practice__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .home-practice__title {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.05;
+  }
+  .home-practice__desc {
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 34em;
+    text-wrap: pretty;
+    color: color-mix(in srgb, var(--on-ch) 82%, var(--ch));
+  }
+  .home-practice__cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 22px;
+    border-radius: var(--r-ctl);
+    background: var(--on-ch);
+    color: var(--ch);
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 800;
+    font-size: 17px;
+    transition: transform 0.18s var(--snap);
+  }
+  .home-practice__cta svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.18s var(--snap);
+  }
+  .home-practice:hover .home-practice__cta svg {
+    transform: translateX(3px);
+  }
+  .home-practice:active .home-practice__cta {
+    transform: translateY(1px) scale(0.985);
+  }
+
   .track--soon {
     border: 1.5px dashed var(--rule-2);
     color: var(--mute);
@@ -246,6 +337,10 @@ const tiles = [
     .home__tracks {
       grid-template-columns: 1fr;
     }
+    .home-practice {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   @media (width <= 619px) {
     .home__hero {
@@ -256,6 +351,15 @@ const tiles = [
     }
     .track {
       padding: 22px 18px 20px;
+    }
+    .home-practice {
+      padding: 24px 20px 20px;
+    }
+    .home-practice__title {
+      font-size: 25px;
+    }
+    .home-practice__desc {
+      font-size: 16px;
     }
     .track__title {
       font-size: 34px;

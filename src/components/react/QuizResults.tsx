@@ -1,6 +1,14 @@
 import type { StudyManifest } from '@/study/manifest';
-import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/quiz/quiz';
+import {
+  balancedCols,
+  chapterForSrc,
+  clock,
+  sourceInfo,
+  type Answer,
+  type QuizConfig,
+} from '@/quiz/quiz';
 import { withBase } from '@/site/url';
+import NewTabIcon from './NewTabIcon';
 
 interface Props {
   config: QuizConfig;
@@ -9,6 +17,11 @@ interface Props {
   manifest: StudyManifest;
   onRetry: () => void;
 }
+
+/** Rough width of "correct/total" in ems of the numeral: a wide black digit is
+ * about 0.8em, and "/total" is set at 0.42em. Lets the score shrink to fit. */
+const scoreEm = (correct: number, total: number) =>
+  String(correct).length * 0.8 + (String(total).length + 1) * 0.28;
 
 /** The end-of-quiz results screen: score, per-question review, and actions. */
 export default function QuizResults({ config, answers, elapsed, manifest, onRetry }: Props) {
@@ -32,7 +45,11 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
         </span>
         <p className="results__set">{config.name}</p>
         <h1 className="results__headline" id="results-title">
-          <span className="numeral results__score tabular" aria-hidden="true">
+          <span
+            className="numeral results__score tabular"
+            style={{ ['--score-em' as string]: scoreEm(correct, answers.length) }}
+            aria-hidden="true"
+          >
             {correct}
             <span className="results__of">/{answers.length}</span>
           </span>
@@ -40,7 +57,12 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
             {correct} de {answers.length} correctas
           </span>
         </h1>
-        <div className="results__meter" aria-hidden="true">
+        <div
+          className="results__meter"
+          style={{ ['--cols' as string]: balancedCols(answers.length, 20) }}
+          data-dense={answers.length > 60}
+          aria-hidden="true"
+        >
           {answers.map((a, i) => (
             <span key={i} className="results__tick" data-ok={a.ok} />
           ))}
@@ -78,8 +100,10 @@ export default function QuizResults({ config, answers, elapsed, manifest, onRetr
                 <span className="results__q">{a.q}</span>
                 <span className="results__correct">{a.correct}</span>
                 {source.href && (
-                  <a className="results__source" href={source.href}>
+                  <a className="results__source" href={source.href} target="_blank" rel="noopener">
                     {source.label}
+                    <NewTabIcon />
+                    <span className="sr-only"> (se abre en otra pestaña)</span>
                   </a>
                 )}
               </span>

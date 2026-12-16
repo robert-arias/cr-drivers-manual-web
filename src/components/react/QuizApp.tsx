@@ -4,21 +4,21 @@ import type { Question } from '@/study/types';
 import {
   DIFFICULTY_LABELS,
   QUIZ_CONFIG_KEY,
-  QUIZ_RESUME_KEY,
   clock,
   correctText,
-  questionsForSet,
-  setName,
+  directSet,
+  parseCount,
   sourceInfo,
+  trackBlock,
   type Answer,
   type QuizConfig,
-  type QuizResume,
 } from '@/quiz/quiz';
 import { setScore } from '@/progress/progress';
 import { motionEnabled, soundEnabled } from '@/prefs/prefs';
 import { blip } from '@/quiz/feedback-sound';
 import { useQuizKeyboard } from '@/quiz/useQuizKeyboard';
 import ConfettiBurst, { useConfetti } from './ConfettiBurst';
+import NewTabIcon from './NewTabIcon';
 import QuizResults from './QuizResults';
 import { withBase } from '@/site/url';
 
@@ -38,29 +38,11 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
 
-    if (params.get('resume')) {
-      try {
-        const raw = sessionStorage.getItem(QUIZ_RESUME_KEY);
-        if (raw) {
-          const r: QuizResume = JSON.parse(raw);
-          sessionStorage.removeItem(QUIZ_RESUME_KEY);
-          setConfig(r.config);
-          setQIndex(r.qIndex);
-          setPicked(r.picked);
-          setAnswers(r.answers);
-          setElapsed(r.elapsed);
-          return;
-        }
-      } catch {
-        /* fall through */
-      }
-    }
-
     const set = params.get('set');
     if (set) {
-      const questions = questionsForSet(set, manifest);
-      if (questions.length) {
-        setConfig({ set, name: setName(set, manifest), questions, timerMode: 'off' });
+      const direct = directSet(set, parseCount(params.get('n')), manifest);
+      if (direct) {
+        setConfig(direct);
         return;
       }
     }
@@ -144,15 +126,6 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     window.scrollTo({ top: 0 });
   }
 
-  function openSource() {
-    if (!q || !config) return;
-    const info = sourceInfo(q.src, manifest);
-    if (!info.href) return;
-    const resume: QuizResume = { config, qIndex, picked, answers, elapsed };
-    sessionStorage.setItem(QUIZ_RESUME_KEY, JSON.stringify(resume));
-    location.href = info.href;
-  }
-
   function retry() {
     setView('quiz');
     setQIndex(0);
@@ -187,6 +160,8 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   const source = sourceInfo(q.src, manifest);
   const chapter = manifest.chapters.find((c) => c.slug === q.chapter);
   const chNum = chapter?.num ?? '';
+  // Long quizzes show the track one block at a time; the counter keeps the total.
+  const block = trackBlock(questions.length, qIndex);
 
   return (
     <main className="quiz" id="main" data-ch={chNum}>
@@ -207,8 +182,17 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
         </span>
       </div>
 
-      <ol className="quiz__dots" aria-label="Progreso de la práctica">
-        {questions.map((_, i) => {
+      <ol
+        className="quiz__dots"
+        style={{ ['--cols' as string]: block.size }}
+        aria-label={
+          block.count < questions.length
+            ? `Progreso: preguntas ${block.from + 1} a ${block.from + block.count} de ${questions.length}`
+            : 'Progreso de la práctica'
+        }
+      >
+        {questions.slice(block.from, block.from + block.count).map((_, k) => {
+          const i = block.from + k;
           const a = answers[i];
           const state = a ? (a.ok ? 'ok' : 'bad') : i === qIndex ? 'here' : 'todo';
           const label = a
@@ -301,19 +285,21 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
             </p>
             <p className="verdict__why">{q.why}</p>
             <div className="verdict__source">
-              <p className="verdict__source-label">Fuente</p>
-              <button type="button" className="verdict__source-link" onClick={openSource}>
-                {source.label}
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path
-                    d="M3.5 10h12M11 5l5 5-5 5"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
+              {source.href ? (
+                // A new tab, so a stray tap never takes you out of the quiz.
+                <a
+                  className="verdict__source-link"
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Leer en el manual: {source.label}
+                  <NewTabIcon />
+                  <span className="sr-only"> (se abre en otra pestaña)</span>
+                </a>
+              ) : (
+                <p className="verdict__source-link">Fuente: {source.label}</p>
+              )}
               <p className="verdict__law">{manifest.law}</p>
             </div>
           </div>

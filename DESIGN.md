@@ -276,7 +276,7 @@ Flat. Depth is made with outlines and fills, never shadows: ink outlines at 1.5p
 
 - Stickers: 22px radius (18px on phones), with an inset border 8px in at radius minus 7px. Chapter tiles 16px (inset 5px, 11px), windshield tiles 10px, verdict panel 16px.
 - Controls: 12px (`--r-ctl`) for buttons, chips, quiz options and outline items; 9px for option keys; 10px for the trail's chapter chip; 999px for the Menú button.
-- Pills (999px): read chip, resume banner, licence and difficulty tags, chip counts.
+- Pills (999px): read chip, licence and difficulty tags, chip counts.
 - Circles: section numbers, punches, verdict icons.
 - Punched segments: fully rounded (height / 2); the current segment trades its top-right radius for a 3px corner and a folded flap.
 - Not-yet-available things are drawn with a dashed `--rule-2` outline (chapter tiles, the Motocicleta track, outline items without a section).
@@ -286,10 +286,10 @@ Flat. Depth is made with outlines and fills, never shadows: ink outlines at 1.5p
 ## Components
 
 ### Sticker
-The signature surface: a die-cut field in `--ch` with `--on-ch` text, 22px radius, padding 22px 24px 24px, an inset 1px border at 38% `--on-ch`, and a microprint line cutting the top border. Used for the chapter masthead (numeral, counts, title, punched track), chapter-end practice panel, quiz card, results card and the simulacro panel (ink sticker, since it sits outside a chapter).
+The signature surface: a die-cut field in `--ch` with `--on-ch` text, 22px radius, padding 22px 24px 24px, an inset 1px border at 38% `--on-ch`, and a microprint line cutting the top border. Used for the chapter masthead (numeral, counts, title, punched track), chapter-end practice panel, quiz card, results card, and the simulacro panel and home practice panel (ink stickers, since they sit outside a chapter).
 
 ### Punched Track
-Signature progress component. One segment per section, `flex` grown by reading time, 16px tall (20px on the masthead, 18px on phones), 1.5px outline. Read fills the segment and scales in a hole with the snap curve; current folds the top-right corner. `.punch--paper` swaps the colours for use on paper. The quiz question track and results meter speak the same language (filled + punched = correct, slashed = wrong).
+Signature progress component. One segment per section, `flex` grown by reading time, 16px tall (20px on the masthead, 18px on phones), 1.5px outline. Read fills the segment and scales in a hole with the snap curve; current folds the top-right corner. `.punch--paper` swaps the colours for use on paper. Past 12 sections the pills no longer fit one row on a phone, so `.punch--grid` wraps them into balanced rows of at most 12 equal pills (34 sections: 3 rows of 12; 21: 2 of 11), like a punch card. In the grid, length no longer follows reading time, because at that density it only made noise; the fold is smaller and a current-and-read pill moves its punch to the left end. The quiz question track and results meter speak the same language (filled + punched = correct, slashed = wrong). The quiz track is one row: a quiz of more than 20 questions shows it in equal blocks of up to 20 (the block holding the current question), and the counter carries the total. The results meter shows every answer in balanced rows of up to 20, with shorter ticks past 60 answers; the score numeral shrinks to fit the card when it runs to three digits.
 
 ### Buttons
 Big and thumb-reachable (52px tall, 50px in the reader bar), Archivo 800 at 110% width.
@@ -301,11 +301,17 @@ Big and thumb-reachable (52px tall, 50px in the reader bar), Archivo 800 at 110%
 ### Chips
 Builder choices: 48px tall, 12px radius, 1.5px `--rule-2` outline, Archivo 700 15px in `--soft`. Hover outlines in ink; on (`data-on`) fills `--ch` with ink outline and `--on-ch` label. Chapter chips carry a 34×30 mini sticker numeral that inverts when on. Timer chips go ink when on. Counts sit in a pill.
 
+### Home Practice Link
+Between the hero and the licence cards, an ink sticker that is one link to the practice page: "¿Solo querés practicar?" (30px) and a one-line description on the left, an ink "Ir a la práctica →" button on the right; stacked on phones. It carries no count tiles, so it stays short (about 145px on desktop, 216px on a phone); the count is chosen in the builder.
+
+### Count Tiles
+One-tap quiz starts on a sticker (Capítulos simulacro panel, chapter-end panel): "¿Cuántas preguntas?", then one 14px-radius tile per count with a 1.5px `--on-ch` outline, the count as a 34px wide numeral and "preguntas" (or "todas" on the last tile, which shows the full count). Hover inverts the tile like an ink button. Below, "Otra cantidad": an outlined number field and a small ink "Empezar" button, a GET form that builds the same link. When the sticker is narrower than 420px (a container query) the tiles become two columns of wide tiles, number and word on one line. The practice builder has the same choice as a Cantidad chip row (counts lead with a 22px numeral; "Otra" is a chip holding a number field).
+
 ### Read Chip and Summary Switch
 The read chip (44px pill, 1.5px ink outline) toggles a section read: its 26px punch fills and a hole scales in. The Resumen switch is a 48×28 outlined track whose knob snaps 20px and whose track fills `--ch` when on. Resumen redacts non-essential runs in ink, erases them, then lets the essential lines close up as plain body text: no highlight, because a band behind the text made it harder to read.
 
 ### Quiz Option
-60px rows, 12px radius, 1.5px ink outline, a 34px outlined key (1–4). Correct: `--ok-bg` with a 2px `--ok` outline and an `--ok-field` key; wrong: `--bad-bg`, 2px `--bad`, `--bad-field` key; the rest dim to 45%. The verdict panel (16px radius, 2px state outline) draws its check or cross in CSS and ends with the Fuente link as a chapter-colour field button.
+60px rows, 12px radius, 1.5px ink outline, a 34px outlined key (1–4). Correct: `--ok-bg` with a 2px `--ok` outline and an `--ok-field` key; wrong: `--bad-bg`, 2px `--bad`, `--bad-field` key; the rest dim to 45%. The verdict panel (16px radius, 2px state outline) draws its check or cross in CSS and ends with the Fuente link: a citation, not a button (Archivo 700 16px ink with a 3px chapter-colour underline, "Leer en el manual: Capítulo NN · Sección" and a new-tab mark), opening the section in a new tab so a stray tap never leaves the quiz. "Siguiente pregunta" is the only button after answering, 28px below the panel.
 
 ### Navigation
 Sticky 60px header with a 1.5px ink bottom rule and blurred translucent paper, holding a "you are here" trail and one Menú button; there are no back links above page titles. The trail starts with the wordmark (a 24px chapter-colour sticker mark with Archivo 800 at 112%; mark only on phones once there is a trail), then steps split by slanted 1.5px cuts: earlier steps are Archivo 700 15px `--soft` links with a quiet underline, the current page is ink 800. A chapter step is a chip in its chapter colour with the number in a dark box. The Menú pill (40px, 1.5px ink outline; its two bars cross into a close mark) opens a native popover that works as a small study hub: a keep-reading sticker in the next unfinished chapter's colour (50px numeral, title, "Seguir · sección N de M"), then two 14px-radius outlined tiles (Capítulos with one 12px punch per chapter: open ring, half-filled when started, punched when read, dashed when announced; Práctica with the last score in a 30px wide numeral), an "Acerca de" row, and a row of three compact labelled switches (Oscuro, Animación, Sonido). The current page carries the punch mark. On phones the panel is a full-width sheet 8px from each edge. On phones the header scrolls away. A 5px reading-progress strip of one band per chapter fills each band in its chapter colour.

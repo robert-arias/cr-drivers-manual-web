@@ -221,6 +221,141 @@ button {
   padding: 0 5px;
 }
 
+/* Count tiles: one-tap quiz starts on a sticker, one outlined tile per
+   question count with the count as a wide numeral. Hover inverts the tile
+   like an ink button. */
+.count-tiles .count-tiles__label {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--on-ch);
+}
+.count-tiles__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  gap: 8px;
+  max-width: 440px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.count-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 76px;
+  padding: 14px 12px 10px;
+  border: 1.5px solid var(--on-ch);
+  border-radius: 14px;
+  color: var(--on-ch);
+  text-decoration: none;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s var(--snap);
+}
+.count-tile:hover {
+  background: var(--on-ch);
+  color: var(--ch);
+}
+.count-tile:active {
+  transform: translateY(1px) scale(0.985);
+}
+.count-tile:focus-visible {
+  outline-color: var(--on-ch);
+}
+.count-tile__num {
+  font-size: 34px;
+}
+.count-tile__unit {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+/* Any other amount: a GET form on the same sticker. */
+.count-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 440px;
+  margin-top: 10px;
+}
+.count-other__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+.count-other__input {
+  flex: 1 1 90px;
+  min-width: 0;
+  max-width: 140px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--on-ch);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--on-ch);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  caret-color: var(--on-ch);
+}
+.count-other__input::placeholder {
+  color: color-mix(in srgb, var(--on-ch) 55%, transparent);
+  font-weight: 700;
+  font-size: 15px;
+}
+.count-other__input:focus-visible,
+.count-other__go:focus-visible {
+  outline-color: var(--on-ch);
+}
+.count-other__go {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--r-ctl);
+  background: var(--on-ch);
+  color: var(--ch);
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform 0.18s var(--snap);
+}
+.count-other__go:hover {
+  background: color-mix(in srgb, var(--on-ch) 84%, var(--ch));
+}
+.count-other__go:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Too narrow for four upright tiles (a phone sticker): two columns of wide
+   tiles, number and word on one line. */
+.count-tiles {
+  container-type: inline-size;
+}
+@container (width < 420px) {
+  .count-tiles__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .count-tile {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 56px;
+    padding: 14px 14px 12px;
+  }
+  .count-tile__num {
+    font-size: 28px;
+  }
+}
+
 /* Giant chapter numeral. */
 .numeral {
   font-family: var(--font-display);
@@ -259,11 +394,11 @@ button {
   height: var(--t-h);
   border-radius: calc(var(--t-h) / 2);
   border: 1.5px solid var(--t-line);
-  background: transparent;
-  transition: background 0.24s var(--out);
+  background-color: transparent;
+  transition: background-color 0.24s var(--out);
 }
 .punch__seg[data-seen='true'] {
-  background: var(--t-line);
+  background-color: var(--t-line);
 }
 /* The punch: a hole near the segment's end. */
 .punch__seg::after {
@@ -306,6 +441,28 @@ button {
 }
 button.punch__seg {
   cursor: pointer;
+}
+
+/* Grid: past STRIP_AT sections the pills stop fitting one row on a phone, so
+   they wrap into balanced rows of equal pills, like a punch card. Lengths no
+   longer follow reading time: at this density that only made noise. */
+.punch--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px 4px;
+}
+.punch--grid .punch__seg {
+  min-width: 0;
+}
+/* Narrow pills: a smaller fold, and a current-and-read punch that moves to
+   the left end instead of a fixed distance (which pushed it off the pill). */
+.punch--grid .punch__seg[data-here='true']::before {
+  width: calc(var(--t-h) * 0.65);
+  height: calc(var(--t-h) * 0.65);
+}
+.punch--grid .punch__seg[data-here='true'][data-seen='true']::after {
+  right: auto;
+  left: 3px;
 }
 
 /* =============================================================================

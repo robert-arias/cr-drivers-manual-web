@@ -129,11 +129,13 @@ function lastScore(p: Progress, chapters: ChapterNav[]) {
   const name =
     key === 'all'
       ? 'Examen completo'
-      : key === 'custom'
-        ? 'Práctica personalizada'
-        : ch
-          ? `Capítulo ${ch.num}`
-          : 'Práctica';
+      : key === 'simulacro'
+        ? 'Simulacro de examen'
+        : key === 'custom'
+          ? 'Práctica personalizada'
+          : ch
+            ? `Capítulo ${ch.num}`
+            : 'Práctica';
   return { score: p.scores[key], name };
 }
 

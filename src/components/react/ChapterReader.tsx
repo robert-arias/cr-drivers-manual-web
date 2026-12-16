@@ -10,6 +10,7 @@ import {
 import { motionEnabled } from '@/prefs/prefs';
 import { SummaryController } from '@/reader/summary-controller';
 import { withBase } from '@/site/url';
+import CountTiles from './CountTiles';
 
 export interface SectionMeta {
   title: string;
@@ -35,6 +36,9 @@ interface Props {
 }
 
 const OVERVIEW = -1;
+/* Past this many sections the pills no longer fit one row on a phone sticker,
+   so they wrap into balanced rows of equal pills (see .punch--grid). */
+const ROW_MAX = 12;
 
 /** Reading time in whole minutes (≈200 words per minute, at least 1). */
 const minutes = (words: number) => Math.max(1, Math.round(words / 200));
@@ -54,7 +58,6 @@ export default function ChapterReader({
   const [summary, setSummary] = useState(false);
   const [seen, setSeen] = useState<Record<number, boolean>>({});
   const [teasers, setTeasers] = useState<string[]>([]);
-  const [resume, setResume] = useState<{ href: string } | null>(null);
 
   const proseRef = useRef<HTMLDivElement>(null);
   const sectionEls = useRef<HTMLElement[]>([]);
@@ -99,9 +102,6 @@ export default function ChapterReader({
       start = sections.length - 1;
     } else if (s !== null && /^\d+$/.test(s)) {
       start = Math.min(parseInt(s, 10), sections.length - 1);
-    }
-    if (params.get('from') === 'quiz') {
-      setResume({ href: withBase('/practica/examen?resume=1') });
     }
     mounted.current = true;
     lastIndex.current = start;
@@ -156,6 +156,8 @@ export default function ChapterReader({
   };
 
   const total = sections.length;
+  const grid = total > ROW_MAX;
+  const gridCols = Math.ceil(total / Math.ceil(total / ROW_MAX));
   const seenN = Object.keys(seen).length;
   const done = total > 0 && seenN >= total;
   const overview = index === OVERVIEW;
@@ -243,13 +245,6 @@ export default function ChapterReader({
       </aside>
 
       <div className="reader__article">
-        {resume && (
-          <a className="resume-banner" href={resume.href}>
-            <ArrowLeft />
-            Volver a la práctica
-          </a>
-        )}
-
         {/* The chapter's sticker: colour, numeral, counts, punched track */}
         <header className="sticker masthead" data-overview={overview}>
           <span className="sticker__micro" aria-hidden="true">
@@ -275,7 +270,11 @@ export default function ChapterReader({
             <span className="sr-only">Capítulo {num}: </span>
             {title}
           </h1>
-          <ol className="punch masthead__track" aria-label="Secciones">
+          <ol
+            className={`punch masthead__track${grid ? ' punch--grid' : ''}`}
+            style={grid ? { ['--cols' as string]: gridCols } : undefined}
+            aria-label="Secciones"
+          >
             {sections.map((s, j) => (
               <li key={s.id} style={{ display: 'contents' }}>
                 <button
@@ -381,10 +380,7 @@ export default function ChapterReader({
                   Respondé y vas viendo al instante si acertaste, con la explicación y el punto
                   exacto del capítulo de donde sale.
                 </p>
-                <a className="btn btn--ink" href={withBase(`/practica/examen?set=${slug}`)}>
-                  Practicar este capítulo
-                  <ArrowRight />
-                </a>
+                <CountTiles set={slug} available={questionCount} />
                 <div className="chapter-end__read">
                   <button
                     type="button"

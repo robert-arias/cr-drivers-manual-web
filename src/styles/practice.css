@@ -97,6 +97,35 @@
 }
 
 /* Chapter chips: a mini sticker numeral; on = the chapter's field. */
+/* Count chips lead with the number as a small wide numeral. */
+.chip__big {
+  font-size: 22px;
+  line-height: 1;
+}
+/* "Otra": a chip holding a number field for any amount. */
+.chip--other {
+  cursor: text;
+}
+.chip__input {
+  width: 4.5em;
+  min-height: 32px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--rule-2);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+.chip__input::placeholder {
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 13px;
+}
+.chip[data-on='true'] .chip__input {
+  border-color: var(--line);
+}
 .chip--chapter {
   padding-left: 8px;
 }
@@ -290,8 +319,11 @@
 }
 
 /* Question track: correct = filled + punched, wrong = slashed, current = bold. */
+/* One row: the whole quiz, or for a long quiz the block of up to 20 that
+   holds the current question (see trackBlock). */
 .quiz__dots {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
   gap: 4px;
   margin: 0 0 18px;
   padding: 0;
@@ -299,7 +331,6 @@
 }
 .quiz__dot {
   position: relative;
-  flex: 1;
   height: 12px;
   border-radius: 6px;
   border: 1.5px solid var(--rule-2);
@@ -588,31 +619,31 @@
   padding-top: 16px;
   border-top: 1px solid var(--rule);
 }
-.verdict__source-label {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  color: var(--mute);
-}
+/* The source is a citation, not an action: an ink link with a chapter-colour
+   underline (as in the prose) that opens the section in a new tab, so the
+   only button after answering is "Siguiente pregunta". */
 .verdict__source-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: var(--r-ctl);
-  background: var(--ch);
-  color: var(--on-ch);
+  display: inline;
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 15px;
-  text-align: left;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration-color: var(--ch);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
-.verdict__source-link svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
+p.verdict__source-link {
+  display: block;
+  text-decoration: none;
+}
+.new-tab-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 6px;
+  vertical-align: -2px;
 }
 .verdict__law {
   margin: 10px 0 0;
@@ -625,7 +656,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  margin-top: 18px;
+  margin-top: 28px;
 }
 .quiz__advance-hint,
 .quiz__hint {
@@ -643,6 +674,7 @@
 
 /* --- Results -------------------------------------------------------------- */
 .results__card {
+  container-type: inline-size;
   padding: 26px 26px 28px;
 }
 .results__set {
@@ -657,8 +689,11 @@
   flex-direction: column;
   gap: 8px;
 }
+/* Shrinks to fit a long exam's score ("203/290"): --score-em is the score's
+   width in ems, set from its digit count in QuizResults. */
 .results__score {
-  font-size: 150px;
+  --score-max: 150px;
+  font-size: min(var(--score-max), 100cqi / var(--score-em, 1));
 }
 .results__of {
   font-size: 0.42em;
@@ -669,14 +704,15 @@
   font-size: 28px;
   font-stretch: 110%;
 }
+/* Every answer, wrapped into balanced rows of up to 20 like a punch card. */
 .results__meter {
-  display: flex;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 6px 4px;
   margin: 18px 0 16px;
 }
 .results__tick {
   position: relative;
-  flex: 1;
   height: 14px;
   border-radius: 7px;
   border: 1.5px solid var(--on-ch);
@@ -693,6 +729,19 @@
   height: 6px;
   border-radius: 50%;
   background: var(--ch);
+}
+/* A long exam: shorter ticks so the card stays a summary, not a wall. */
+.results__meter[data-dense='true'] {
+  gap: 4px 3px;
+}
+.results__meter[data-dense='true'] .results__tick {
+  height: 10px;
+}
+.results__meter[data-dense='true'] .results__tick[data-ok='true']::after {
+  top: 1.5px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
 }
 .results__note {
   margin: 0;
@@ -724,7 +773,7 @@
     padding: 22px 18px;
   }
   .results__score {
-    font-size: 110px;
+    --score-max: 110px;
   }
   .results__label {
     font-size: 22px;
