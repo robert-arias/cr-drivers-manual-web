@@ -1,5 +1,5 @@
 import type { StudyManifest } from '@/lib/study';
-import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/lib/quiz';
+import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/quiz/quiz';
 
 interface Props {
   config: QuizConfig;

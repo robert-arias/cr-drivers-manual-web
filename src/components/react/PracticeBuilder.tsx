@@ -7,8 +7,8 @@ import {
   setName,
   shuffle,
   type QuizConfig,
-} from '@/lib/quiz';
-import { useProgress } from '@/lib/useProgress';
+} from '@/quiz/quiz';
+import { useProgress } from '@/progress/useProgress';
 
 const TIMERS = [
   { id: 'off', label: 'Sin reloj', hint: 'A tu ritmo' },

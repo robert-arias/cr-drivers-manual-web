@@ -1,5 +1,5 @@
-import { seenCount } from '@/lib/progress';
-import { useProgress } from '@/lib/useProgress';
+import { seenCount } from '@/progress/progress';
+import { useProgress } from '@/progress/useProgress';
 
 interface Band {
   slug: string;

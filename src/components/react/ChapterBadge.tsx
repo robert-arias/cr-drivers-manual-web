@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { seenCount, isChapterRead } from '@/lib/progress';
-import { useProgress } from '@/lib/useProgress';
+import { seenCount, isChapterRead } from '@/progress/progress';
+import { useProgress } from '@/progress/useProgress';
 
 interface Props {
   slug: string;

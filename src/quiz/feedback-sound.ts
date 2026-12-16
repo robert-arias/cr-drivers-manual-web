@@ -1,5 +1,5 @@
 // Short WebAudio tones for quiz feedback (right / wrong / time up). Button
-// clicks live in button-sounds.ts. Both follow prefs.sound; callers pass the
+// clicks live in prefs/button-sounds.ts. Both follow prefs.sound; callers pass the
 // current enabled flag.
 
 let ac: AudioContext | null = null;

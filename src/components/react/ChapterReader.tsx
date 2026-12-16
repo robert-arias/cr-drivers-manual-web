@@ -6,8 +6,8 @@ import {
   setSectionSeen,
   setChapterRead,
   type Progress,
-} from '@/lib/progress';
-import { motionEnabled } from '@/lib/prefs';
+} from '@/progress/progress';
+import { motionEnabled } from '@/prefs/prefs';
 import { SummaryController } from '@/reader/summary-controller';
 
 export interface SectionMeta {

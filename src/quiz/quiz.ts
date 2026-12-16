@@ -1,5 +1,5 @@
-import type { Question } from './types';
-import type { ManifestChapter, StudyManifest } from './study';
+import type { Question } from '@/lib/types';
+import type { ManifestChapter, StudyManifest } from '@/lib/study';
 
 export const DIFFICULTY_LABELS: Record<number, string> = {
   1: 'Fácil',

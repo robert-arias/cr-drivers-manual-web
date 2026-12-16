@@ -13,11 +13,11 @@ import {
   type Answer,
   type QuizConfig,
   type QuizResume,
-} from '@/lib/quiz';
-import { setScore } from '@/lib/progress';
-import { motionEnabled, soundEnabled } from '@/lib/prefs';
-import { blip } from '@/lib/sound';
-import { useQuizKeyboard } from '@/lib/useQuizKeyboard';
+} from '@/quiz/quiz';
+import { setScore } from '@/progress/progress';
+import { motionEnabled, soundEnabled } from '@/prefs/prefs';
+import { blip } from '@/quiz/feedback-sound';
+import { useQuizKeyboard } from '@/quiz/useQuizKeyboard';
 import ConfettiBurst, { useConfetti } from './ConfettiBurst';
 import QuizResults from './QuizResults';
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { chaptersRead } from '@/lib/progress';
-import { useProgress } from '@/lib/useProgress';
+import { chaptersRead } from '@/progress/progress';
+import { useProgress } from '@/progress/useProgress';
 import type { ChapterNav } from '@/lib/study';
 
 /** "N de M capítulos leídos · X% de aciertos en K preguntas". Hidden until

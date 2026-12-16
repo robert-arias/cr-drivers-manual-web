@@ -1,5 +1,5 @@
-import { seenCount } from '@/lib/progress';
-import { useProgress } from '@/lib/useProgress';
+import { seenCount } from '@/progress/progress';
+import { useProgress } from '@/progress/useProgress';
 import type { ChapterNav } from '@/lib/study';
 
 /** The "Empezar / Continuar" button + hint on the chapter index. */
