@@ -220,6 +220,29 @@ Two independent slices of `localStorage`, both namespaced/versioned in
   a run or clearing the history keeps them consistent. Writes dispatch
   `cr:history`; `useHistory()` gives islands a live copy.
 
+## Search and link previews
+
+Every page gets its metadata from `BaseLayout.astro`, built with the helpers in
+`src/site/seo.ts`:
+
+- `<title>` and meta description per page (counts come from the content, so
+  they stay true when chapters or questions change), a self-referencing
+  absolute `rel="canonical"` with the trailing slash the sitemap uses, and
+  Open Graph / Twitter tags pointing at `public/og.png`.
+- JSON-LD: a `BreadcrumbList` built from the header's `crumbs` on every inner
+  page, `WebSite` on the home page, and on each chapter an
+  `Article`/`LearningResource` whose `isBasedOn` names the source book (by
+  ISBN) and the Ley de Tránsito 9078. Markup only states what the page shows.
+- `/practica/examen`, `/practica/historial` and `/practica/revision` only
+  show this device's data: they are `noindex` and left out of the sitemap.
+- `robots.txt` is generated (`src/pages/robots.txt.ts`). Crawlers only read it
+  at a host's root, so it takes effect on a custom domain, not under a GitHub
+  Pages project path.
+
+The share image is `scripts/og-image.html`, rendered to `public/og.png`
+(1200×630) by `npm run og-image` with a local headless Chrome. It is not
+rebuilt on deploy: re-run it and commit the PNG after editing the template.
+
 ## Theming & fonts
 
 All colours are CSS custom properties in `src/styles/theme.css` (a light `:root`

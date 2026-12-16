@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+  Share image (Open Graph), 1200×630. Rendered to public/og.png by
+  scripts/og-image.mjs with headless Chrome; edit here, then run
+  `npm run og-image`. Fonts load from node_modules (Fontsource), the same
+  files the site self-hosts. Tokens are copied from src/styles/theme.css.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Archivo Variable';
+        src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')
+          format('woff2-variations');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @font-face {
+        font-family: 'Atkinson Hyperlegible Next Variable';
+        src: url('../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+          format('woff2-variations');
+        font-weight: 200 800;
+      }
+      :root {
+        --paper: #fff;
+        --ink: #111;
+        --soft: #474747;
+        --mute: #686868;
+        --on-ch: #111;
+        --display: 'Archivo Variable', sans-serif;
+        --text: 'Atkinson Hyperlegible Next Variable', sans-serif;
+      }
+      [data-ch='01'] {
+        --ch: #ff5a36;
+      }
+      [data-ch='02'] {
+        --ch: #5b8cff;
+      }
+      [data-ch='03'] {
+        --ch: #f5bd0a;
+      }
+      [data-ch='04'] {
+        --ch: #25c27a;
+      }
+      [data-ch='05'] {
+        --ch: #ff5fa2;
+      }
+      [data-ch='06'] {
+        --ch: #22c3c9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 1200px;
+        height: 630px;
+        padding: 52px 64px 56px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: var(--display);
+        font-stretch: 112%;
+        font-weight: 800;
+        font-size: 30px;
+        letter-spacing: -0.015em;
+      }
+      .wordmark__mark {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #ff5a36;
+      }
+      .wordmark__mark::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border: 1px solid color-mix(in srgb, var(--on-ch) 38%, transparent);
+        border-radius: 7px;
+      }
+      .pill {
+        font-family: var(--display);
+        font-stretch: 110%;
+        font-weight: 800;
+        font-size: 24px;
+        padding: 8px 20px 9px;
+        border-radius: 999px;
+        border: 2.5px solid var(--ink);
+      }
+
+      h1 {
+        margin: 30px 0 0;
+        font-family: var(--display);
+        font-stretch: 120%;
+        font-weight: 900;
+        font-size: 102px;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+      }
+      .sub {
+        margin: 16px 0 0;
+        font-family: var(--display);
+        font-stretch: 110%;
+        font-weight: 800;
+        font-size: 34px;
+        letter-spacing: -0.015em;
+        color: var(--soft);
+      }
+
+      /* The windshield: one sticker per chapter, in chapter order. */
+      .windshield {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+      }
+      .tile {
+        position: relative;
+        height: 122px;
+        display: grid;
+        place-items: end start;
+        padding: 10px 16px;
+        border-radius: 16px;
+        background: var(--ch);
+        color: var(--on-ch);
+      }
+      .tile::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border: 1px solid color-mix(in srgb, var(--on-ch) 38%, transparent);
+        border-radius: 11px;
+      }
+      .tile span {
+        font-family: var(--display);
+        font-stretch: 125%;
+        font-weight: 900;
+        font-size: 82px;
+        line-height: 0.78;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile:nth-child(odd) {
+        transform: rotate(-1.5deg);
+      }
+      .tile:nth-child(even) {
+        transform: rotate(1.2deg) translateY(-3px);
+      }
+
+      .note {
+        margin: 20px 0 0;
+        font-family: var(--text);
+        font-size: 19px;
+        color: var(--mute);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="top">
+        <span class="wordmark"><span class="wordmark__mark"></span>Manual de Conducción</span>
+        <span class="pill">Licencia B1</span>
+      </div>
+
+      <h1>Examen teórico<br />de manejo</h1>
+      <p class="sub">Costa Rica · Gratis y sin cuentas</p>
+
+      <div class="windshield">
+        <div class="tile" data-ch="01"><span>01</span></div>
+        <div class="tile" data-ch="02"><span>02</span></div>
+        <div class="tile" data-ch="03"><span>03</span></div>
+        <div class="tile" data-ch="04"><span>04</span></div>
+        <div class="tile" data-ch="05"><span>05</span></div>
+        <div class="tile" data-ch="06"><span>06</span></div>
+      </div>
+      <p class="note">Proyecto independiente de estudio. No es un sitio oficial.</p>
+    </div>
+  </body>
+</html>

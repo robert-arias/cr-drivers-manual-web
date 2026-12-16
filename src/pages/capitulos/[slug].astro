@@ -6,6 +6,7 @@ import * as mdxComponents from '@/components/mdx';
 import { getChapters, getSections } from '@/study/chapters';
 import { questionsFor } from '@/study/questions';
 import { withBase } from '@/site/url';
+import { OG_IMAGE, absoluteUrl, chapterResource } from '@/site/seo';
 import '@/styles/chapter.css';
 
 export async function getStaticPaths() {
@@ -26,11 +27,26 @@ const sections = await getSections(entry);
 const questionCount = (await questionsFor(entry.id)).length;
 
 const toNav = (c: typeof prev) => (c ? { slug: c.id, num: c.data.num, title: c.data.title } : null);
+
+const site = Astro.site ?? Astro.url;
+const description = `Capítulo ${entry.data.num} del manual para el examen teórico de manejo (licencia B1, Costa Rica): ${entry.data.blurb}`;
+const chapterLd = chapterResource({
+  url: absoluteUrl(Astro.url.pathname, site),
+  homeUrl: absoluteUrl(withBase('/'), site),
+  num: entry.data.num,
+  title: entry.data.title,
+  description,
+  sections: sections.map((s) => s.title),
+  image: absoluteUrl(withBase(OG_IMAGE.path), site),
+});
 ---
 
 <BaseLayout
   section="capitulos"
-  title={entry.data.title}
+  title={`Capítulo ${entry.data.num}: ${entry.data.title}`}
+  description={description}
+  ogType="article"
+  jsonLd={[chapterLd]}
   chapter={entry.data.num}
   crumbs={[
     { label: 'Capítulos', href: withBase('/capitulos') },

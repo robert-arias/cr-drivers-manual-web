@@ -13,7 +13,12 @@ const total = chapters.length + UPCOMING.length;
 const questionTotal = chapters.reduce((a, c) => a + c.questionCount, 0);
 ---
 
-<BaseLayout section="capitulos" title="Capítulos" crumbs={[{ label: 'Capítulos' }]}>
+<BaseLayout
+  section="capitulos"
+  title="Capítulos del manual para el examen teórico"
+  description={`Los ${chapters.length} capítulos del manual para el examen teórico de manejo en Costa Rica (licencia B1), en orden: ${chapters.map((c) => c.title).join('; ')}. Con ${questionTotal} preguntas de práctica.`}
+  crumbs={[{ label: 'Capítulos' }]}
+>
   <main class="index" id="main">
     <section class="index__hero">
       <h1>{total} capítulos, en orden.</h1>

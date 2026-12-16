@@ -9,10 +9,26 @@ import Footer from '@/components/Footer.astro';
 import { SITE } from '@/site/site';
 import { STORAGE } from '@/site/storage';
 import { withBase } from '@/site/url';
+import {
+  DEFAULT_DESCRIPTION,
+  OG_IMAGE,
+  absoluteUrl,
+  breadcrumbList,
+  jsonLdScript,
+} from '@/site/seo';
 
 interface Props {
+  /** Page title for the tab and search results; " · Manual de Conducción" is appended. */
   title?: string;
+  /** Full <title> as is, for the home page (no suffix). */
+  fullTitle?: string;
   description?: string;
+  /** Keep the page out of search results (pages that only show this device's data). */
+  noindex?: boolean;
+  /** Open Graph type: `article` for chapters, `website` otherwise. */
+  ogType?: 'website' | 'article';
+  /** Extra JSON-LD nodes for this page; a BreadcrumbList is added from `crumbs`. */
+  jsonLd?: object[];
   /** Which nav item to highlight, and header layout hints. */
   section?: 'home' | 'capitulos' | 'practica' | 'acerca';
   /** Chapter number ("03") when the page belongs to one chapter: sets its colour. */
@@ -23,13 +39,33 @@ interface Props {
 
 const {
   title,
-  description = 'Material de preparación para el examen teórico de conducir en Costa Rica. Sin cuentas y sin costo.',
+  description = DEFAULT_DESCRIPTION,
+  noindex = false,
+  ogType = 'website',
+  jsonLd = [],
   section = 'home',
   chapter,
   crumbs = [],
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} · ${SITE.wordmark}` : SITE.wordmark);
+
+// Absolute URLs (canonical, og:url, og:image) need the production origin;
+// CI passes it in as SITE_URL (astro.config.mjs).
+const site = Astro.site ?? Astro.url;
+const canonical = absoluteUrl(Astro.url.pathname, site);
+const homeUrl = absoluteUrl(withBase('/'), site);
+const ogImage = absoluteUrl(withBase(OG_IMAGE.path), site);
+
+// The same trail the header shows, from the home page down to this one.
+const trail = [
+  { name: 'Inicio', url: homeUrl },
+  ...crumbs.map((c, i) => ({
+    name: c.label,
+    url: i === crumbs.length - 1 || !c.href ? canonical : absoluteUrl(c.href, site),
+  })),
+];
+const graph = [...jsonLd, ...(crumbs.length > 0 ? [breadcrumbList(trail)] : [])];
 ---
 
 <!doctype html>
@@ -42,6 +78,28 @@ const fullTitle = title ? `${title} · ${SITE.wordmark}` : SITE.wordmark;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+
+    {/* Link previews (WhatsApp, Facebook, X, Telegram, Slack…). */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.wordmark} />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+    <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+    <meta property="og:image:alt" content={OG_IMAGE.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      graph.length > 0 && (
+        <script is:inline type="application/ld+json" set:html={jsonLdScript(graph)} />
+      )
+    }
 
     {/* Resolve theme + motion BEFORE first paint to avoid a flash. */}
     <script is:inline define:vars={{ prefsKey: STORAGE.prefs }}>

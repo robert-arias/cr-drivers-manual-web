@@ -25,6 +25,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "content:import": "node scripts/import-manual.mjs",
+    "og-image": "node scripts/og-image.mjs",
     "postinstall": "node scripts/import-manual.mjs --optional",
     "validate": "npm run check && npm run lint && npm run lint:css && npm run format:check",
     "prepare": "husky"

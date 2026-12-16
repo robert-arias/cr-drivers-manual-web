@@ -4,16 +4,25 @@ import HomeTrackCta from '@/components/react/HomeTrackCta.tsx';
 import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
 import { withBase } from '@/site/url';
+import { absoluteUrl, webSite } from '@/site/seo';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
+const questionTotal = chapters.reduce((a, c) => a + c.questionCount, 0);
+const description = `Estudiá gratis para el examen teórico de manejo de Costa Rica (licencia B1): ${chapters.length} capítulos basados en el manual oficial del MOPT y el COSEVI y ${questionTotal} preguntas de práctica con la fuente de cada respuesta. Sin cuentas.`;
+const homeUrl = absoluteUrl(withBase('/'), Astro.site ?? Astro.url);
 const tiles = [
   ...chapters.map((c) => ({ num: c.num, title: c.title, soon: false })),
   ...UPCOMING.map((c) => ({ num: c.num, title: c.title, soon: true })),
 ];
 ---
 
-<BaseLayout section="home">
+<BaseLayout
+  section="home"
+  fullTitle="Examen teórico de manejo en Costa Rica · Manual de Conducción"
+  description={description}
+  jsonLd={[webSite(homeUrl, description)]}
+>
   <main class="home" id="main">
     <section class="home__hero">
       <h1>Todo lo que hay que saber antes de tomar el volante.</h1>

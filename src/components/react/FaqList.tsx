@@ -20,6 +20,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
               className="faq__q"
               type="button"
               aria-expanded={isOpen}
+              aria-controls={`faq-a-${i}`}
               onClick={() => toggle(i)}
             >
               <span className="faq__q-text">{f.q}</span>
@@ -28,13 +29,13 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
                 <span className="faq__icon-v" />
               </span>
             </button>
-            {isOpen && (
-              <div className="faq__a">
-                {f.a.map((line, k) => (
-                  <p key={k}>{line}</p>
-                ))}
-              </div>
-            )}
+            {/* Every answer is in the HTML (search engines read it); closed
+                ones are hidden, not left out. */}
+            <div className="faq__a" id={`faq-a-${i}`} hidden={!isOpen}>
+              {f.a.map((line, k) => (
+                <p key={k}>{line}</p>
+              ))}
+            </div>
           </div>
         );
       })}

@@ -16,7 +16,7 @@ export const FAQS: Faq[] = [
   {
     q: '¿De dónde sale el contenido?',
     a: [
-      'De la Ley de Tránsito 9078 y del material oficial de preparación. Cada pregunta de práctica indica la sección exacta del capítulo de la que proviene, para que se pueda verificar.',
+      'Del Manual para aspirante a conductor de automóvil (MOPT, COSEVI y Dirección General de Educación Vial, 1.ª edición, 2026, ISBN 978-9977-61-062-7), que se basa en la Ley de Tránsito 9078. Cada pregunta de práctica indica la sección exacta del capítulo de la que proviene, para que se pueda verificar.',
       'Cuando una respuesta no te cierre, el enlace «Fuente» te lleva directo al párrafo correspondiente.',
     ],
   },

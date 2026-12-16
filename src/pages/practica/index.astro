@@ -5,9 +5,15 @@ import { buildManifest } from '@/study/manifest';
 import '@/styles/practice.css';
 
 const manifest = await buildManifest();
+const questionTotal = manifest.chapters.reduce((a, c) => a + c.questions.length, 0);
 ---
 
-<BaseLayout section="practica" title="Práctica" crumbs={[{ label: 'Práctica' }]}>
+<BaseLayout
+  section="practica"
+  title="Práctica para el examen teórico de manejo"
+  description={`Prácticas para el examen teórico de manejo de Costa Rica (licencia B1): elegí capítulos, dificultad y cantidad entre ${questionTotal} preguntas. Cada respuesta trae su explicación y la sección del manual de donde sale.`}
+  crumbs={[{ label: 'Práctica' }]}
+>
   <main class="practice" id="main">
     <h1>Elegí qué querés repasar.</h1>
     <p class="practice__lede">

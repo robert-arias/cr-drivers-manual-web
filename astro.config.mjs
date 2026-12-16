@@ -18,7 +18,12 @@ export default defineConfig({
   // Static Site Generation: every page is prerendered to HTML at build time.
   // Interactive parts ship as hydrated React islands (client:* directives).
   output: 'static',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    // Pages that only show this device's data are noindex; keep them out too.
+    sitemap({ filter: (page) => !/\/practica\/(examen|historial|revision)\/?$/.test(page) }),
+  ],
   vite: {
     optimizeDeps: {
       // button-sounds loads howler with a dynamic import, which Vite only
