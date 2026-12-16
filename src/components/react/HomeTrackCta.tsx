@@ -13,7 +13,7 @@ export default function HomeTrackCta({ chapters, total }: Props) {
 
   const read = chaptersRead(p, chapters);
   const label = read ? 'Continuar' : 'Empezar';
-  const status = read ? `${read} de ${total} capítulos leídos` : 'Ocho capítulos · disponible';
+  const status = read ? `${read} de ${total} capítulos leídos` : `${total} capítulos · disponible`;
 
   return (
     <span className="track-cta">

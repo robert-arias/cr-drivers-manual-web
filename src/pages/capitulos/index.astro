@@ -13,7 +13,7 @@ const total = chapters.length + UPCOMING.length;
 <BaseLayout section="capitulos" title="Capítulos" crumbs={[{ label: 'Capítulos' }]}>
   <main class="index" id="main">
     <section class="index__hero">
-      <h1>Ocho capítulos, en orden.</h1>
+      <h1>{total} capítulos, en orden.</h1>
       <p class="index__track">Licencia B1 · Automóvil</p>
       <StartCta client:idle chapters={chapters} />
     </section>

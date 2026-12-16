@@ -1,43 +1,43 @@
 # Authoring content
 
-You can add or edit chapters and questions **without touching any app code**.
-Everything lives in two folders:
+All the study content (the manual's chapters and their practice questions) is
+written in the [cr-drivers-manual-content](https://github.com/robert-arias/cr-drivers-manual-content)
+repository, not here: Markdown, one file per section, plus `preguntas/*.json`.
+This repository only **generates** its two content folders from it:
 
-- `src/content/chapters/` — the prose, in MDX
-- `src/content/questions/` — the practice questions, in JSON
+- `src/content/chapters/` — one MDX file per chapter
+- `src/content/questions/` — one JSON file of questions per chapter
 
-A chapter is **two files that share a slug**. The slug is the chapter's URL
-(`/capitulos/<slug>`) and the key that links the prose to its questions. Use a
-zero-padded, kebab-case name like `04-senales-horizontales`.
+Both folders are git-ignored and rebuilt from scratch by
+`scripts/import-manual.mjs`, so anything edited or added there by hand is lost
+on the next run. A chapter is two files that share a slug, the name of its
+source folder (e.g. `04-conduccion-y-maniobras`): it is the chapter's URL
+(`/capitulos/<slug>`) and the key that links the prose to its questions.
 
-## The manual chapters are imported, not hand-written
+## Importing
 
-The chapters transcribed from the official manual live in the `cr-drivers-manual-content`
-repository (Markdown, one file per section, plus `preguntas/*.json`). They are
-never committed here: `scripts/import-manual.mjs` generates them into the
-git-ignored `src/content/chapters/manual/` and `src/content/questions/manual/`,
-rebuilding both folders on every run. It runs on `npm install`, `npm run dev`
-and `npm run build` (skipped with a warning if `../cr-drivers-manual-content` is missing),
-and strictly in CI. To pick up source edits while the dev server runs:
+The import runs on `npm install`, `npm run dev` and `npm run build` (skipped
+with a warning if `../cr-drivers-manual-content` is missing), and strictly in
+CI. To pick up source edits while the dev server runs:
 
 ```sh
 npm run content:import   # reads ../cr-drivers-manual-content/MD (override with MANUAL_DIR)
 ```
 
-Entry ids ignore the `manual/` folder, so a generated chapter's slug is still its
-source folder name. Two tags in the source control it:
+Two tags in the source control it:
 
 - `<Keep>` passes through to the reader's Resumen mode (see below).
 - `<Ignore>…</Ignore>` is removed before anything reaches the site: inline, e.g.
   the numbering in `## <Ignore>4. </Ignore>Intersecciones`, or as a block with
-  each tag on its own line (the learning activities).
+  each tag on its own line (the learning activities, the keyword and
+  self-evaluation files).
 
 Source sections longer than 175 lines (after `<Ignore>` is removed) with two or
 more `##` sub-topics are split into one reader section per sub-topic, each
 labelled with the original title through `<SectionParent>`.
 
-The rest of this guide describes the formats themselves, which also apply to
-any chapter you write by hand.
+The rest of this guide describes the formats the import produces, which is what
+the app reads.
 
 ## 1. The prose — `src/content/chapters/<slug>.mdx`
 

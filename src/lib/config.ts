@@ -25,36 +25,7 @@ export const NAV = [
 ] as const;
 
 /** Chapters that are announced but not yet written (greyed-out in the index). */
-export const UPCOMING: UpcomingChapter[] = [
-  {
-    num: '04',
-    title: 'Señales horizontales y semáforos',
-    blurb:
-      'Demarcación de la calzada, líneas continuas y discontinuas, y el significado exacto de cada fase semafórica.',
-  },
-  {
-    num: '05',
-    title: 'Normas de circulación y velocidad',
-    blurb:
-      'Límites por tipo de vía, distancias de seguridad, adelantamientos y maniobras de estacionamiento.',
-  },
-  {
-    num: '06',
-    title: 'Licencias, documentos y multas',
-    blurb:
-      'Categorías de licencia, documentación obligatoria y el régimen sancionatorio de la Ley 9078.',
-  },
-  {
-    num: '07',
-    title: 'Seguridad vial y factores de riesgo',
-    blurb: 'Alcohol, fatiga, distracciones y el uso correcto de los dispositivos de seguridad.',
-  },
-  {
-    num: '08',
-    title: 'Primeros auxilios y emergencias',
-    blurb: 'Qué hacer en los primeros minutos después de un siniestro, y qué no hacer nunca.',
-  },
-];
+export const UPCOMING: UpcomingChapter[] = [];
 
 /** FAQ entries for the "Acerca de" page. */
 export const FAQS: Faq[] = [
