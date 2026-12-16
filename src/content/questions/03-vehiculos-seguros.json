@@ -1,0 +1,1274 @@
+{
+  "chapter": "03-vehiculos-seguros",
+  "questions": [
+    {
+      "id": "03-001",
+      "q": "Según el manual, ¿qué aminora los imprevistos para una persona que conduce de forma segura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conducir siempre a baja velocidad"
+        },
+        {
+          "id": "b",
+          "text": "El mantenimiento preventivo del vehículo"
+        },
+        {
+          "id": "c",
+          "text": "Cambiar de vehículo cada pocos años"
+        },
+        {
+          "id": "d",
+          "text": "Llevar siempre una llanta de repuesto nueva"
+        }
+      ],
+      "answer": "b",
+      "why": "La introducción indica que quien conduce de forma segura conoce su vehículo, «pues es consciente de que el mantenimiento preventivo aminora imprevistos».",
+      "src": "Introducción y Objetivos",
+      "d": 1,
+      "tags": ["mantenimiento"]
+    },
+    {
+      "id": "03-002",
+      "q": "En el panel de instrumentos, ¿qué indica un símbolo luminoso de color rojo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que se debe atender de inmediato"
+        },
+        {
+          "id": "b",
+          "text": "Que se debe atender al detenerse"
+        },
+        {
+          "id": "c",
+          "text": "Que es un aspecto solo informativo"
+        },
+        {
+          "id": "d",
+          "text": "Que el sistema funciona con normalidad"
+        }
+      ],
+      "answer": "a",
+      "why": "Según la tabla de colores: rojo = atender de inmediato (ej. puerta abierta); amarillo/ámbar = atender al detenerse; verde = informativo.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 1,
+      "tags": ["panel", "indicadores"]
+    },
+    {
+      "id": "03-003",
+      "q": "Al dar ignición al vehículo se encienden varias luces de alerta en el panel. ¿Qué situación indica un posible fallo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que todas las luces se enciendan a la vez al dar ignición"
+        },
+        {
+          "id": "b",
+          "text": "Que las luces se apaguen pocos segundos después"
+        },
+        {
+          "id": "c",
+          "text": "Que alguna luz permanezca encendida pasados unos segundos"
+        },
+        {
+          "id": "d",
+          "text": "Que la luz del ABS se encienda brevemente al arrancar"
+        }
+      ],
+      "answer": "c",
+      "why": "Las luces de alerta deben apagarse en pocos segundos si todo funciona bien; si alguna permanece encendida, indica posibles fallos.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 2,
+      "tags": ["panel", "indicadores"]
+    },
+    {
+      "id": "03-004",
+      "q": "¿Qué mide el tacómetro del vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las revoluciones por minuto (RPM) del motor"
+        },
+        {
+          "id": "b",
+          "text": "La velocidad del vehículo en kilómetros por hora"
+        },
+        {
+          "id": "c",
+          "text": "La distancia total recorrida por el vehículo"
+        },
+        {
+          "id": "d",
+          "text": "La presión del aceite en el sistema del motor"
+        }
+      ],
+      "answer": "a",
+      "why": "El tacómetro «mide la velocidad de rotación del motor de un vehículo en revoluciones por minuto (RPM)».",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 1,
+      "tags": ["panel", "motor"]
+    },
+    {
+      "id": "03-005",
+      "q": "Durante la marcha, la aguja de temperatura del motor pasa un poco del centro de la escala, sin llegar al área roja. Según el manual, ¿qué corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Detener el vehículo de inmediato y llevarlo a revisión, porque el motor está sobrecalentado"
+        },
+        {
+          "id": "b",
+          "text": "Abrir la tapa del radiador para comprobar el nivel del refrigerante"
+        },
+        {
+          "id": "c",
+          "text": "Nada: es la posición normal tras unos minutos y no requiere atención"
+        },
+        {
+          "id": "d",
+          "text": "No es peligroso en sí, pero avisa de un posible problema y exige vigilarla con más frecuencia"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual dice que pasar del centro «no resulta peligroso», pero es señal de un posible problema, por lo que debe darse un control más frecuente. Solo en el área roja (cerca de H) se debe detener el vehículo de inmediato.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 3,
+      "tags": ["panel", "temperatura"]
+    },
+    {
+      "id": "03-006",
+      "q": "Si el indicador de temperatura del motor se posiciona en el área roja, cerca de la letra H, ¿qué se debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continuar hasta el próximo taller vigilando la aguja"
+        },
+        {
+          "id": "b",
+          "text": "Reducir la velocidad y seguir hasta que la aguja baje"
+        },
+        {
+          "id": "c",
+          "text": "Abrir la tapa del radiador con el motor encendido"
+        },
+        {
+          "id": "d",
+          "text": "Detener el vehículo de forma inmediata y llevarlo a revisión"
+        }
+      ],
+      "answer": "d",
+      "why": "Cuando el indicador está en el área roja, cerca de la H, «se debe detener el vehículo de forma inmediata y llevar el vehículo a revisión». Nunca se abre el radiador con el motor caliente.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 1,
+      "tags": ["panel", "temperatura"]
+    },
+    {
+      "id": "03-007",
+      "q": "¿Cuál afirmación sobre el testigo de la batería en el panel es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Muestra si la batería está en mal estado, pero no si el alternador la está cargando"
+        },
+        {
+          "id": "b",
+          "text": "Muestra si el alternador está cargando la batería, pero no si la batería está en mal estado"
+        },
+        {
+          "id": "c",
+          "text": "Si queda encendido con el motor en marcha, indica que la batería está totalmente cargada"
+        },
+        {
+          "id": "d",
+          "text": "Solo se enciende con el motor en marcha y nunca con el motor apagado"
+        }
+      ],
+      "answer": "b",
+      "why": "El símbolo «muestra si el alternador está cargando la batería, pero no indica si la batería está en mal estado». Encendido con el motor en marcha puede señalar un problema del alternador.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 3,
+      "tags": ["panel", "batería", "alternador"]
+    },
+    {
+      "id": "03-008",
+      "q": "Según la Ley 9078 (modificada en 2015), ¿en qué unidad debe mostrar la velocidad el indicador de los vehículos que ingresan al país?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En kilómetros por hora (km/h)"
+        },
+        {
+          "id": "b",
+          "text": "En millas por hora (mph)"
+        },
+        {
+          "id": "c",
+          "text": "En km/h o mph, a elección del importador"
+        },
+        {
+          "id": "d",
+          "text": "En revoluciones por minuto (RPM)"
+        }
+      ],
+      "answer": "a",
+      "why": "La Ley 9078 exige que todo vehículo que ingrese al país tenga el indicador de velocidad en km/h; de lo contrario no puede registrarse ni pasar la RTV.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 1,
+      "tags": ["panel", "velocidad"]
+    },
+    {
+      "id": "03-009",
+      "q": "Al encender el vehículo, la luz de alerta del ABS se enciende y se apaga a los pocos segundos. ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que un sensor del ABS está dañado y requiere mantenimiento correctivo"
+        },
+        {
+          "id": "b",
+          "text": "Que es normal: si todo está en orden, se apaga unos segundos después"
+        },
+        {
+          "id": "c",
+          "text": "Que el freno de mano sigue activado"
+        },
+        {
+          "id": "d",
+          "text": "Que el ABS quedó desactivado hasta el siguiente arranque"
+        }
+      ],
+      "answer": "b",
+      "why": "El manual indica que al encender el vehículo esta alerta se enciende, «pero si todo está en orden, se apagará unos segundos después». Si queda encendida, algún sensor del ABS falla.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 2,
+      "tags": ["panel", "abs"]
+    },
+    {
+      "id": "03-010",
+      "q": "Una persona conduce un vehículo automático y debe enfrentar una pendiente muy pronunciada. ¿Qué posición describe el manual como confeccionada para dar mayor potencia al motor tanto en ascenso como en descenso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L2"
+        },
+        {
+          "id": "b",
+          "text": "S"
+        },
+        {
+          "id": "c",
+          "text": "L1"
+        },
+        {
+          "id": "d",
+          "text": "D"
+        }
+      ],
+      "answer": "c",
+      "why": "L1 (bajo) ofrece mayor potencia y se usa en pendientes en ascenso y descenso; L2 se usa en pendientes menos pronunciadas; S es para carreteras con muchas curvas.",
+      "src": "Mandos y Controles del Automóvil",
+      "d": 3,
+      "tags": ["transmisión", "pendientes"]
+    },
+    {
+      "id": "03-011",
+      "q": "Según el manual, ¿qué significa la visibilidad en la conducción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ver la vía hasta 100 m adelante"
+        },
+        {
+          "id": "b",
+          "text": "Ver y ser visto"
+        },
+        {
+          "id": "c",
+          "text": "Tener los espejos bien ajustados"
+        },
+        {
+          "id": "d",
+          "text": "Conducir solo con luz natural"
+        }
+      ],
+      "answer": "b",
+      "why": "«La visibilidad, la cual significa ver y ser visto, es uno de los factores más importantes para protegerse en la carretera».",
+      "src": "Elementos que Permiten la Visibilidad al Conductor",
+      "d": 1,
+      "tags": ["visibilidad"]
+    },
+    {
+      "id": "03-012",
+      "q": "En los parabrisas y ventanas no deben colocarse adhesivos que obstruyan la visión, salvo los obligatorios. ¿Cuál de los siguientes NO es una de esas excepciones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El marchamo por el impuesto a la propiedad"
+        },
+        {
+          "id": "b",
+          "text": "La tercera placa"
+        },
+        {
+          "id": "c",
+          "text": "El adhesivo de la inspección técnica vehicular"
+        },
+        {
+          "id": "d",
+          "text": "Una calcomanía publicitaria de la agencia vendedora"
+        }
+      ],
+      "answer": "d",
+      "why": "Solo se permiten los obligatorios: el marchamo, la tercera placa y el de inspección técnica vehicular.",
+      "src": "Elementos que Permiten la Visibilidad al Conductor",
+      "d": 2,
+      "tags": ["visibilidad", "parabrisas"]
+    },
+    {
+      "id": "03-013",
+      "q": "¿Cómo recomienda el manual ajustar los espejos laterales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De modo que se vea solo la manija de la puerta trasera"
+        },
+        {
+          "id": "b",
+          "text": "De modo que se vea la manija de la puerta delantera"
+        },
+        {
+          "id": "c",
+          "text": "De modo que no se vea ninguna parte del vehículo"
+        },
+        {
+          "id": "d",
+          "text": "Abiertos al máximo hacia afuera para no tener punto ciego"
+        }
+      ],
+      "answer": "a",
+      "why": "Se recomienda ajustarlos para ver solo la manija de la puerta trasera; ver la de la puerta delantera limita la panorámica.",
+      "src": "Elementos que Permiten la Visibilidad al Conductor",
+      "d": 2,
+      "tags": ["espejos"]
+    },
+    {
+      "id": "03-014",
+      "q": "Al ajustar el espejo lateral, una persona NO logra ver la manija de la puerta trasera de su vehículo. ¿Qué indica esto según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que el espejo está bien ajustado y no deja puntos ciegos"
+        },
+        {
+          "id": "b",
+          "text": "Que la panorámica está limitada porque se ve demasiado del vehículo"
+        },
+        {
+          "id": "c",
+          "text": "Que el ángulo de visión está muy abierto, lo que genera un punto ciego"
+        },
+        {
+          "id": "d",
+          "text": "Que el espejo está muy cerrado hacia la carrocería"
+        }
+      ],
+      "answer": "c",
+      "why": "«No ver la manija de la puerta trasera indica un ángulo de visión muy abierto, generando un punto ciego»; ver la manija delantera es lo que limita la panorámica.",
+      "src": "Elementos que Permiten la Visibilidad al Conductor",
+      "d": 3,
+      "tags": ["espejos", "punto ciego"]
+    },
+    {
+      "id": "03-015",
+      "q": "¿Es posible eliminar por completo los puntos ciegos de un vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, instalando espejos tipo ojo de pescado"
+        },
+        {
+          "id": "b",
+          "text": "Sí, con los sensores de las tecnologías ADAS"
+        },
+        {
+          "id": "c",
+          "text": "Sí, si los espejos laterales se ajustan bien"
+        },
+        {
+          "id": "d",
+          "text": "No, solo pueden reducirse"
+        }
+      ],
+      "answer": "d",
+      "why": "«Los puntos ciegos solo pueden reducirse, no eliminarse completamente»; la precaución sigue siendo responsabilidad de quien conduce.",
+      "src": "Elementos que Permiten la Visibilidad al Conductor",
+      "d": 2,
+      "tags": ["punto ciego"]
+    },
+    {
+      "id": "03-016",
+      "q": "¿Cuál comparación entre la luz alta y la luz baja es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La alta permite ver hasta 150 m y la baja hasta 30 m"
+        },
+        {
+          "id": "b",
+          "text": "La alta permite ver hasta 100 m y la baja hasta 30 m"
+        },
+        {
+          "id": "c",
+          "text": "La alta permite ver hasta 100 m y la baja hasta 50 m"
+        },
+        {
+          "id": "d",
+          "text": "La alta permite ver hasta 30 m y la baja hasta 100 m"
+        }
+      ],
+      "answer": "b",
+      "why": "La luz alta proyecta luz para ver hasta 100 m; la luz baja permite ver hasta 30 m.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 2,
+      "tags": ["luces", "distancias"]
+    },
+    {
+      "id": "03-017",
+      "q": "Son las 5:30 p. m. y llueve con fuerza, con poca visibilidad. ¿Es obligatorio usar la luz baja?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, solo es obligatoria entre las 6:00 p. m. y las 6:00 a. m."
+        },
+        {
+          "id": "b",
+          "text": "No, con lluvia solo deben usarse las luces de emergencia encendidas"
+        },
+        {
+          "id": "c",
+          "text": "Sí, también es obligatoria con poca visibilidad, aunque no sean las 6:00 p. m."
+        },
+        {
+          "id": "d",
+          "text": "Sí, aunque lo indicado es usar la luz alta para ver hasta 100 m"
+        }
+      ],
+      "answer": "c",
+      "why": "La luz baja es de uso obligatorio entre las 6:00 p. m. y las 6:00 a. m. «o en condiciones de poca visibilidad».",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 3,
+      "tags": ["luces", "horario"]
+    },
+    {
+      "id": "03-018",
+      "q": "¿Cuándo está permitido usar las luces antiniebla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siempre que se circule de noche"
+        },
+        {
+          "id": "b",
+          "text": "Entre las 6:00 p. m. y las 6:00 a. m."
+        },
+        {
+          "id": "c",
+          "text": "De día, en lugar de las luces diurnas"
+        },
+        {
+          "id": "d",
+          "text": "Solo en condiciones climáticas adversas"
+        }
+      ],
+      "answer": "d",
+      "why": "De las luces antiniebla, el manual dice: «Uso permitido solo en condiciones climáticas adversas».",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 1,
+      "tags": ["luces", "antiniebla"]
+    },
+    {
+      "id": "03-019",
+      "q": "Sobre las luces de posición, ¿cuál afirmación es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Indican el ancho y la posición del vehículo desde 100 m y son rojas atrás"
+        },
+        {
+          "id": "b",
+          "text": "Indican el ancho y la posición del vehículo desde 150 m y son rojas atrás"
+        },
+        {
+          "id": "c",
+          "text": "Indican el ancho y la posición del vehículo desde 150 m y son amarillas atrás"
+        },
+        {
+          "id": "d",
+          "text": "Indican el ancho y la posición del vehículo desde 30 m y son blancas atrás"
+        }
+      ],
+      "answer": "b",
+      "why": "Las luces de posición indican el ancho y la posición del vehículo desde 150 m; son blancas o amarillas adelante y rojas atrás.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 3,
+      "tags": ["luces", "posición"]
+    },
+    {
+      "id": "03-020",
+      "q": "¿Qué indica el manual sobre las luces de frenado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dos o cuatro rojas atrás, más una tercera luz en el centro del parabrisas trasero"
+        },
+        {
+          "id": "b",
+          "text": "Dos o cuatro naranjas atrás, más una tercera luz de freno sobre el techo"
+        },
+        {
+          "id": "c",
+          "text": "Una sola luz roja, ubicada en el centro del parabrisas trasero del vehículo"
+        },
+        {
+          "id": "d",
+          "text": "Dos o cuatro rojas atrás, sin necesidad de ninguna tercera luz adicional"
+        }
+      ],
+      "answer": "a",
+      "why": "Deben ser dos o cuatro luces rojas en la parte trasera y debe haber una tercera luz de freno en la parte central del parabrisas trasero.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 2,
+      "tags": ["luces", "frenado"]
+    },
+    {
+      "id": "03-021",
+      "q": "¿Qué luces usan las intermitentes de emergencia y con qué fin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las de posición, para indicar que el vehículo quedó estacionado a un lado de la vía"
+        },
+        {
+          "id": "b",
+          "text": "Las direccionales, para alertar que está detenido o va más lento por una situación especial"
+        },
+        {
+          "id": "c",
+          "text": "Las de frenado, para advertir a quien viene detrás de una frenada brusca o repentina"
+        },
+        {
+          "id": "d",
+          "text": "Las antiniebla, para hacer visible el vehículo cuando hay lluvia intensa o neblina"
+        }
+      ],
+      "answer": "b",
+      "why": "Las intermitentes de emergencia «usan las luces direccionales para alertar que el vehículo está detenido o circula a menor velocidad debido a una situación especial». La luz de estacionamiento es la que usa las de posición.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 2,
+      "tags": ["luces", "emergencia"]
+    },
+    {
+      "id": "03-022",
+      "q": "¿Cómo son los dispositivos catadióptricos (reflectivos) del vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blancos, ubicados adelante, iluminan la vía al retroceder"
+        },
+        {
+          "id": "b",
+          "text": "Naranjas, a los lados, parpadean al girar"
+        },
+        {
+          "id": "c",
+          "text": "Rojos y atrás; reflejan la luz con el vehículo apagado"
+        },
+        {
+          "id": "d",
+          "text": "Amarillos, ubicados atrás, se encienden al frenar"
+        }
+      ],
+      "answer": "c",
+      "why": "Son dispositivos que reflejan la luz para hacer visible el vehículo cuando está apagado; son de color rojo y están en la parte trasera.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 1,
+      "tags": ["luces", "catadióptricos"]
+    },
+    {
+      "id": "03-023",
+      "q": "Si un vehículo no tiene luces de circulación diurna, ¿qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usar las luces bajas durante el día"
+        },
+        {
+          "id": "b",
+          "text": "Usar las luces altas durante el día"
+        },
+        {
+          "id": "c",
+          "text": "Usar las luces antiniebla durante el día"
+        },
+        {
+          "id": "d",
+          "text": "Usar las intermitentes de emergencia de día"
+        }
+      ],
+      "answer": "a",
+      "why": "Las luces diurnas mejoran la visibilidad y reducen el riesgo de accidentes en un 5 %; si el vehículo no las tiene, se recomienda usar luces bajas durante el día.",
+      "src": "Dispositivos de Iluminación en los Vehículos",
+      "d": 1,
+      "tags": ["luces", "diurna"]
+    },
+    {
+      "id": "03-024",
+      "q": "Además de soportar la carga y mantener la trayectoria, ¿qué otra función importante de las llantas destaca el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La generación de energía para recargar la batería"
+        },
+        {
+          "id": "b",
+          "text": "La absorción de impactos por irregularidades del camino"
+        },
+        {
+          "id": "c",
+          "text": "La regulación de la temperatura del motor"
+        },
+        {
+          "id": "d",
+          "text": "La medición de la velocidad del vehículo"
+        }
+      ],
+      "answer": "b",
+      "why": "Las llantas apoyan al vehículo en la calzada, soportan la carga, mantienen trayectoria y velocidad, garantizan agarre y tracción, y «tienen una función importante en la absorción de impactos».",
+      "src": "Funciones de las Llantas",
+      "d": 1,
+      "tags": ["llantas"]
+    },
+    {
+      "id": "03-025",
+      "q": "En la nomenclatura de llanta 195/55R 16 87 V, ¿qué indica el número 55?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El ancho nominal del neumático en milímetros"
+        },
+        {
+          "id": "b",
+          "text": "El porcentaje del flanco respecto al ancho nominal"
+        },
+        {
+          "id": "c",
+          "text": "El índice de carga de la llanta"
+        },
+        {
+          "id": "d",
+          "text": "El diámetro interior en pulgadas"
+        }
+      ],
+      "answer": "b",
+      "why": "En 195/55R 16 87 V: 195 = ancho nominal en mm; 55 = porcentaje proporcional del flanco al ancho nominal; R = radial; 16 = diámetro en pulgadas; 87 = índice de carga; V = índice de velocidad.",
+      "src": "Características de las Llantas",
+      "d": 2,
+      "tags": ["llantas", "nomenclatura"]
+    },
+    {
+      "id": "03-026",
+      "q": "En la nomenclatura 195/55R 16 87 V, ¿cuál afirmación es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 es el diámetro interior en pulgadas y 87 es el índice de carga"
+        },
+        {
+          "id": "b",
+          "text": "16 es el diámetro interior en centímetros y 87 es el índice de velocidad"
+        },
+        {
+          "id": "c",
+          "text": "195 es el ancho en pulgadas y R indica una llanta reforzada"
+        },
+        {
+          "id": "d",
+          "text": "87 es la velocidad máxima en km/h y V es el índice de carga"
+        }
+      ],
+      "answer": "a",
+      "why": "16 = diámetro interior en pulgadas; 87 = índice de carga; V = índice de velocidad (V = máx. 240 km/h); 195 = ancho en mm; R = construcción radial.",
+      "src": "Características de las Llantas",
+      "d": 3,
+      "tags": ["llantas", "nomenclatura"]
+    },
+    {
+      "id": "03-027",
+      "q": "¿Qué es el testigo de una llanta y qué indica cuando la banda de rodamiento llega a su nivel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un taco de goma de unos 1,6 mm; indica que hay que reemplazar la llanta"
+        },
+        {
+          "id": "b",
+          "text": "Un taco de goma de unos 1,6 mm; indica que la llanta va por la mitad de su vida útil"
+        },
+        {
+          "id": "c",
+          "text": "Un taco de goma de unos 3 mm; indica que hay que reemplazar la llanta"
+        },
+        {
+          "id": "d",
+          "text": "Una marca en el aro; indica que hay que rotar las llantas"
+        }
+      ],
+      "answer": "a",
+      "why": "El testigo es un taco de goma de aproximadamente 1,6 mm en el fondo de las ranuras principales; cuando la banda llega a ese nivel, es necesario reemplazar la llanta.",
+      "src": "Características de las Llantas",
+      "d": 2,
+      "tags": ["llantas", "testigo", "desgaste"]
+    },
+    {
+      "id": "03-028",
+      "q": "¿Cuál es la presión recomendada de las llantas y cuándo debe medirse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De 30 a 35 PSI, en caliente, al terminar el recorrido"
+        },
+        {
+          "id": "b",
+          "text": "De 25 a 30 PSI, en frío, antes de iniciar el recorrido"
+        },
+        {
+          "id": "c",
+          "text": "De 30 a 35 PSI, en frío, antes de iniciar el recorrido"
+        },
+        {
+          "id": "d",
+          "text": "De 35 a 40 PSI, tras recorrer algunos kilómetros"
+        }
+      ],
+      "answer": "c",
+      "why": "«La presión recomendada es de 30 a 35 PSI en frío antes de iniciar el recorrido, pues aumenta con el calor».",
+      "src": "Características de las Llantas",
+      "d": 2,
+      "tags": ["llantas", "presión"]
+    },
+    {
+      "id": "03-029",
+      "q": "Una llanta muestra un desgaste irregular concentrado en el centro de la banda de rodadura. Según el manual, ¿cuál es la causa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se usó casi siempre con una presión de inflado inferior a la recomendada"
+        },
+        {
+          "id": "b",
+          "text": "El vehículo tiene problemas de alineamiento en el eje delantero"
+        },
+        {
+          "id": "c",
+          "text": "La suspensión falla o la llanta sufrió un frenado de emergencia"
+        },
+        {
+          "id": "d",
+          "text": "Se usó casi siempre con una presión de inflado superior a la recomendada"
+        }
+      ],
+      "answer": "d",
+      "why": "Desgaste en el centro = presión superior a la recomendada; en los lados = presión inferior; en un extremo = alineamiento (eje delantero) o soportes/exceso de carga (eje trasero).",
+      "src": "Estado de las Llantas por Desgaste",
+      "d": 3,
+      "tags": ["llantas", "desgaste", "presión"]
+    },
+    {
+      "id": "03-030",
+      "q": "Sobre la antigüedad de las llantas, ¿cuál afirmación es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caducan a los cinco años de fabricación y deben cambiarse siempre en ese momento"
+        },
+        {
+          "id": "b",
+          "text": "La garantía de cinco años del fabricante marca la fecha de vencimiento de la llanta"
+        },
+        {
+          "id": "c",
+          "text": "Su vida útil está fijada en una cantidad específica de días según el fabricante"
+        },
+        {
+          "id": "d",
+          "text": "No caducan a los cinco años, aunque conviene revisarlas más a partir de esa edad"
+        }
+      ],
+      "answer": "d",
+      "why": "Que las llantas «caducan» a los cinco años es un mito; la garantía de cinco años es por defectos de fabricación. Aun así, conviene revisarlas regularmente, sobre todo pasados los cinco años.",
+      "src": "Estado de las Llantas por Desgaste",
+      "d": 3,
+      "tags": ["llantas", "mitos"]
+    },
+    {
+      "id": "03-031",
+      "q": "¿Qué característica corresponde a las llantas convencionales (de estructura diagonal)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Capas de cables paralelas, resistentes al calor a altas velocidades"
+        },
+        {
+          "id": "b",
+          "text": "Mayor agarre y durabilidad que las llantas radiales"
+        },
+        {
+          "id": "c",
+          "text": "Estrías juntas y superficie regular para el asfalto"
+        },
+        {
+          "id": "d",
+          "text": "Buen rendimiento a bajas presiones, ideales para vehículos de carga o trabajo"
+        }
+      ],
+      "answer": "d",
+      "why": "Las convencionales tienen estructura diagonal, buen rendimiento a bajas presiones (ideales para carga o trabajo) y menor agarre y durabilidad que las radiales.",
+      "src": "Tipos de Llantas y sus Aplicaciones",
+      "d": 2,
+      "tags": ["llantas", "construcción"]
+    },
+    {
+      "id": "03-032",
+      "q": "¿Por qué no se deben usar abrillantadores ni líquidos no diseñados para llantas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque reducen la presión de inflado de la llanta"
+        },
+        {
+          "id": "b",
+          "text": "Porque borran la nomenclatura de la pared de la llanta"
+        },
+        {
+          "id": "c",
+          "text": "Porque el caucho es sensible a sustancias abrasivas"
+        },
+        {
+          "id": "d",
+          "text": "Porque dañan el aro metálico que sostiene la llanta"
+        }
+      ],
+      "answer": "c",
+      "why": "El caucho «es muy sensible a sustancias abrasivas, por lo que es importante no usar abrillantadores o líquidos no diseñados para llantas»; aceleran el desgaste y el riesgo de cortes o grietas.",
+      "src": "Presencia de Sustancias en la Banda de Rodamiento",
+      "d": 1,
+      "tags": ["llantas", "cuidados"]
+    },
+    {
+      "id": "03-033",
+      "q": "Al cambiar una llanta, ¿en qué momento deben aflojarse las tuercas según el procedimiento del manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antes de elevar el vehículo con la gata, sin quitarlas completamente"
+        },
+        {
+          "id": "b",
+          "text": "Después de elevar el vehículo, quitándolas de una vez"
+        },
+        {
+          "id": "c",
+          "text": "Antes de elevar el vehículo, quitándolas completamente"
+        },
+        {
+          "id": "d",
+          "text": "Después de elevar el vehículo, sin quitarlas completamente"
+        }
+      ],
+      "answer": "a",
+      "why": "El paso 5 (aflojar las tuercas sin quitarlas completamente) va antes de ubicar y accionar la gata; las tuercas se retiran del todo solo con la llanta ya levantada (paso 9).",
+      "src": "Cambio de una Llanta de Repuesto",
+      "d": 3,
+      "tags": ["cambio de llanta"]
+    },
+    {
+      "id": "03-034",
+      "q": "Al montar la llanta de repuesto, ¿en qué orden recomienda el manual apretar las tuercas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En círculo, siguiendo el sentido de las agujas del reloj"
+        },
+        {
+          "id": "b",
+          "text": "Primero las tuercas de arriba y luego las de abajo"
+        },
+        {
+          "id": "c",
+          "text": "En cualquier orden, siempre que queden bien firmes"
+        },
+        {
+          "id": "d",
+          "text": "En cruz, apretando la tuerca opuesta a la anterior"
+        }
+      ],
+      "answer": "d",
+      "why": "Se ajustan primero a mano y luego con la llave de ranas; «es recomendable apretar las tuercas en un orden en cruz».",
+      "src": "Cambio de una Llanta de Repuesto",
+      "d": 2,
+      "tags": ["cambio de llanta", "tuercas"]
+    },
+    {
+      "id": "03-035",
+      "q": "Tras instalar una llanta de repuesto temporal, una persona entra a una vía con límite de 100 km/h. ¿Qué es lo correcto según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta 100 km/h, pues es el límite de la vía"
+        },
+        {
+          "id": "b",
+          "text": "A menos de 60 km/h, y dejar el repuesto como llanta definitiva"
+        },
+        {
+          "id": "c",
+          "text": "A menos de 80 km/h, y reparar o reemplazar la original pronto"
+        },
+        {
+          "id": "d",
+          "text": "A velocidad normal, ya que el repuesto inflado no tiene límites"
+        }
+      ],
+      "answer": "c",
+      "why": "«La llanta de repuesto suele ser de uso temporal y limitada a velocidades menores de 80 km/h», por lo que hay que reparar la original o comprar una nueva lo antes posible.",
+      "src": "Cambio de una Llanta de Repuesto",
+      "d": 3,
+      "tags": ["llanta de repuesto", "velocidad"]
+    },
+    {
+      "id": "03-036",
+      "q": "Antes de cambiar una llanta en carretera, ¿qué medidas de seguridad indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encender las luces altas y dejar el motor encendido en marcha"
+        },
+        {
+          "id": "b",
+          "text": "Activar solo las direccionales hacia el lado de la vía"
+        },
+        {
+          "id": "c",
+          "text": "Colocar triángulos, poner luces de emergencia y usar chaleco"
+        },
+        {
+          "id": "d",
+          "text": "Levantar el capó y esperar de pie detrás del vehículo"
+        }
+      ],
+      "answer": "c",
+      "why": "Paso 2, SEGURIDAD: «Colocar triángulos de seguridad, activar las luces de emergencia y usar un chaleco de seguridad».",
+      "src": "Cambio de una Llanta de Repuesto",
+      "d": 1,
+      "tags": ["cambio de llanta", "seguridad"]
+    },
+    {
+      "id": "03-037",
+      "q": "Sobre el freno de mano, ¿cuál afirmación es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Actúa sobre el eje delantero y se usa para detener el vehículo mientras va en marcha"
+        },
+        {
+          "id": "b",
+          "text": "Actúa sobre las cuatro ruedas y reemplaza al pedal de freno en las pendientes"
+        },
+        {
+          "id": "c",
+          "text": "Actúa sobre el eje trasero y debe verificarse que no esté accionado al iniciar la marcha"
+        },
+        {
+          "id": "d",
+          "text": "Actúa sobre el eje trasero y debe quedar accionado al iniciar la marcha del vehículo"
+        }
+      ],
+      "answer": "c",
+      "why": "El freno de mano o de estacionamiento actúa sobre el eje trasero; se debe verificar que no esté accionado al iniciar la marcha (lo muestra la luz testigo del tablero).",
+      "src": "Los Frenos y su Importancia",
+      "d": 2,
+      "tags": ["frenos", "freno de mano"]
+    },
+    {
+      "id": "03-038",
+      "q": "¿Cuál comparación entre frenos de disco y de tambor es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El de tambor está expuesto al aire y ventila mejor; el de disco ventila menos y puede perder eficacia al calentarse"
+        },
+        {
+          "id": "b",
+          "text": "El de disco está expuesto al aire y ventila mejor; el de tambor ventila menos y puede perder eficacia al calentarse"
+        },
+        {
+          "id": "c",
+          "text": "El de disco es más común en el eje trasero y el de tambor, en el delantero"
+        },
+        {
+          "id": "d",
+          "text": "El de disco frena por zapatas contra un tambor; el de tambor, por pastillas contra un disco"
+        }
+      ],
+      "answer": "b",
+      "why": "El freno de disco tiene el disco expuesto al aire (mejor ventilación, menos fatiga por calor) y es más común en el eje delantero; el de tambor ventila menos y puede reducir su eficacia al calentarse.",
+      "src": "Los Frenos y su Importancia",
+      "d": 3,
+      "tags": ["frenos"]
+    },
+    {
+      "id": "03-039",
+      "q": "En rutas donde se utilizan mucho los frenos, ¿qué recomienda el manual para un vehículo con frenos de tambor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usar el freno de mano para apoyar al pedal"
+        },
+        {
+          "id": "b",
+          "text": "Usar el motor para reducir la velocidad"
+        },
+        {
+          "id": "c",
+          "text": "Frenar a fondo por momentos para enfriarlos"
+        },
+        {
+          "id": "d",
+          "text": "Bajar en neutral para no forzar el motor"
+        }
+      ],
+      "answer": "b",
+      "why": "Los frenos de tambor ventilan menos y pierden eficacia al calentarse; «en rutas donde se utilizan mucho los frenos, es recomendable usar el motor para reducir la velocidad».",
+      "src": "Los Frenos y su Importancia",
+      "d": 2,
+      "tags": ["frenos", "pendientes"]
+    },
+    {
+      "id": "03-040",
+      "q": "¿Cuál de las siguientes NO es una ventaja del sistema ABS mencionada en el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Permite un mayor agarre sobre la calzada"
+        },
+        {
+          "id": "b",
+          "text": "Permite una mayor estabilidad de marcha"
+        },
+        {
+          "id": "c",
+          "text": "Permite ir más cerca del vehículo de adelante"
+        },
+        {
+          "id": "d",
+          "text": "Se puede manipular el vehículo al frenar"
+        }
+      ],
+      "answer": "c",
+      "why": "Las ventajas del ABS son: mayor agarre, neumáticos más fuertes al desgaste, distancia de frenada de corto alcance, poder manipular el vehículo al frenar, mayor estabilidad y menor probabilidad de accidente. Nada indica que se pueda ir más cerca del vehículo de adelante.",
+      "src": "Los Frenos y su Importancia",
+      "d": 3,
+      "tags": ["frenos", "abs"]
+    },
+    {
+      "id": "03-041",
+      "q": "¿Qué es la transmisión de un vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El sistema que lleva la potencia del motor a las ruedas"
+        },
+        {
+          "id": "b",
+          "text": "El sistema que detiene el vehículo por fricción"
+        },
+        {
+          "id": "c",
+          "text": "El sistema que mantiene el motor a buena temperatura"
+        },
+        {
+          "id": "d",
+          "text": "El sistema que genera energía para la batería"
+        }
+      ],
+      "answer": "a",
+      "why": "«La transmisión es el sistema de un vehículo que lleva la potencia del motor a las ruedas», ajustando la velocidad y la potencia según se necesite.",
+      "src": "Tipos de Transmisión y su Uso Correcto",
+      "d": 1,
+      "tags": ["transmisión"]
+    },
+    {
+      "id": "03-042",
+      "q": "¿Qué utiliza la transmisión automática en lugar de un embrague para realizar los cambios?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un dispositivo electromecánico que acciona el embrague"
+        },
+        {
+          "id": "b",
+          "text": "Dos embragues dentro de una misma carcasa"
+        },
+        {
+          "id": "c",
+          "text": "Un pedal de acción que maneja el conductor"
+        },
+        {
+          "id": "d",
+          "text": "Un convertidor de par"
+        }
+      ],
+      "answer": "d",
+      "why": "La automática «utiliza un convertidor de par, en lugar de un embrague». El dispositivo electromecánico y los dos embragues corresponden a la semiautomática; el pedal, a la manual.",
+      "src": "Tipos de Transmisión y su Uso Correcto",
+      "d": 2,
+      "tags": ["transmisión", "automática"]
+    },
+    {
+      "id": "03-043",
+      "q": "¿Cuál afirmación sobre la transmisión CVT es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Permite marchas infinitas y es común en híbridos y eléctricos"
+        },
+        {
+          "id": "b",
+          "text": "Ofrece cambios de marcha definidos y secuenciales al conducir"
+        },
+        {
+          "id": "c",
+          "text": "Requiere un embrague y un pedal de acción para los cambios"
+        },
+        {
+          "id": "d",
+          "text": "Funciona como dos cajas de cambio dentro de una sola carcasa"
+        }
+      ],
+      "answer": "a",
+      "why": "La CVT «permite marchas infinitas, lo que optimiza la eficiencia del motor», ayuda a ahorrar gasolina y es común en vehículos híbridos y eléctricos.",
+      "src": "Tipos de Transmisión y su Uso Correcto",
+      "d": 2,
+      "tags": ["transmisión", "cvt"]
+    },
+    {
+      "id": "03-044",
+      "q": "¿Cuál de estas ventajas atribuye el manual a la transmisión manual y NO a la automática?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mayor atención a la conducción y al entorno"
+        },
+        {
+          "id": "b",
+          "text": "Mayor control sobre la velocidad de desplazamiento"
+        },
+        {
+          "id": "c",
+          "text": "Mayor facilidad en tráfico con muchas paradas"
+        },
+        {
+          "id": "d",
+          "text": "Marchas infinitas que optimizan el motor"
+        }
+      ],
+      "answer": "b",
+      "why": "La manual da «mayor control sobre la velocidad de desplazamiento» y mejor transmisión de fuerza entre llanta y calzada; la atención al entorno y el tráfico de paradas son beneficios de la automática; las marchas infinitas, de la CVT.",
+      "src": "Tipos de Transmisión y su Uso Correcto",
+      "d": 3,
+      "tags": ["transmisión", "manual"]
+    },
+    {
+      "id": "03-045",
+      "q": "¿En qué consiste el mantenimiento preventivo según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En la revisión diaria del vehículo para evitar fallas"
+        },
+        {
+          "id": "b",
+          "text": "En reparar o cambiar piezas que ya no funcionan"
+        },
+        {
+          "id": "c",
+          "text": "En llevar el vehículo al taller solo cuando falla"
+        },
+        {
+          "id": "d",
+          "text": "En pasar la revisión técnica vehicular cada año"
+        }
+      ],
+      "answer": "a",
+      "why": "El mantenimiento preventivo «consiste en la revisión diaria del vehículo con la finalidad de evitar un desperfecto o falla mecánica»; reparar o cambiar piezas es mantenimiento correctivo.",
+      "src": "Mantenimiento Preventivo",
+      "d": 1,
+      "tags": ["mantenimiento"]
+    },
+    {
+      "id": "03-046",
+      "q": "¿Cuál de las siguientes acciones corresponde al mantenimiento correctivo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Revisar a diario la presión de las llantas"
+        },
+        {
+          "id": "b",
+          "text": "Verificar que el depósito del limpiaparabrisas esté lleno"
+        },
+        {
+          "id": "c",
+          "text": "Prestar atención a ruidos anormales en la dirección"
+        },
+        {
+          "id": "d",
+          "text": "Reemplazar una pieza que ya no funciona correctamente"
+        }
+      ],
+      "answer": "d",
+      "why": "El mantenimiento correctivo «se refiere a reparar o a cambiar piezas que ya no funcionan correctamente»; las revisiones periódicas son preventivas.",
+      "src": "Mantenimiento Correctivo",
+      "d": 2,
+      "tags": ["mantenimiento"]
+    },
+    {
+      "id": "03-047",
+      "q": "¿Cuál de las siguientes NO es una recomendación del manual para el estado de la carrocería?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asegurarse de que el parachoques esté bien fijado"
+        },
+        {
+          "id": "b",
+          "text": "No ingresar a la playa con el vehículo"
+        },
+        {
+          "id": "c",
+          "text": "Instalar un «mataburros» para proteger el frente"
+        },
+        {
+          "id": "d",
+          "text": "Verificar que nada sobresalga del vehículo"
+        }
+      ],
+      "answer": "c",
+      "why": "El manual recomienda evitar el uso de «mataburros» para prevenir lesiones en caso de accidente; las otras tres son recomendaciones del apartado de carrocería.",
+      "src": "Mantenimiento Preventivo",
+      "d": 3,
+      "tags": ["mantenimiento", "carrocería"]
+    }
+  ]
+}

@@ -1,0 +1,1598 @@
+{
+  "chapter": "01-conceptos-y-generalidades",
+  "questions": [
+    {
+      "id": "01-001",
+      "q": "Según el manual, al conducir por la vía pública, ¿qué se debe reconocer como lo primero y lo más importante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La fluidez del tránsito."
+        },
+        {
+          "id": "b",
+          "text": "La seguridad vial."
+        },
+        {
+          "id": "c",
+          "text": "El tiempo de llegada al destino."
+        },
+        {
+          "id": "d",
+          "text": "El rendimiento del vehículo."
+        }
+      ],
+      "answer": "b",
+      "why": "El manual define la conducción reconociendo «el valor de la seguridad vial como lo primero y lo más importante».",
+      "src": "¿Qué es Conducir?",
+      "d": 1,
+      "tags": ["seguridad vial"]
+    },
+    {
+      "id": "01-002",
+      "q": "Según la ley de tránsito, ¿durante cuánto tiempo desde que obtiene por primera vez su licencia se considera a una persona conductora novata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta dos años."
+        },
+        {
+          "id": "b",
+          "text": "Hasta un año."
+        },
+        {
+          "id": "c",
+          "text": "Hasta tres años."
+        },
+        {
+          "id": "d",
+          "text": "Hasta cinco años."
+        }
+      ],
+      "answer": "c",
+      "why": "Conductor novato es quien adquiere por primera vez su licencia y no sobrepasa los tres años de haberla obtenido.",
+      "src": "Tipos de Conductor",
+      "d": 1,
+      "tags": ["conductor novato"]
+    },
+    {
+      "id": "01-003",
+      "q": "¿Cuál de las siguientes personas NO es conductora profesional según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quien tiene licencia B-2 y solicitó el agregado P al momento de su expedición."
+        },
+        {
+          "id": "b",
+          "text": "Quien conduce autobuses como actividad laboral principal con licencia tipo C."
+        },
+        {
+          "id": "c",
+          "text": "Quien tiene licencia B-1 y no solicitó el agregado P al expedirla."
+        },
+        {
+          "id": "d",
+          "text": "Quien transporta mercancías como actividad laboral principal con licencia B-3."
+        }
+      ],
+      "answer": "c",
+      "why": "Son profesionales quienes conducen como actividad principal con B-3, B-4, C, D o E, y quienes con A-2, A-3, B-1 o B-2 solicitaron el agregado P al expedirse la licencia.",
+      "src": "Tipos de Conductor",
+      "d": 3,
+      "tags": ["conductor profesional", "licencias"]
+    },
+    {
+      "id": "01-004",
+      "q": "¿Cuál de las siguientes NO es una de las cinco acciones del enfoque de sistema seguro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infraestructura vial segura."
+        },
+        {
+          "id": "b",
+          "text": "Mayor capacidad vial para vehículos particulares."
+        },
+        {
+          "id": "c",
+          "text": "Mejor asistencia a las víctimas."
+        },
+        {
+          "id": "d",
+          "text": "Mejores políticas en seguridad vial."
+        }
+      ],
+      "answer": "b",
+      "why": "Las cinco acciones son: infraestructura vial segura, vehículos más seguros, usuarios más seguros, mejores políticas en seguridad vial y mejor asistencia a las víctimas.",
+      "src": "Movilidad Segura y Sostenible",
+      "d": 2,
+      "tags": ["sistema seguro"]
+    },
+    {
+      "id": "01-005",
+      "q": "Según la clasificación de la OMS, no usar cinturón, casco o sistema de retención infantil es un factor del grupo:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exposición al riesgo."
+        },
+        {
+          "id": "b",
+          "text": "Posibilidad de que ocurra un accidente."
+        },
+        {
+          "id": "c",
+          "text": "Gravedad de las lesiones."
+        },
+        {
+          "id": "d",
+          "text": "Evaluación de las lesiones después."
+        }
+      ],
+      "answer": "c",
+      "why": "En el grupo «Gravedad de las lesiones» la OMS ubica el no uso de dispositivos de seguridad y el diseño de la vía.",
+      "src": "Factores de Riesgo",
+      "d": 2,
+      "tags": ["factores de riesgo", "oms"]
+    },
+    {
+      "id": "01-006",
+      "q": "Según la definición legal, en un accidente de tránsito debe estar involucrado como mínimo:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un vehículo y un peatón."
+        },
+        {
+          "id": "b",
+          "text": "Un vehículo."
+        },
+        {
+          "id": "c",
+          "text": "Dos vehículos."
+        },
+        {
+          "id": "d",
+          "text": "Un vehículo de motor y su pasajero."
+        }
+      ],
+      "answer": "b",
+      "why": "La ley indica que «debe estar involucrado al menos un vehículo» y producirse muerte, lesiones o daños.",
+      "src": "Accidentes de Tránsito",
+      "d": 1,
+      "tags": ["accidentes"]
+    },
+    {
+      "id": "01-007",
+      "q": "Según el manual, ¿cuál es la principal causa de un choque de frente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frenar bruscamente antes de una intersección."
+        },
+        {
+          "id": "b",
+          "text": "No guardar la distancia con el vehículo de adelante."
+        },
+        {
+          "id": "c",
+          "text": "Colisionar por el costado al realizar una maniobra."
+        },
+        {
+          "id": "d",
+          "text": "Invadir el carril izquierdo al realizar un adelantamiento."
+        }
+      ],
+      "answer": "d",
+      "why": "El choque de frente se debe principalmente a la invasión del carril izquierdo al adelantar; no guardar distancia causa la colisión trasera.",
+      "src": "Accidentes de Tránsito",
+      "d": 2,
+      "tags": ["accidentes", "adelantamiento"]
+    },
+    {
+      "id": "01-008",
+      "q": "¿En qué caso se puede aplicar la Declaración de Accidente Menor (DAM)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuando hay heridos leves y daños materiales menores."
+        },
+        {
+          "id": "b",
+          "text": "Cuando el accidente ocurre en horas pico, haya o no heridos."
+        },
+        {
+          "id": "c",
+          "text": "Cuando solo hay daños materiales y ninguna persona herida."
+        },
+        {
+          "id": "d",
+          "text": "Cuando uno de los vehículos no tiene el marchamo al día."
+        }
+      ],
+      "answer": "c",
+      "why": "La DAM es un procedimiento simplificado para accidentes en los que «solo se presenten daños materiales y no haya personas heridas».",
+      "src": "Accidentes de Tránsito",
+      "d": 2,
+      "tags": ["dam", "accidentes"]
+    },
+    {
+      "id": "01-009",
+      "q": "Según el manual, una bicicleta puede tener asistencia al pedaleo siempre que su velocidad máxima de asistencia no supere:",
+      "options": [
+        {
+          "id": "a",
+          "text": "45 km/h."
+        },
+        {
+          "id": "b",
+          "text": "15 km/h."
+        },
+        {
+          "id": "c",
+          "text": "35 km/h."
+        },
+        {
+          "id": "d",
+          "text": "25 km/h."
+        }
+      ],
+      "answer": "d",
+      "why": "La bicicleta es impulsada por tracción humana o asistida, «cuya velocidad máxima de asistencia al pedaleo no supera los 25km/h».",
+      "src": "Medios de Transporte en las Vías Públicas",
+      "d": 2,
+      "tags": ["bicicleta"]
+    },
+    {
+      "id": "01-010",
+      "q": "¿En qué caso pueden los peatones circular por una ciclovía?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente cuando no existan aceras."
+        },
+        {
+          "id": "b",
+          "text": "En cualquier momento, porque es un espacio compartido."
+        },
+        {
+          "id": "c",
+          "text": "Nunca, porque es exclusiva para bicicletas."
+        },
+        {
+          "id": "d",
+          "text": "Solo en horas de poco tránsito de bicicletas."
+        }
+      ],
+      "answer": "a",
+      "why": "La ciclovía es exclusiva para bicicletas, triciclos no motorizados y peatones, «estos últimos únicamente cuando no existan aceras».",
+      "src": "Entorno Vial",
+      "d": 2,
+      "tags": ["ciclovía", "peatones"]
+    },
+    {
+      "id": "01-011",
+      "q": "¿Cuál afirmación sobre la edad para obtener licencia de conducir en Costa Rica es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La edad mínima es 18 años, sin ninguna excepción."
+        },
+        {
+          "id": "b",
+          "text": "La edad mínima es 18 años, salvo la licencia A1, que puede obtenerse a los 16 años cumplidos."
+        },
+        {
+          "id": "c",
+          "text": "La edad mínima es 16 años para todas las licencias de la clase A."
+        },
+        {
+          "id": "d",
+          "text": "La edad mínima es 18 años, salvo la licencia B-1, que puede obtenerse a los 16 años cumplidos."
+        }
+      ],
+      "answer": "b",
+      "why": "La edad mínima es 18 años; la única excepción es la licencia tipo A1, que se obtiene a los 16 años cumplidos.",
+      "src": "Licencia de Conducir",
+      "d": 3,
+      "tags": ["edad", "licencias"]
+    },
+    {
+      "id": "01-012",
+      "q": "Para obtener la licencia clase B, la persona no debe haber cometido infracciones de categoría A o B durante los:",
+      "options": [
+        {
+          "id": "a",
+          "text": "24 meses anteriores."
+        },
+        {
+          "id": "b",
+          "text": "12 meses anteriores."
+        },
+        {
+          "id": "c",
+          "text": "6 meses anteriores."
+        },
+        {
+          "id": "d",
+          "text": "36 meses anteriores."
+        }
+      ],
+      "answer": "b",
+      "why": "Entre los requisitos está no haber cometido delitos del art. 254 bis ni infracciones categoría A y B «durante 12 meses anteriores».",
+      "src": "Requisitos para la Obtención de Licencia de Conducir Clase B",
+      "d": 2,
+      "tags": ["requisitos", "infracciones"]
+    },
+    {
+      "id": "01-013",
+      "q": "¿Cuál de los siguientes NO aparece en la lista de requisitos del manual para obtener la licencia clase B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saber leer y escribir."
+        },
+        {
+          "id": "b",
+          "text": "Presentar un dictamen médico oficial."
+        },
+        {
+          "id": "c",
+          "text": "Suscribir una póliza de seguro con cobertura de responsabilidad civil."
+        },
+        {
+          "id": "d",
+          "text": "Aprobar el curso teórico de educación vial."
+        }
+      ],
+      "answer": "c",
+      "why": "La póliza de responsabilidad civil es requisito del permiso temporal de aprendizaje; la lista de la licencia B pide edad, saber leer y escribir, curso teórico, examen práctico, no tener infracciones y dictamen médico.",
+      "src": "Requisitos para la Obtención de Licencia de Conducir Clase B",
+      "d": 3,
+      "tags": ["requisitos", "licencia b"]
+    },
+    {
+      "id": "01-014",
+      "q": "¿Cuál es la vigencia del permiso temporal de aprendizaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un mes."
+        },
+        {
+          "id": "b",
+          "text": "Un año."
+        },
+        {
+          "id": "c",
+          "text": "Tres meses."
+        },
+        {
+          "id": "d",
+          "text": "Seis meses."
+        }
+      ],
+      "answer": "c",
+      "why": "El permiso temporal de aprendizaje se otorga «con una vigencia de tres meses».",
+      "src": "Permiso Temporal de Aprendizaje",
+      "d": 1,
+      "tags": ["permiso de aprendizaje"]
+    },
+    {
+      "id": "01-015",
+      "q": "Una aspirante con permiso temporal de aprendizaje para licencia B-1 quiere practicar. ¿Quién puede acompañarla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una persona con licencia B-1 obtenida hace diez años, pero vencida."
+        },
+        {
+          "id": "b",
+          "text": "Una persona con licencia B-1 vigente obtenida hace cuatro años."
+        },
+        {
+          "id": "c",
+          "text": "Otra persona con permiso temporal de aprendizaje B-1 vigente."
+        },
+        {
+          "id": "d",
+          "text": "Una persona con licencia B-1 vigente obtenida hace seis años."
+        }
+      ],
+      "answer": "d",
+      "why": "Debe ir acompañada por alguien con licencia del mismo tipo o superior, vigente y obtenida «al menos con cinco años de antelación».",
+      "src": "Permiso Temporal de Aprendizaje",
+      "d": 3,
+      "tags": ["permiso de aprendizaje", "acompañante"]
+    },
+    {
+      "id": "01-016",
+      "q": "¿Con cuánta anticipación a su cita debe presentarse el aspirante a la prueba práctica de manejo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60 minutos."
+        },
+        {
+          "id": "b",
+          "text": "15 minutos."
+        },
+        {
+          "id": "c",
+          "text": "45 minutos."
+        },
+        {
+          "id": "d",
+          "text": "30 minutos."
+        }
+      ],
+      "answer": "d",
+      "why": "Debe presentarse 30 minutos antes de su cita, con un conductor que tenga el tipo de licencia que desea obtener.",
+      "src": "Prueba Práctica de Manejo",
+      "d": 1,
+      "tags": ["prueba práctica"]
+    },
+    {
+      "id": "01-017",
+      "q": "Un aspirante obtuvo su dictamen médico digital hace 200 días. ¿Puede usarlo para realizar la prueba práctica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, porque el dictamen médico digital tiene validez de un año."
+        },
+        {
+          "id": "b",
+          "text": "No, porque el dictamen médico digital tiene validez de 90 días."
+        },
+        {
+          "id": "c",
+          "text": "Sí, porque el dictamen solo se exige para el permiso de aprendizaje."
+        },
+        {
+          "id": "d",
+          "text": "No, porque el dictamen médico digital tiene validez de 180 días."
+        }
+      ],
+      "answer": "d",
+      "why": "Entre los documentos para la prueba práctica está el dictamen médico digital vigente, que «tiene validez de 180 días».",
+      "src": "Prueba Práctica de Manejo",
+      "d": 3,
+      "tags": ["prueba práctica", "dictamen médico"]
+    },
+    {
+      "id": "01-018",
+      "q": "La licencia tipo B-1 autoriza a conducir vehículos de hasta:",
+      "options": [
+        {
+          "id": "a",
+          "text": "6000 kg de peso bruto o PMA."
+        },
+        {
+          "id": "b",
+          "text": "3500 kg de peso bruto o PMA."
+        },
+        {
+          "id": "c",
+          "text": "8000 kg de peso bruto o PMA."
+        },
+        {
+          "id": "d",
+          "text": "4000 kg de peso bruto o PMA."
+        }
+      ],
+      "answer": "d",
+      "why": "La B-1 autoriza vehículos hasta de 4000 kilogramos de peso bruto o peso máximo autorizado; 8000 kg corresponde a la B-2.",
+      "src": "Tipos de Licencia de Conducir",
+      "d": 1,
+      "tags": ["licencia b-1", "peso"]
+    },
+    {
+      "id": "01-019",
+      "q": "Una persona de 21 años, con licencia B-1 obtenida hace dos años y medio, quiere la licencia B-3. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cumple la edad, pero no la antigüedad de licencia exigida."
+        },
+        {
+          "id": "b",
+          "text": "Cumple la antigüedad de licencia, pero no la edad exigida."
+        },
+        {
+          "id": "c",
+          "text": "No cumple ni la edad ni la antigüedad de licencia exigidas."
+        },
+        {
+          "id": "d",
+          "text": "Cumple la edad y la antigüedad de licencia exigidas."
+        }
+      ],
+      "answer": "c",
+      "why": "Para B-3 se debe ser mayor de 22 años y tener licencia clase B o C con al menos tres años de expedida.",
+      "src": "Tipos de Licencia de Conducir",
+      "d": 3,
+      "tags": ["licencia b-3", "requisitos"]
+    },
+    {
+      "id": "01-020",
+      "q": "Con licencia B-1, ¿en qué condiciones se puede conducir un triciclo o cuadriciclo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En carreteras no primarias, si su cilindraje no supera 250 cm³."
+        },
+        {
+          "id": "b",
+          "text": "En carreteras primarias, si su cilindraje no supera 550 cm³."
+        },
+        {
+          "id": "c",
+          "text": "En cualquier carretera, si su cilindraje no supera 550 cm³."
+        },
+        {
+          "id": "d",
+          "text": "En carreteras no primarias, si su cilindraje no supera 550 cm³."
+        }
+      ],
+      "answer": "d",
+      "why": "La B-1 autoriza «en carreteras no primarias» triciclos y cuadriciclos cuyo cilindraje no supere 550 centímetros cúbicos.",
+      "src": "Tipos de Licencia de Conducir",
+      "d": 3,
+      "tags": ["licencia b-1", "triciclo"]
+    },
+    {
+      "id": "01-021",
+      "q": "¿Qué clase de licencia corresponde a taxis, microbuses, busetas y autobuses de transporte público?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clase C."
+        },
+        {
+          "id": "b",
+          "text": "Clase D."
+        },
+        {
+          "id": "c",
+          "text": "Clase A."
+        },
+        {
+          "id": "d",
+          "text": "Clase E."
+        }
+      ],
+      "answer": "a",
+      "why": "Según el cuadro de otras clases: A motos, C transporte público, D tractores y equipo especial, E vehículos de varios ejes.",
+      "src": "Tipos de Licencia de Conducir",
+      "d": 1,
+      "tags": ["licencias", "transporte público"]
+    },
+    {
+      "id": "01-022",
+      "q": "En la licencia de conducir, ¿qué indica la restricción técnica para licencias C2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una condición física especial de la persona."
+        },
+        {
+          "id": "b",
+          "text": "Las horas del día en que puede conducir."
+        },
+        {
+          "id": "c",
+          "text": "La cantidad de personas que puede transportar."
+        },
+        {
+          "id": "d",
+          "text": "El peso máximo del vehículo autorizado."
+        }
+      ],
+      "answer": "c",
+      "why": "La restricción técnica indica, para licencias C2, la cantidad de personas que puede transportar; la condición especial es la restricción física.",
+      "src": "Descripción de la Licencia",
+      "d": 2,
+      "tags": ["licencia"]
+    },
+    {
+      "id": "01-023",
+      "q": "Si una licencia se expide por seis años, ¿cuál es el máximo de puntos que el conductor puede acumular en ese periodo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 puntos."
+        },
+        {
+          "id": "b",
+          "text": "6 puntos."
+        },
+        {
+          "id": "c",
+          "text": "8 puntos."
+        },
+        {
+          "id": "d",
+          "text": "10 puntos."
+        }
+      ],
+      "answer": "a",
+      "why": "Licencia de 6 años: máximo 12 puntos; de 4 años: 8 puntos; de 3 años: 6 puntos.",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 1,
+      "tags": ["puntos"]
+    },
+    {
+      "id": "01-024",
+      "q": "Un conductor con licencia expedida por tres años, sin puntos previos, comete una infracción de categoría A. Es su primera acumulación total. ¿Qué ocurre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo recibe una restricción para renovar, por superar 5 puntos sin suspensión."
+        },
+        {
+          "id": "b",
+          "text": "Alcanza el máximo de puntos y queda inhabilitado para conducir durante doce meses."
+        },
+        {
+          "id": "c",
+          "text": "Le quedan 2 puntos disponibles antes de llegar al máximo."
+        },
+        {
+          "id": "d",
+          "text": "Alcanza el máximo de puntos y queda inhabilitado para conducir durante veinticuatro meses."
+        }
+      ],
+      "answer": "b",
+      "why": "La categoría A suma 6 puntos, que es el máximo para una licencia de 3 años; la primera acumulación total implica no conducir durante doce meses.",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 3,
+      "tags": ["puntos", "suspensión"]
+    },
+    {
+      "id": "01-025",
+      "q": "¿Cuál combinación de puntos por categoría de infracción es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Categoría A: 12 puntos; categoría B: 6 puntos."
+        },
+        {
+          "id": "b",
+          "text": "Categoría A: 6 puntos; categoría B: 4 puntos."
+        },
+        {
+          "id": "c",
+          "text": "Categoría A: 4 puntos; categoría B: 6 puntos."
+        },
+        {
+          "id": "d",
+          "text": "Categoría A: 6 puntos; categoría B: 2 puntos."
+        }
+      ],
+      "answer": "b",
+      "why": "El manual asigna 12 puntos a quien se le aplique el Código Penal, 6 a infracciones categoría A y 4 a categoría B.",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 3,
+      "tags": ["puntos", "infracciones"]
+    },
+    {
+      "id": "01-026",
+      "q": "Mediante horas de trabajo comunitario o un curso de sensibilización y reeducación vial, ¿cuántos puntos se pueden descontar por cada infracción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La mitad de los puntos asignados."
+        },
+        {
+          "id": "b",
+          "text": "Dos puntos por cada curso aprobado."
+        },
+        {
+          "id": "c",
+          "text": "La totalidad de los puntos asignados."
+        },
+        {
+          "id": "d",
+          "text": "Un tercio de los puntos asignados."
+        }
+      ],
+      "answer": "a",
+      "why": "Ante una acumulación parcial, el conductor «podría descontar la mitad de los puntos asignados por cada infracción cometida».",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 2,
+      "tags": ["puntos", "trabajo comunitario"]
+    },
+    {
+      "id": "01-027",
+      "q": "Según el manual, ¿a partir de cuántos puntos acumulados, sin haber sido suspendido, se establece una restricción para renovar la licencia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 puntos o más."
+        },
+        {
+          "id": "b",
+          "text": "5 puntos o más."
+        },
+        {
+          "id": "c",
+          "text": "3 puntos o más."
+        },
+        {
+          "id": "d",
+          "text": "8 puntos o más."
+        }
+      ],
+      "answer": "b",
+      "why": "Quien acumule 5 puntos o más sin suspensión debe realizar trabajo comunal o un curso para renovar su licencia.",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 2,
+      "tags": ["puntos", "renovación"]
+    },
+    {
+      "id": "01-028",
+      "q": "Una persona con licencias A2 y B1 acumula la totalidad de los puntos por infracciones cometidas conduciendo un carro. Durante la suspensión, ¿qué puede conducir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carros, siempre que vaya acompañada por alguien con licencia vigente."
+        },
+        {
+          "id": "b",
+          "text": "Solo motocicletas, porque las infracciones se cometieron con la licencia B1."
+        },
+        {
+          "id": "c",
+          "text": "Bicimotos y cuadraciclos, pero no carros ni motocicletas."
+        },
+        {
+          "id": "d",
+          "text": "Ningún vehículo, porque se inhabilita a la persona y no solo a una licencia."
+        }
+      ],
+      "answer": "d",
+      "why": "No se suspende la licencia sino que se inhabilita al conductor: queda suspendido de manejar cualquier vehículo, como muestra el ejemplo de las licencias A2 y B1.",
+      "src": "Sistema de Puntos (Sistema de Evaluación Permanente de Conductores)",
+      "d": 3,
+      "tags": ["puntos", "suspensión"]
+    },
+    {
+      "id": "01-029",
+      "q": "¿Qué entidad otorga al propietario del vehículo el título de propiedad y las placas de matrícula?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El Registro Nacional."
+        },
+        {
+          "id": "b",
+          "text": "El Instituto Nacional de Seguros (INS)."
+        },
+        {
+          "id": "c",
+          "text": "La Dirección General de Educación Vial."
+        },
+        {
+          "id": "d",
+          "text": "El Consejo de Seguridad Vial (COSEVI)."
+        }
+      ],
+      "answer": "a",
+      "why": "La propiedad se comprueba con la inscripción en el Registro Nacional, que otorga el título de propiedad, las placas y el dispositivo de identificación.",
+      "src": "Documentos Necesarios para Circular",
+      "d": 1,
+      "tags": ["documentos", "registro nacional"]
+    },
+    {
+      "id": "01-030",
+      "q": "Según el manual, ¿con qué frecuencia y a quién se paga el marchamo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada seis meses, al Instituto Nacional de Seguros (INS)."
+        },
+        {
+          "id": "b",
+          "text": "Una vez al año, al Registro Nacional."
+        },
+        {
+          "id": "c",
+          "text": "Cada dos años, al Consejo de Seguridad Vial (COSEVI)."
+        },
+        {
+          "id": "d",
+          "text": "Una vez al año, al Instituto Nacional de Seguros (INS)."
+        }
+      ],
+      "answer": "d",
+      "why": "El marchamo es un pago obligatorio de un seguro para vehículos que «se cancela una vez al año al Instituto Nacional de Seguros (INS)».",
+      "src": "Documentos Necesarios para Circular",
+      "d": 2,
+      "tags": ["marchamo", "documentos"]
+    },
+    {
+      "id": "01-031",
+      "q": "¿Dónde debe ir la placa adhesiva (calcomanía de la placa) en un vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En el parabrisas delantero, en el extremo superior izquierdo."
+        },
+        {
+          "id": "b",
+          "text": "En el parabrisas delantero, en el extremo superior derecho."
+        },
+        {
+          "id": "c",
+          "text": "En el parabrisas delantero, en el extremo inferior derecho."
+        },
+        {
+          "id": "d",
+          "text": "En el vidrio trasero, en el extremo superior derecho."
+        }
+      ],
+      "answer": "b",
+      "why": "La placa adhesiva va «sobre el parabrisas delantero, en el extremo superior derecho».",
+      "src": "Tipos de Placas (Ubicación Correcta)",
+      "d": 2,
+      "tags": ["placas"]
+    },
+    {
+      "id": "01-032",
+      "q": "¿Qué indica una placa con fondo color verde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que el vehículo es de transporte público."
+        },
+        {
+          "id": "b",
+          "text": "Que el vehículo es recién importado."
+        },
+        {
+          "id": "c",
+          "text": "Que el vehículo utiliza energía eléctrica."
+        },
+        {
+          "id": "d",
+          "text": "Que el vehículo es de uso oficial."
+        }
+      ],
+      "answer": "c",
+      "why": "Las placas con fondo verde indican que el vehículo utiliza energía eléctrica.",
+      "src": "Tipos de Placas (Ubicación Correcta)",
+      "d": 1,
+      "tags": ["placas", "vehículo eléctrico"]
+    },
+    {
+      "id": "01-033",
+      "q": "¿Cuál de las siguientes prácticas cumple con las normas sobre las placas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Colocar la placa en posición horizontal, con su identificación hacia afuera y visible."
+        },
+        {
+          "id": "b",
+          "text": "Colocar sobre la placa una pantalla transparente para protegerla."
+        },
+        {
+          "id": "c",
+          "text": "Colocar la placa metálica en otro lugar del vehículo, siempre que quede visible."
+        },
+        {
+          "id": "d",
+          "text": "Instalar un dispositivo modular que permita cambiar la placa de posición."
+        }
+      ],
+      "answer": "a",
+      "why": "Las placas deben ir horizontales y visibles; está prohibido cualquier pantalla (aunque sea transparente), los dispositivos modulares y ponerlas fuera del lugar diseñado.",
+      "src": "Tipos de Distintivos (Identificadores)",
+      "d": 3,
+      "tags": ["placas"]
+    },
+    {
+      "id": "01-034",
+      "q": "Según el manual, ¿quiénes tienen los mismos derechos de circular por la vía?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los conductores con licencia vigente."
+        },
+        {
+          "id": "b",
+          "text": "Los vehículos de mayor tamaño."
+        },
+        {
+          "id": "c",
+          "text": "Principalmente los vehículos motorizados."
+        },
+        {
+          "id": "d",
+          "text": "Todos los usuarios que comparten el espacio vial."
+        }
+      ],
+      "answer": "d",
+      "why": "Todos los usuarios «comparten el mismo espacio vial y tienen los mismos derechos de circular»; la carretera no es solo para los carros.",
+      "src": "Conducir y la Convivencia con los Demás Usuarios de las Vías Públicas",
+      "d": 1,
+      "tags": ["convivencia"]
+    },
+    {
+      "id": "01-035",
+      "q": "¿Cuál de las siguientes es una obligación de la persona que conduce según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delegar en el taller mecánico la responsabilidad por el estado del vehículo."
+        },
+        {
+          "id": "b",
+          "text": "Responder solo por su propia seguridad, no por la de sus acompañantes."
+        },
+        {
+          "id": "c",
+          "text": "Asegurarse de que el vehículo esté en buenas condiciones mecánicas y con la documentación en regla."
+        },
+        {
+          "id": "d",
+          "text": "Seguir las reglas de tránsito cuando haya autoridades presentes."
+        }
+      ],
+      "answer": "c",
+      "why": "El conductor es responsable de que su vehículo esté en las mejores condiciones mecánicas y con la documentación en regla, y de la seguridad de sus acompañantes.",
+      "src": "Obligaciones de la Persona al Conducir",
+      "d": 1,
+      "tags": ["obligaciones", "conductor"]
+    },
+    {
+      "id": "01-036",
+      "q": "Según estudios citados en el manual, ¿qué es una forma eficaz de calmarse cuando se conduce con estrés?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar de carril para avanzar más rápido."
+        },
+        {
+          "id": "b",
+          "text": "Mostrar cortesía, como ceder el paso y respetar los espacios de los demás."
+        },
+        {
+          "id": "c",
+          "text": "Aumentar la velocidad cuando la vía queda libre."
+        },
+        {
+          "id": "d",
+          "text": "Tocar la bocina para expresar la molestia."
+        }
+      ],
+      "answer": "b",
+      "why": "Mostrar cortesía (ceder el paso, evitar maniobras peligrosas, no cambiar de carril bruscamente) es una forma eficaz de calmarse.",
+      "src": "Necesidad de Colaborar y la Cortesía con los Demás Usuarios",
+      "d": 1,
+      "tags": ["cortesía", "estrés"]
+    },
+    {
+      "id": "01-037",
+      "q": "Según el manual, ¿a partir de qué velocidad un impacto puede causar lesiones graves o permanentes a una persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Más de 40 km/h."
+        },
+        {
+          "id": "b",
+          "text": "Más de 25 km/h."
+        },
+        {
+          "id": "c",
+          "text": "Más de 10 km/h."
+        },
+        {
+          "id": "d",
+          "text": "Más de 60 km/h."
+        }
+      ],
+      "answer": "b",
+      "why": "«Si usted es impactado por un objeto que viaja a más de 25 km/h, puede sufrir lesiones graves o permanentes».",
+      "src": "Usuarios Vulnerables",
+      "d": 2,
+      "tags": ["peatones", "velocidad"]
+    },
+    {
+      "id": "01-038",
+      "q": "Un conductor tiene el semáforo en verde, pero una persona adulta mayor con andadera aún está cruzando. ¿Qué debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Darle prioridad y esperar a que termine de cruzar."
+        },
+        {
+          "id": "b",
+          "text": "Rodearla por detrás para no detener el tránsito."
+        },
+        {
+          "id": "c",
+          "text": "Tocar la bocina para que apresure el paso."
+        },
+        {
+          "id": "d",
+          "text": "Avanzar, porque el semáforo en verde le da prioridad."
+        }
+      ],
+      "answer": "a",
+      "why": "El manual indica que «incluso si el semáforo está en verde, se debe dar prioridad a los peatones adultos mayores».",
+      "src": "Usuarios Vulnerables",
+      "d": 2,
+      "tags": ["adultos mayores", "prioridad"]
+    },
+    {
+      "id": "01-039",
+      "q": "Fuera de la ciudad, en una vía sin condiciones adecuadas para peatones y ciclistas, ¿qué debe hacer quien conduce al pasar cerca de ellos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acelerar para pasar junto a ellos el menor tiempo posible."
+        },
+        {
+          "id": "b",
+          "text": "Pasar pegado a la línea de borde para no invadir el otro carril."
+        },
+        {
+          "id": "c",
+          "text": "Reducir la velocidad y mantener suficiente distancia."
+        },
+        {
+          "id": "d",
+          "text": "Mantener la velocidad y tocar la bocina para advertirles."
+        }
+      ],
+      "answer": "c",
+      "why": "En esas vías, «reducir la velocidad y mantener suficiente distancia al pasar cerca de ellos» puede salvar una vida.",
+      "src": "Interacción con Peatones, Ciclistas, Motociclistas y Otros Vehículos (Convivencia)",
+      "d": 2,
+      "tags": ["peatones", "ciclistas"]
+    },
+    {
+      "id": "01-040",
+      "q": "Según el cuadro de personas vulnerables, ¿qué distancia segura se debe mantener al rebasar a un ciclista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 m."
+        },
+        {
+          "id": "b",
+          "text": "3 m."
+        },
+        {
+          "id": "c",
+          "text": "0,5 m."
+        },
+        {
+          "id": "d",
+          "text": "1,5 m."
+        }
+      ],
+      "answer": "d",
+      "why": "La recomendación al manejar cerca de ciclistas es «mantener una distancia segura (1.5 m) al rebasar».",
+      "src": "Presencia de Semovientes, Animales Domésticos y Silvestres en la Vía",
+      "d": 2,
+      "tags": ["ciclistas", "adelantamiento"]
+    },
+    {
+      "id": "01-041",
+      "q": "Un vehículo de emergencia con luces amarillas o ámbar corresponde a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transporte de carga peligrosa."
+        },
+        {
+          "id": "b",
+          "text": "Atención de emergencias (Cruz Roja, Bomberos, CNE)."
+        },
+        {
+          "id": "c",
+          "text": "Servicios de salud (ambulancias)."
+        },
+        {
+          "id": "d",
+          "text": "Servicios policiales."
+        }
+      ],
+      "answer": "b",
+      "why": "Rojo identifica servicios de salud, amarillo/ámbar atención de emergencias y azul servicios policiales.",
+      "src": "Vehículos de Emergencias",
+      "d": 2,
+      "tags": ["emergencias", "luces"]
+    },
+    {
+      "id": "01-042",
+      "q": "Por una carretera de doble sentido, un vehículo de emergencia con luces y sirena se aproxima por el carril contrario. ¿Qué debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Orillarse hacia la izquierda para dejarle más espacio."
+        },
+        {
+          "id": "b",
+          "text": "Disminuir la velocidad y orillarse hacia la derecha."
+        },
+        {
+          "id": "c",
+          "text": "Mantener la velocidad, porque el vehículo de emergencia va por el otro carril."
+        },
+        {
+          "id": "d",
+          "text": "Detenerse de inmediato en el centro de su carril."
+        }
+      ],
+      "answer": "b",
+      "why": "Debe ceder el paso: «Disminuya la velocidad y oríllese hacia la derecha, incluso si el vehículo de emergencia circula en el carril contrario».",
+      "src": "Vehículos de Emergencias",
+      "d": 3,
+      "tags": ["emergencias", "ceder el paso"]
+    },
+    {
+      "id": "01-043",
+      "q": "Según el manual, con o sin señales, ¿qué vehículo tiene siempre prioridad de paso en un cruce con la carretera?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo de mayor tamaño."
+        },
+        {
+          "id": "b",
+          "text": "El vehículo que circula por la carretera primaria."
+        },
+        {
+          "id": "c",
+          "text": "El tren."
+        },
+        {
+          "id": "d",
+          "text": "El vehículo que llega primero al cruce."
+        }
+      ],
+      "answer": "c",
+      "why": "Los vehículos sobre rieles encabezan la lista de prioridad: «con o sin estas señales... el tren tiene prioridad de paso en cualquier momento».",
+      "src": "Vehículos de Emergencias",
+      "d": 2,
+      "tags": ["prioridad", "tren"]
+    },
+    {
+      "id": "01-044",
+      "q": "En una intersección sin señales de prioridad, dos vehículos llegan al mismo tiempo por vías distintas. ¿Quién debe ceder el paso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo más pequeño cede al más grande."
+        },
+        {
+          "id": "b",
+          "text": "El que llega por la derecha cede al que está a su izquierda."
+        },
+        {
+          "id": "c",
+          "text": "El que llega por la izquierda cede al que está a su derecha."
+        },
+        {
+          "id": "d",
+          "text": "El que va a girar cede siempre al que sigue recto."
+        }
+      ],
+      "answer": "c",
+      "why": "«En una intersección sin señales de prioridad, el conductor que llegue por la izquierda debe ceder el paso al vehículo a su derecha».",
+      "src": "Vehículos de Emergencias",
+      "d": 2,
+      "tags": ["prioridad", "intersección"]
+    },
+    {
+      "id": "01-045",
+      "q": "En Costa Rica, ¿qué ubicación del volante está permitida?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo al lado izquierdo."
+        },
+        {
+          "id": "b",
+          "text": "Solo al lado izquierdo o al centro."
+        },
+        {
+          "id": "c",
+          "text": "Cualquiera, si el vehículo tiene la IVE al día."
+        },
+        {
+          "id": "d",
+          "text": "Al lado izquierdo o al derecho."
+        }
+      ],
+      "answer": "b",
+      "why": "«Únicamente están permitidos los vehículos con el volante del lado izquierdo o al centro y nunca del lado derecho».",
+      "src": "Ubicación Reglamentaria del Conductor",
+      "d": 1,
+      "tags": ["volante"]
+    },
+    {
+      "id": "01-046",
+      "q": "Según el manual, la marcha en reversa se usa solo para maniobras específicas en espacios autorizados y que no requieran desplazamientos mayores a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "50 metros."
+        },
+        {
+          "id": "b",
+          "text": "100 metros."
+        },
+        {
+          "id": "c",
+          "text": "150 metros."
+        },
+        {
+          "id": "d",
+          "text": "20 metros."
+        }
+      ],
+      "answer": "a",
+      "why": "La reversa es únicamente para maniobras específicas «que no requieran desplazamientos mayores a 50 metros».",
+      "src": "Sentido de Circulación y Posición en la Calzada",
+      "d": 2,
+      "tags": ["reversa"]
+    },
+    {
+      "id": "01-047",
+      "q": "¿Cuál es la velocidad máxima permitida en un carril compartido (mixto o pacificado)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50 km/h."
+        },
+        {
+          "id": "b",
+          "text": "30 km/h."
+        },
+        {
+          "id": "c",
+          "text": "40 km/h."
+        },
+        {
+          "id": "d",
+          "text": "25 km/h."
+        }
+      ],
+      "answer": "b",
+      "why": "El carril compartido está diseñado para bajas velocidades por la presencia de ciclistas y peatones: «La velocidad máxima permitida es de 30 km/h».",
+      "src": "Tipo de Carriles y su Utilización",
+      "d": 1,
+      "tags": ["velocidad", "carril compartido"]
+    },
+    {
+      "id": "01-048",
+      "q": "Para girar a la derecha en una vía con carril exclusivo para buses, ¿qué debe hacer quien conduce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingresar a la zona mixta dentro de los 50 m permitidos, indicada con una línea amarilla continua."
+        },
+        {
+          "id": "b",
+          "text": "Ingresar a la zona mixta dentro de los 100 m permitidos, indicada con una flecha blanca de doble cabeza."
+        },
+        {
+          "id": "c",
+          "text": "Ingresar a la zona mixta dentro de los 50 m permitidos, indicada con una flecha blanca de doble cabeza."
+        },
+        {
+          "id": "d",
+          "text": "Ingresar al carril exclusivo en cualquier punto, siempre que no venga un bus."
+        }
+      ],
+      "answer": "c",
+      "why": "«Para girar a la derecha en un carril exclusivo, ingrese a la zona mixta dentro de los 50 metros permitidos, indicada con una flecha blanca de doble cabeza».",
+      "src": "Tipo de Carriles y su Utilización",
+      "d": 3,
+      "tags": ["carril exclusivo", "bus"]
+    },
+    {
+      "id": "01-049",
+      "q": "En una carretera con dos carriles en el mismo sentido, ¿cuál afirmación es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El carril derecho (externo) tiene una velocidad menor que el izquierdo (interno)."
+        },
+        {
+          "id": "b",
+          "text": "El carril izquierdo (interno) tiene una velocidad menor que el derecho (externo)."
+        },
+        {
+          "id": "c",
+          "text": "Ambos carriles tienen siempre la misma velocidad máxima."
+        },
+        {
+          "id": "d",
+          "text": "El carril derecho se usa para adelantar y el izquierdo para el tránsito lento."
+        }
+      ],
+      "answer": "a",
+      "why": "El carril derecho es de tránsito lento y tiene menor velocidad que el izquierdo, que se usa para adelantar (p. ej., 60 y 80 km/h en la General Cañas).",
+      "src": "Tipo de Carriles y su Utilización",
+      "d": 2,
+      "tags": ["carriles", "velocidad"]
+    },
+    {
+      "id": "01-050",
+      "q": "¿Cuál afirmación sobre el espaldón es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se prohíbe circular o adelantar por él, salvo en emergencias o con el visto bueno de una autoridad de tránsito."
+        },
+        {
+          "id": "b",
+          "text": "Los motociclistas pueden circular por él para evitar las presas."
+        },
+        {
+          "id": "c",
+          "text": "Se permite adelantar por él si el vehículo de adelante circula lento."
+        },
+        {
+          "id": "d",
+          "text": "Se puede circular por él en presas si se llevan encendidas las luces de emergencia."
+        }
+      ],
+      "answer": "a",
+      "why": "Se prohíbe circular o adelantar por el espaldón, «incluso para motociclistas», salvo emergencias o con el visto bueno de una autoridad.",
+      "src": "Tipo de Carriles y su Utilización",
+      "d": 3,
+      "tags": ["espaldón"]
+    },
+    {
+      "id": "01-051",
+      "q": "En una presa, el semáforo está en verde, pero si avanza su vehículo quedaría detenido dentro de la intersección. ¿Qué debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avanzar, porque el semáforo en verde le da derecho a ocupar la intersección."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar de carril para buscar un espacio libre más adelante."
+        },
+        {
+          "id": "c",
+          "text": "Avanzar y encender las luces de emergencia mientras esté detenido."
+        },
+        {
+          "id": "d",
+          "text": "Esperar hasta tener espacio para cruzar sin obstruir la intersección."
+        }
+      ],
+      "answer": "d",
+      "why": "El manual pide calcular con los tiempos del semáforo si se puede avanzar sin quedarse atascado y no obstruir intersecciones ni cruces peatonales.",
+      "src": "Circulación en Vías Congestionadas (Presas)",
+      "d": 2,
+      "tags": ["presas", "intersección"]
+    },
+    {
+      "id": "01-052",
+      "q": "¿Qué regla recomienda el manual para establecer la distancia segura con el vehículo de adelante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La regla de 1 segundo."
+        },
+        {
+          "id": "b",
+          "text": "La regla de los 5 segundos."
+        },
+        {
+          "id": "c",
+          "text": "La regla de los 2 segundos."
+        },
+        {
+          "id": "d",
+          "text": "La regla de los 3 segundos."
+        }
+      ],
+      "answer": "d",
+      "why": "«Para establecer la distancia segura, se debe tomar en cuenta siempre la regla de los 3 segundos».",
+      "src": "Distancia Segura entre Vehículos",
+      "d": 1,
+      "tags": ["distancia segura"]
+    },
+    {
+      "id": "01-053",
+      "q": "Un conductor toma un poste como referencia. Cuando el vehículo de adelante pasa el poste, empieza a contar y llega al poste al decir «1102». ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está demasiado cerca y debe aumentar la distancia."
+        },
+        {
+          "id": "b",
+          "text": "Está demasiado lejos y puede acortar la distancia."
+        },
+        {
+          "id": "c",
+          "text": "Solo debe corregir la distancia si está lloviendo."
+        },
+        {
+          "id": "d",
+          "text": "Mantiene una distancia de seguridad adecuada."
+        }
+      ],
+      "answer": "a",
+      "why": "Si llega al punto de referencia antes de completar los 3 segundos (1101, 1102, 1103), está demasiado cerca del vehículo de adelante.",
+      "src": "Distancia Segura entre Vehículos",
+      "d": 3,
+      "tags": ["distancia segura"]
+    },
+    {
+      "id": "01-054",
+      "q": "En una vía con velocidad máxima de 80 km/h empieza a llover. Según el manual, ¿a qué velocidad se debería reducir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A unos 40 km/h."
+        },
+        {
+          "id": "b",
+          "text": "A unos 60 km/h."
+        },
+        {
+          "id": "c",
+          "text": "A unos 50 km/h."
+        },
+        {
+          "id": "d",
+          "text": "A unos 70 km/h."
+        }
+      ],
+      "answer": "a",
+      "why": "Cuando llueve disminuye la capacidad de frenado, por lo que se debe «reducir la velocidad a la mitad de lo permitido».",
+      "src": "Distancia Segura entre Vehículos",
+      "d": 3,
+      "tags": ["lluvia", "velocidad"]
+    },
+    {
+      "id": "01-055",
+      "q": "Si la persona que conduce está fatigada o con somnolencia, ¿qué debe ocurrir con la distancia segura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Debe ser mayor, porque su capacidad de reacción está comprometida."
+        },
+        {
+          "id": "b",
+          "text": "Puede mantenerse igual si conduce a baja velocidad."
+        },
+        {
+          "id": "c",
+          "text": "Solo debe aumentarse si además está lloviendo."
+        },
+        {
+          "id": "d",
+          "text": "Puede reducirse, porque conducirá con más cuidado."
+        }
+      ],
+      "answer": "a",
+      "why": "La fatiga o somnolencia compromete la capacidad de reacción, «lo cual implica que la distancia segura deba ser mayor».",
+      "src": "El Estado Psicofísico del Conductor",
+      "d": 2,
+      "tags": ["fatiga", "distancia segura"]
+    },
+    {
+      "id": "01-056",
+      "q": "En una vía estrecha se aproxima un vehículo en sentido contrario. ¿Qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encender las luces altas para que el otro vehículo se detenga."
+        },
+        {
+          "id": "b",
+          "text": "Acelerar para cruzarse antes de que la vía se angoste más."
+        },
+        {
+          "id": "c",
+          "text": "Mantener la velocidad y circular sobre la línea central."
+        },
+        {
+          "id": "d",
+          "text": "Circular a baja velocidad y, si es necesario, detenerse a un lado para ceder el paso."
+        }
+      ],
+      "answer": "d",
+      "why": "En vías estrechas se debe circular a baja velocidad y mantener la distancia lateral segura, «incluso deteniéndose a un lado para ceder el paso si es necesario».",
+      "src": "El Estado del Vehículo",
+      "d": 2,
+      "tags": ["vías estrechas", "distancia lateral"]
+    },
+    {
+      "id": "01-057",
+      "q": "Para conducir de manera preventiva y perceptiva, ¿a qué distancia mínima hacia adelante se debe proyectar la vista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 metros."
+        },
+        {
+          "id": "b",
+          "text": "50 metros."
+        },
+        {
+          "id": "c",
+          "text": "100 metros."
+        },
+        {
+          "id": "d",
+          "text": "25 metros."
+        }
+      ],
+      "answer": "c",
+      "why": "Conducir de manera preventiva implica «proyectar la vista al menos 100 metros hacia adelante», abarcando todo el entorno.",
+      "src": "Atención y Percepción del Entorno y Riesgos Potenciales",
+      "d": 2,
+      "tags": ["atención", "conducción preventiva"]
+    },
+    {
+      "id": "01-058",
+      "q": "En trayectos largos, ¿cada cuánto se recomienda hacer pausas activas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada dos horas."
+        },
+        {
+          "id": "b",
+          "text": "Cada tres horas."
+        },
+        {
+          "id": "c",
+          "text": "Cada hora."
+        },
+        {
+          "id": "d",
+          "text": "Cada cuatro horas."
+        }
+      ],
+      "answer": "a",
+      "why": "«Se recomienda hacer pausas activas cada dos horas»: detenerse en un lugar seguro, caminar, estirarse, hidratarse y respirar.",
+      "src": "Preparación y Desarrollo de un Viaje",
+      "d": 1,
+      "tags": ["fatiga", "viaje largo"]
+    },
+    {
+      "id": "01-059",
+      "q": "Una persona toma un medicamento cuyo prospecto no recomienda conducir vehículos. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No debe conducir por ningún motivo."
+        },
+        {
+          "id": "b",
+          "text": "Puede conducir si el trayecto es corto."
+        },
+        {
+          "id": "c",
+          "text": "Puede conducir si ese día deja de tomar el medicamento."
+        },
+        {
+          "id": "d",
+          "text": "Puede conducir de día y acompañada por otra persona con licencia."
+        }
+      ],
+      "answer": "a",
+      "why": "Si el prospecto no recomienda conducir, «no lo haga por ningún motivo»; tampoco se debe conducir sin tomar el medicamento conforme a la recomendación médica.",
+      "src": "Preparación y Desarrollo de un Viaje",
+      "d": 3,
+      "tags": ["medicamentos", "estado del conductor"]
+    }
+  ]
+}

@@ -1,0 +1,869 @@
+{
+  "chapter": "06-normas-y-consecuencias",
+  "questions": [
+    {
+      "id": "06-001",
+      "q": "Según el manual, ¿qué dos leyes complementan a la Ley de Tránsito por Vías Públicas Terrestres y Seguridad Vial en el marco legal de la movilidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La Ley de Movilidad Peatonal y la Ley 7600"
+        },
+        {
+          "id": "b",
+          "text": "La Ley de Movilidad y Seguridad Ciclista y la Ley de Movilidad Peatonal"
+        },
+        {
+          "id": "c",
+          "text": "La Ley de Movilidad y Seguridad Ciclista y el Código Penal"
+        },
+        {
+          "id": "d",
+          "text": "La Ley de Movilidad Peatonal y la Ley de Transporte Público"
+        }
+      ],
+      "answer": "b",
+      "why": "El manual indica que la Ley de Tránsito, \"junto con otras normativas complementarias como la Ley de Movilidad y Seguridad Ciclista y la Ley de Movilidad Peatonal\", forma el marco legal.",
+      "src": "Introducción y Objetivos",
+      "d": 1,
+      "tags": ["leyes"]
+    },
+    {
+      "id": "06-002",
+      "q": "¿Por qué se crearon leyes complementarias a la Ley de Tránsito por Vías Públicas Terrestres y Seguridad Vial, según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque el sistema vial se ha ampliado y se ha vuelto más complejo"
+        },
+        {
+          "id": "b",
+          "text": "Porque la Ley de Tránsito fue derogada y debía sustituirse"
+        },
+        {
+          "id": "c",
+          "text": "Porque las multas de la Ley de Tránsito resultaban demasiado bajas"
+        },
+        {
+          "id": "d",
+          "text": "Porque la Ley de Tránsito no regulaba a los vehículos de carga"
+        }
+      ],
+      "answer": "a",
+      "why": "Hasta hace pocos años solo existía la Ley de Tránsito, pero \"dado que el sistema vial se ha ampliado y se ha vuelto más complejo, fueron creadas leyes complementarias\".",
+      "src": "Generalidades de las Leyes Vigentes en Materia de Movilidad y Seguridad Vial",
+      "d": 2,
+      "tags": ["leyes"]
+    },
+    {
+      "id": "06-003",
+      "q": "¿Cuál es la principal ley que establece todas las reglas del tránsito para vehículos, motocicletas, bicicletas y peatones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La Ley de Movilidad Peatonal"
+        },
+        {
+          "id": "b",
+          "text": "La Ley de Movilidad y Seguridad Ciclista"
+        },
+        {
+          "id": "c",
+          "text": "El Código Penal"
+        },
+        {
+          "id": "d",
+          "text": "La Ley de Tránsito por Vías Públicas Terrestres y Seguridad Vial"
+        }
+      ],
+      "answer": "d",
+      "why": "La Ley de Tránsito por Vías Públicas Terrestres y Seguridad Vial \"es la principal ley que establece todas las reglas del tránsito\" para vehículos, motocicletas, bicicletas y peatones.",
+      "src": "Normativa Vial",
+      "d": 1,
+      "tags": ["leyes"]
+    },
+    {
+      "id": "06-004",
+      "q": "¿Cómo considera a la bicicleta la Ley de Movilidad y Seguridad Ciclista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Como un equipo recreativo, no como un vehículo"
+        },
+        {
+          "id": "b",
+          "text": "Como un peatón cuando circula por la acera"
+        },
+        {
+          "id": "c",
+          "text": "Como un vehículo"
+        },
+        {
+          "id": "d",
+          "text": "Como un vehículo solo si tiene motor eléctrico"
+        }
+      ],
+      "answer": "c",
+      "why": "La Ley de Movilidad y Seguridad Ciclista \"establece que la bicicleta es considerada un vehículo\".",
+      "src": "Normativa Vial",
+      "d": 1,
+      "tags": ["ciclistas", "leyes"]
+    },
+    {
+      "id": "06-005",
+      "q": "¿Cuál afirmación sobre la Ley de Movilidad y Seguridad Ciclista es correcta, según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prohíbe en todos los casos que el ciclista circule por el centro del carril"
+        },
+        {
+          "id": "b",
+          "text": "Permite circular por el centro del carril en todas las circunstancias, incluso durante un rebase"
+        },
+        {
+          "id": "c",
+          "text": "Exige que el ciclista tome el extremo izquierdo para facilitar el rebase"
+        },
+        {
+          "id": "d",
+          "text": "Permite circular por el centro del carril por seguridad, pero exige tomar el extremo derecho para permitir un rebase seguro"
+        }
+      ],
+      "answer": "d",
+      "why": "La ley permite a los ciclistas \"circular por el centro del carril por seguridad\" y exige \"que tomen el extremo derecho para permitir un rebase seguro\" (artículo 108 de la ley de tránsito).",
+      "src": "Normativa Vial",
+      "d": 3,
+      "tags": ["ciclistas", "adelantamiento"]
+    },
+    {
+      "id": "06-006",
+      "q": "Según la Ley de Movilidad Peatonal, ¿quiénes deben reglamentar y financiar la construcción de aceras?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente el COSEVI"
+        },
+        {
+          "id": "b",
+          "text": "El MOPT, los Consejos y todas las municipalidades del país"
+        },
+        {
+          "id": "c",
+          "text": "Únicamente las municipalidades de los cantones urbanos"
+        },
+        {
+          "id": "d",
+          "text": "La Policía de Tránsito y la Fuerza Pública"
+        }
+      ],
+      "answer": "b",
+      "why": "\"La ley establece que el MOPT, los Consejos y todas las municipalidades del país deben reglamentar y financiar la construcción de aceras\".",
+      "src": "Normativa Vial",
+      "d": 1,
+      "tags": ["peatones", "aceras"]
+    },
+    {
+      "id": "06-007",
+      "q": "¿Qué establece la Ley de Movilidad Peatonal sobre las aceras, según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deben tener el ancho adecuado para el flujo de personas, incluidas las personas con discapacidad, y no se deben permitir obstáculos como quioscos o postes"
+        },
+        {
+          "id": "b",
+          "text": "Pueden tener quioscos o postes siempre que dejen un paso libre para una persona, incluidas las personas con discapacidad"
+        },
+        {
+          "id": "c",
+          "text": "Su ancho lo define cada propietario, siempre que no se instalen quioscos ni postes sobre ellas"
+        },
+        {
+          "id": "d",
+          "text": "Deben tener el ancho adecuado para el flujo de personas, y los postes se permiten si están señalizados"
+        }
+      ],
+      "answer": "a",
+      "why": "Las aceras \"deben tener el ancho adecuado para el flujo de personas, incluyendo aquellas con discapacidad según la Ley 7600\" y \"no se deben permitir obstáculos como quioscos o postes\".",
+      "src": "Normativa Vial",
+      "d": 2,
+      "tags": ["peatones", "aceras"]
+    },
+    {
+      "id": "06-008",
+      "q": "¿Quiénes pueden aplicar la ley de tránsito a las personas que conducen, según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente la Policía de Tránsito"
+        },
+        {
+          "id": "b",
+          "text": "La Policía de Tránsito y el OIJ"
+        },
+        {
+          "id": "c",
+          "text": "Los inspectores de Tránsito municipales y la Fiscalía"
+        },
+        {
+          "id": "d",
+          "text": "La Policía de Tránsito, los inspectores de Tránsito municipales y los policías con potestades de tránsito de Fuerza Pública"
+        }
+      ],
+      "answer": "d",
+      "why": "\"La ley de tránsito puede ser aplicada por la Policía de Tránsito, los inspectores de Tránsito municipales y los policías con potestades de tránsito de Fuerza Pública\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 1,
+      "tags": ["autoridades", "sanciones"]
+    },
+    {
+      "id": "06-009",
+      "q": "¿Cuál afirmación es correcta sobre a quién se aplica la ley de tránsito cuando se irrespetan las reglas de movilidad segura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente a quienes conducen automóviles y motocicletas"
+        },
+        {
+          "id": "b",
+          "text": "A quienes conducen vehículos automotores, pero no a quienes conducen bicicletas"
+        },
+        {
+          "id": "c",
+          "text": "A toda persona que conduce: automóvil, carga, transporte público, motocicletas e incluso bicicletas"
+        },
+        {
+          "id": "d",
+          "text": "Solo a quienes conducen vehículos de transporte público y de carga"
+        }
+      ],
+      "answer": "c",
+      "why": "La ley se aplica \"a toda persona que conduce: automóvil, vehículos de transporte de carga, de transporte público, motocicletas e incluso bicicletas\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["sanciones", "ciclistas"]
+    },
+    {
+      "id": "06-010",
+      "q": "¿Cuántos puntos acumulan en la licencia las multas de Categoría A y de Categoría B, respectivamente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 puntos y 4 puntos"
+        },
+        {
+          "id": "b",
+          "text": "4 puntos y 6 puntos"
+        },
+        {
+          "id": "c",
+          "text": "6 puntos y 3 puntos"
+        },
+        {
+          "id": "d",
+          "text": "8 puntos y 4 puntos"
+        }
+      ],
+      "answer": "a",
+      "why": "\"Categoría A: acumula 6 puntos. Categoría B: acumula 4 puntos.\"",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 1,
+      "tags": ["puntos", "multas"]
+    },
+    {
+      "id": "06-011",
+      "q": "Las multas se clasifican en cinco categorías. ¿Cuáles de ellas NO acumulan puntos en la licencia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo la Categoría E"
+        },
+        {
+          "id": "b",
+          "text": "Las Categorías D y E"
+        },
+        {
+          "id": "c",
+          "text": "Las Categorías B, C, D y E"
+        },
+        {
+          "id": "d",
+          "text": "Las Categorías C, D y E"
+        }
+      ],
+      "answer": "d",
+      "why": "Según el manual, las Categorías C, D y E \"No acumula puntos\"; solo A (6 puntos) y B (4 puntos) acumulan.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["puntos", "multas"]
+    },
+    {
+      "id": "06-012",
+      "q": "Para cualquier conductor, ¿qué concentración de alcohol en sangre corresponde a la Categoría A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Superior a 0,20 g y hasta 0,50 g por litro"
+        },
+        {
+          "id": "b",
+          "text": "Superior a 0,50 g y hasta 0,75 g por litro"
+        },
+        {
+          "id": "c",
+          "text": "Superior a 0,75 g por litro"
+        },
+        {
+          "id": "d",
+          "text": "Superior a 0,25 g y hasta 0,38 g por litro"
+        }
+      ],
+      "answer": "b",
+      "why": "Para cualquier conductor, la Categoría A comprende una \"concentración de alcohol en sangre superior a 0,50 g y hasta 0,75 g por litro\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["alcohol", "categoría a"]
+    },
+    {
+      "id": "06-013",
+      "q": "Para conductores profesionales o con licencia de menos de 3 años, ¿qué concentración de alcohol en aire espirado corresponde a la Categoría A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Superior a 0,10 mg y hasta 0,25 mg"
+        },
+        {
+          "id": "b",
+          "text": "Superior a 0,25 mg y hasta 0,38 mg"
+        },
+        {
+          "id": "c",
+          "text": "Superior a 0,20 mg y hasta 0,50 mg"
+        },
+        {
+          "id": "d",
+          "text": "Superior a 0,38 mg"
+        }
+      ],
+      "answer": "a",
+      "why": "Para conductores profesionales o con licencia de menos de 3 años: \"En aire espirado, superior a 0,10 mg hasta 0,25 mg\". El rango de 0,25 a 0,38 mg es el de cualquier conductor.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["alcohol", "novatos", "categoría a"]
+    },
+    {
+      "id": "06-014",
+      "q": "Una persona con licencia de menos de 3 años conduce con 0,30 g de alcohol por litro de sangre. Según el manual, ¿qué le corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ninguna sanción, porque el límite para todo conductor es 0,50 g"
+        },
+        {
+          "id": "b",
+          "text": "Una multa de Categoría A, que acumula 6 puntos"
+        },
+        {
+          "id": "c",
+          "text": "Una multa de Categoría B, que acumula 4 puntos"
+        },
+        {
+          "id": "d",
+          "text": "Una pena de prisión de 1 a 3 años"
+        }
+      ],
+      "answer": "b",
+      "why": "Para conductores con licencia de menos de 3 años, alcohol en sangre \"superior a 0,20 g y hasta 0,50 g\" es Categoría A (6 puntos). 0,30 g está en ese rango.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["alcohol", "novatos", "categoría a"]
+    },
+    {
+      "id": "06-015",
+      "q": "Una persona con licencia desde hace 10 años, que no es conductora profesional, conduce con 0,60 g de alcohol por litro de sangre. Según el manual, ¿qué le corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una pena de prisión de 1 a 3 años, por superar 0,50 g"
+        },
+        {
+          "id": "b",
+          "text": "Una multa de Categoría B, que acumula 4 puntos"
+        },
+        {
+          "id": "c",
+          "text": "Una multa de Categoría A, que acumula 6 puntos"
+        },
+        {
+          "id": "d",
+          "text": "Ninguna sanción, porque no supera 0,75 g"
+        }
+      ],
+      "answer": "c",
+      "why": "Para cualquier conductor, más de 0,50 g y hasta 0,75 g es Categoría A. El límite penal de 0,50 g aplica solo a novatos o profesionales; para cualquier conductor es 0,75 g.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["alcohol", "categoría a"]
+    },
+    {
+      "id": "06-016",
+      "q": "Una persona conductora profesional conduce con 0,60 g de alcohol por litro de sangre. Según el manual, ¿cuál es la situación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recibe una multa de Categoría A, como cualquier conductor entre 0,50 g y 0,75 g"
+        },
+        {
+          "id": "b",
+          "text": "Recibe una multa de Categoría B, que acumula 4 puntos"
+        },
+        {
+          "id": "c",
+          "text": "No recibe sanción, porque no supera 0,75 g"
+        },
+        {
+          "id": "d",
+          "text": "Supera el límite penal de 0,50 g para profesionales y puede recibir prisión de 1 a 3 años"
+        }
+      ],
+      "answer": "d",
+      "why": "El artículo 261 bis del Código Penal establece prisión de 1 a 3 años para quien conduzca con más de \"0,50 g / 0,25 mg en conductores novatos o profesionales\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["alcohol", "sanción penal", "profesionales"]
+    },
+    {
+      "id": "06-017",
+      "q": "Una persona circula a 145 km/h en una vía cuyo límite es 100 km/h. ¿Cómo clasifica el manual esta infracción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Categoría A (6 puntos), porque circula a más de 120 km/h; la Categoría B aplica solo si no hay una sanción mayor"
+        },
+        {
+          "id": "b",
+          "text": "Categoría B (4 puntos), porque supera en más de 40 km/h el límite máximo establecido"
+        },
+        {
+          "id": "c",
+          "text": "Sanción penal por conducción temeraria, porque supera los 140 km/h"
+        },
+        {
+          "id": "d",
+          "text": "Categoría A y Categoría B a la vez, con un total de 10 puntos"
+        }
+      ],
+      "answer": "a",
+      "why": "Circular a más de 120 km/h es Categoría A. La Categoría B (más de 40 km/h sobre el límite) aplica \"a menos que haya una sanción mayor\". La vía penal es a más de 150 km/h.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["velocidad", "categoría a"]
+    },
+    {
+      "id": "06-018",
+      "q": "Una persona circula a 95 km/h en un tramo con límite de 50 km/h. Según el manual, ¿qué categoría corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Categoría A (6 puntos), porque es exceso de velocidad"
+        },
+        {
+          "id": "b",
+          "text": "Categoría B (4 puntos), porque supera el límite en más de 40 km/h"
+        },
+        {
+          "id": "c",
+          "text": "Una categoría sin puntos, porque no supera el límite en 50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "Sanción penal por conducción temeraria"
+        }
+      ],
+      "answer": "b",
+      "why": "Supera el límite en 45 km/h: Categoría B es superar \"en más de 40 km/h el límite máximo\". No llega a los 120 km/h de la Categoría A ni a los 150 km/h de la vía penal.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["velocidad", "categoría b"]
+    },
+    {
+      "id": "06-019",
+      "q": "Según la tabla de sanciones penales, ¿a partir de qué velocidad conducir figura entre las acciones de conducción temeraria con medidas penales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A más de 120 km/h"
+        },
+        {
+          "id": "b",
+          "text": "A más de 140 km/h"
+        },
+        {
+          "id": "c",
+          "text": "A más de 150 km/h"
+        },
+        {
+          "id": "d",
+          "text": "A más de 180 km/h"
+        }
+      ],
+      "answer": "c",
+      "why": "Entre las acciones con sanciones penales está \"Conducir a más de 150 km/h\". Más de 120 km/h es Categoría A.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 1,
+      "tags": ["velocidad", "sanción penal"]
+    },
+    {
+      "id": "06-020",
+      "q": "¿Cuál de las siguientes conductas NO pertenece a la Categoría A (6 puntos)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Negarse a someterse a pruebas de alcoholimetría"
+        },
+        {
+          "id": "b",
+          "text": "Adelantar a otro vehículo sobre un puente"
+        },
+        {
+          "id": "c",
+          "text": "Producir ruido o emisiones contaminantes que excedan los límites de la ley"
+        },
+        {
+          "id": "d",
+          "text": "No respetar la señal de alto en una intersección"
+        }
+      ],
+      "answer": "d",
+      "why": "No respetar la señal de alto en intersecciones es Categoría B (4 puntos). Negarse a la alcoholimetría, adelantar en puentes y la contaminación son Categoría A.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["categoría a", "categoría b"]
+    },
+    {
+      "id": "06-021",
+      "q": "¿Cuál de las siguientes conductas se sanciona como Categoría B (4 puntos)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conducir con una licencia suspendida por infracciones a la ley"
+        },
+        {
+          "id": "b",
+          "text": "Invadir un carril separado por línea de barrera continua"
+        },
+        {
+          "id": "c",
+          "text": "Circular con placas pertenecientes a otro vehículo"
+        },
+        {
+          "id": "d",
+          "text": "Hacer un giro en U donde está prohibido y señalizado"
+        }
+      ],
+      "answer": "c",
+      "why": "Circular \"con placas pertenecientes a otro vehículo, o con placas alteradas o falsas\" es Categoría B. Las otras tres conductas son Categoría A.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["categoría b", "placas"]
+    },
+    {
+      "id": "06-022",
+      "q": "Una persona conductora permite que una niña de 10 años, que mide 1,35 m, viaje sin dispositivo de seguridad. Según el manual, ¿qué corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una multa de Categoría B, que acumula 4 puntos"
+        },
+        {
+          "id": "b",
+          "text": "Una multa de Categoría A, que acumula 6 puntos"
+        },
+        {
+          "id": "c",
+          "text": "Una multa de una categoría que no acumula puntos"
+        },
+        {
+          "id": "d",
+          "text": "Ninguna sanción, porque la niña mide más de 1,30 m"
+        }
+      ],
+      "answer": "a",
+      "why": "Es Categoría B que el conductor permita que \"menores de 12 años con estatura menor a 1,45 m no utilicen dispositivos de seguridad\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["niños", "dispositivos de seguridad", "categoría b"]
+    },
+    {
+      "id": "06-023",
+      "q": "¿Cuál lista corresponde exactamente a los lugares donde adelantar se sanciona como maniobra peligrosa de Categoría A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Curvas, intersecciones, cruces de ferrocarril, puentes, túneles y autopistas"
+        },
+        {
+          "id": "b",
+          "text": "Curvas, intersecciones, cruces de ferrocarril, puentes, túneles y pasos a desnivel"
+        },
+        {
+          "id": "c",
+          "text": "Curvas, intersecciones, cruces de ferrocarril, puentes, túneles y vías de doble sentido"
+        },
+        {
+          "id": "d",
+          "text": "Rectas, intersecciones, cruces de ferrocarril, puentes, túneles y pasos a desnivel"
+        }
+      ],
+      "answer": "b",
+      "why": "Categoría A incluye \"Adelantar en curvas, intersecciones, cruces de ferrocarril, puentes, túneles y pasos a desnivel\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["adelantamiento", "categoría a"]
+    },
+    {
+      "id": "06-024",
+      "q": "Según el manual, ¿cuándo se sanciona circular sin las luces reglamentarias encendidas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desde las siete de la noche hasta las cinco de la mañana"
+        },
+        {
+          "id": "b",
+          "text": "Solamente cuando llueve o hay neblina"
+        },
+        {
+          "id": "c",
+          "text": "Desde las seis de la tarde hasta las seis de la mañana, o cuando se dificulte la visibilidad"
+        },
+        {
+          "id": "d",
+          "text": "Desde las seis de la tarde hasta las seis de la mañana, solo en vías sin alumbrado público"
+        }
+      ],
+      "answer": "c",
+      "why": "Se sanciona circular sin las luces reglamentarias encendidas \"desde las seis de la tarde hasta las seis de la mañana, o en ocasiones en que se dificulte la visibilidad\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 1,
+      "tags": ["luces", "visibilidad"]
+    },
+    {
+      "id": "06-025",
+      "q": "Según el manual, usar el teléfono móvil u otro medio de comunicación mientras se conduce es una conducta sancionada, salvo cuando:",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo circula a menos de 30 km/h"
+        },
+        {
+          "id": "b",
+          "text": "La llamada dura menos de un minuto"
+        },
+        {
+          "id": "c",
+          "text": "Se trata solo de leer un mensaje breve"
+        },
+        {
+          "id": "d",
+          "text": "No se empleen las manos"
+        }
+      ],
+      "answer": "d",
+      "why": "Se sanciona la \"Utilización de teléfono móvil, así como de cualquier otro medio o sistema de comunicación mientras se conduce, salvo que no se empleen las manos\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["celular", "distracciones"]
+    },
+    {
+      "id": "06-026",
+      "q": "Una persona tiene luz verde, pero la intersección está congestionada y, si ingresa, obstruirá la libre circulación. Según el manual, ¿qué debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingresar, porque la luz verde le da derecho de vía en cualquier caso"
+        },
+        {
+          "id": "b",
+          "text": "No ingresar: hacerlo, aun con luz verde, si obstruye la libre circulación es una conducta sancionada"
+        },
+        {
+          "id": "c",
+          "text": "Ingresar después de usar la bocina para que los vehículos de adelante avancen"
+        },
+        {
+          "id": "d",
+          "text": "Ingresar y detenerse sobre la demarcación del paso peatonal hasta que avance la fila"
+        }
+      ],
+      "answer": "b",
+      "why": "Se sanciona \"Ingresar a una intersección, a pesar de disponer de luz verde o derecho de vía para ello, si el congestionamiento vehicular produce que dicha maniobra obstruya la libre circulación\". Usar la bocina para apresurar también se sanciona.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["intersecciones", "semáforos"]
+    },
+    {
+      "id": "06-027",
+      "q": "Una persona es detenida en flagrancia conduciendo a más de 150 km/h. Según la tabla de sanciones penales, ¿qué puede ocurrirle además de multas y puntos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ser arrestada y enviada a la celda del OIJ más cercana, donde puede permanecer hasta 96 horas"
+        },
+        {
+          "id": "b",
+          "text": "Recibir solo una boleta con 6 puntos, sin arresto ni proceso judicial"
+        },
+        {
+          "id": "c",
+          "text": "Ser arrestada en la delegación de tránsito por un máximo de 24 horas"
+        },
+        {
+          "id": "d",
+          "text": "Quedar detenida hasta 72 horas en una celda de la Fuerza Pública"
+        }
+      ],
+      "answer": "a",
+      "why": "\"Además de multas y puntos, los infractores serán arrestados\", enviados \"a la celda del OIJ más cercana\" y pueden permanecer allí \"hasta 96 horas\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["sanción penal", "velocidad"]
+    },
+    {
+      "id": "06-028",
+      "q": "Según el artículo 261 bis del Código Penal citado en el manual, ¿qué pena de prisión corresponde a quien conduce con una concentración de alcohol superior a los límites penales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De 6 meses a 1 año"
+        },
+        {
+          "id": "b",
+          "text": "De 3 a 5 años"
+        },
+        {
+          "id": "c",
+          "text": "De 1 a 3 años"
+        },
+        {
+          "id": "d",
+          "text": "De 2 a 4 años"
+        }
+      ],
+      "answer": "c",
+      "why": "El Código Penal (artículo 261 bis) establece \"Pena de prisión de 1 a 3 años\", con igual pena para quien conduzca bajo la influencia de drogas tóxicas.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 1,
+      "tags": ["sanción penal", "alcohol"]
+    },
+    {
+      "id": "06-029",
+      "q": "Según el manual, ¿cómo puede una persona reducir los puntos acumulados en su licencia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pagando la multa a tiempo, lo que elimina todos los puntos de la infracción"
+        },
+        {
+          "id": "b",
+          "text": "Llevando un curso de educación vial, que elimina todos los puntos acumulados"
+        },
+        {
+          "id": "c",
+          "text": "Realizando trabajo comunitario, que descuenta una cuarta parte de los puntos"
+        },
+        {
+          "id": "d",
+          "text": "Realizando trabajo comunitario o un curso de educación vial, que descuenta la mitad de los puntos por cada infracción"
+        }
+      ],
+      "answer": "d",
+      "why": "Se pueden reducir puntos \"al realizar trabajo comunitario o al tomar un curso de educación vial\", lo que permite \"descontar la mitad de los puntos por cada infracción\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["puntos", "educación vial"]
+    },
+    {
+      "id": "06-030",
+      "q": "Una persona tiene una sola infracción de Categoría A y completa un curso de educación vial. ¿Cuántos puntos puede descontar por esa infracción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 puntos"
+        },
+        {
+          "id": "b",
+          "text": "3 puntos"
+        },
+        {
+          "id": "c",
+          "text": "2 puntos"
+        },
+        {
+          "id": "d",
+          "text": "4 puntos"
+        }
+      ],
+      "answer": "b",
+      "why": "La Categoría A acumula 6 puntos y el curso permite \"descontar la mitad de los puntos por cada infracción\": 6 ÷ 2 = 3.",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["puntos", "categoría a"]
+    },
+    {
+      "id": "06-031",
+      "q": "Una persona acumula por primera vez todos los puntos permitidos y demuestra que necesita conducir para su trabajo. ¿Por cuánto tiempo no podrá conducir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un año"
+        },
+        {
+          "id": "b",
+          "text": "Tres meses"
+        },
+        {
+          "id": "c",
+          "text": "Seis meses"
+        },
+        {
+          "id": "d",
+          "text": "Dos años"
+        }
+      ],
+      "answer": "c",
+      "why": "Al acumular todos los puntos pierde todas sus licencias durante un año, pero \"si puede demostrar que necesita conducir para su trabajo, este tiempo se puede reducir a seis meses\".",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 2,
+      "tags": ["puntos", "licencia"]
+    },
+    {
+      "id": "06-032",
+      "q": "Una persona que ya perdió sus licencias por acumular todos los puntos vuelve a acumularlos más adelante. Según el manual, ¿qué ocurre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No podrá conducir durante dos años desde que se confirme la sanción, y esto se repite si reincide"
+        },
+        {
+          "id": "b",
+          "text": "No podrá conducir durante un año, reducible a seis meses si lo necesita para trabajar"
+        },
+        {
+          "id": "c",
+          "text": "No podrá conducir durante dos años contados desde la fecha de la última infracción"
+        },
+        {
+          "id": "d",
+          "text": "Pierde de forma permanente todas sus licencias de conducir"
+        }
+      ],
+      "answer": "a",
+      "why": "\"Si vuelve a acumular todos los puntos en el futuro, no podrá conducir durante dos años desde que se confirme la sanción, y esta situación se repetirá si reincide nuevamente.\"",
+      "src": "Tipo de Sanciones y Multas",
+      "d": 3,
+      "tags": ["puntos", "licencia", "reincidencia"]
+    }
+  ]
+}

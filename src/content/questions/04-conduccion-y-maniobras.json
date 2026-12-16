@@ -1,0 +1,1787 @@
+{
+  "chapter": "04-conduccion-y-maniobras",
+  "questions": [
+    {
+      "id": "04-001",
+      "q": "¿Qué distancia mínima recomienda el manual entre el pecho de la persona que conduce y el volante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 cm"
+        },
+        {
+          "id": "b",
+          "text": "30 cm"
+        },
+        {
+          "id": "c",
+          "text": "20 cm"
+        },
+        {
+          "id": "d",
+          "text": "40 cm"
+        }
+      ],
+      "answer": "c",
+      "why": "El manual indica verificar que haya al menos 20 cm entre el pecho y el volante, el desplazamiento promedio del cinturón y de la bolsa de aire en un choque.",
+      "src": "Maniobras al conducir",
+      "d": 1,
+      "tags": ["asiento", "airbag"]
+    },
+    {
+      "id": "04-002",
+      "q": "¿Cuál de las siguientes formas de usar el cinturón de seguridad de tres puntos NO es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pasar la banda diagonal por debajo del brazo"
+        },
+        {
+          "id": "b",
+          "text": "Pasar el cinturón por la clavícula, el centro del pecho y la pelvis"
+        },
+        {
+          "id": "c",
+          "text": "En una embarazada, colocar la banda horizontal sobre la pelvis y la diagonal entre los senos"
+        },
+        {
+          "id": "d",
+          "text": "Verificar que todas las personas ocupantes lo lleven bien abrochado"
+        }
+      ],
+      "answer": "a",
+      "why": "El manual señala como uso incorrecto colocar el cinturón debajo del brazo o usar solo la banda diagonal, porque compromete su efectividad.",
+      "src": "Maniobras al conducir",
+      "d": 3,
+      "tags": ["cinturón"]
+    },
+    {
+      "id": "04-003",
+      "q": "¿En qué posición deben sujetarse las manos en el volante según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nueve horas con quince minutos (9:15)"
+        },
+        {
+          "id": "b",
+          "text": "Diez horas con diez minutos (10:10)"
+        },
+        {
+          "id": "c",
+          "text": "Ocho horas con veinte minutos (8:20)"
+        },
+        {
+          "id": "d",
+          "text": "Doce en punto, con una sola mano"
+        }
+      ],
+      "answer": "b",
+      "why": "El manual indica mantener ambas manos en el volante en la posición 'diez horas con diez minutos' (10:10).",
+      "src": "Maniobras al conducir",
+      "d": 1,
+      "tags": ["volante"]
+    },
+    {
+      "id": "04-004",
+      "q": "En un vehículo manual, ¿cómo indica el manual que se verifique que la palanca está en neutro antes de arrancar el motor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moviendo la palanca de cambios de lado a lado"
+        },
+        {
+          "id": "b",
+          "text": "Pisando el acelerador a fondo durante un segundo"
+        },
+        {
+          "id": "c",
+          "text": "Colocando primera y soltando el embrague lentamente"
+        },
+        {
+          "id": "d",
+          "text": "Encendiendo las luces de emergencia antes de girar la llave"
+        }
+      ],
+      "answer": "a",
+      "why": "El manual dice: 'En los vehículos manuales, verifique moviendo la palanca de cambios de lado a lado'.",
+      "src": "Maniobras al conducir",
+      "d": 2,
+      "tags": ["arranque", "neutro"]
+    },
+    {
+      "id": "04-005",
+      "q": "Para salir en una pendiente hacia abajo, ¿qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Poner neutro y soltar el freno de mano para que el vehículo ruede solo"
+        },
+        {
+          "id": "b",
+          "text": "Poner reversa y soltar de golpe el freno de mano"
+        },
+        {
+          "id": "c",
+          "text": "Poner primera, mantener presionado el freno y soltar lentamente el freno de mano"
+        },
+        {
+          "id": "d",
+          "text": "Soltar el freno de mano antes de encender el motor"
+        }
+      ],
+      "answer": "c",
+      "why": "En pendiente hacia abajo: asegurarse de que el carro esté en primera, mantener el pedal del freno presionado y soltar el freno de mano lentamente para evitar un descenso brusco.",
+      "src": "Maniobras al conducir",
+      "d": 2,
+      "tags": ["pendiente", "arranque"]
+    },
+    {
+      "id": "04-006",
+      "q": "Al adelantar a una motocicleta o bicicleta, ¿qué distancia lateral mínima se debe dejar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,50 metros"
+        },
+        {
+          "id": "b",
+          "text": "0,50 metros"
+        },
+        {
+          "id": "c",
+          "text": "1,00 metro"
+        },
+        {
+          "id": "d",
+          "text": "2,50 metros"
+        }
+      ],
+      "answer": "a",
+      "why": "El manual indica mantener una distancia mínima de 1.50 metros entre el vehículo y la motocicleta o bicicleta.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 1,
+      "tags": ["adelantamiento", "ciclistas"]
+    },
+    {
+      "id": "04-007",
+      "q": "Además de la multa, ¿cuántos puntos acumula quien adelanta en un caso prohibido por la ley?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 puntos"
+        },
+        {
+          "id": "b",
+          "text": "2 puntos"
+        },
+        {
+          "id": "c",
+          "text": "4 puntos"
+        },
+        {
+          "id": "d",
+          "text": "8 puntos"
+        }
+      ],
+      "answer": "a",
+      "why": "No respetar las prohibiciones de adelantamiento implica ser multado y acumular 6 puntos.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 1,
+      "tags": ["adelantamiento", "puntos"]
+    },
+    {
+      "id": "04-008",
+      "q": "En una recta con línea discontinua, el vehículo de adelante circula exactamente a la velocidad máxima permitida. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se le puede adelantar si la maniobra se hace rápido"
+        },
+        {
+          "id": "b",
+          "text": "Se le puede adelantar superando el límite solo durante la maniobra"
+        },
+        {
+          "id": "c",
+          "text": "No se le puede adelantar, porque ya circula a la velocidad máxima"
+        },
+        {
+          "id": "d",
+          "text": "Se le puede adelantar si antes se toca la bocina"
+        }
+      ],
+      "answer": "c",
+      "why": "Se prohíbe adelantar a otro u otros vehículos que circulen a la velocidad máxima permitida.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 2,
+      "tags": ["adelantamiento", "velocidad"]
+    },
+    {
+      "id": "04-009",
+      "q": "¿En cuál de estas situaciones NO prohíbe el manual adelantar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dentro de una rotonda"
+        },
+        {
+          "id": "b",
+          "text": "A un vehículo detenido frente a una zona de paso para peatones"
+        },
+        {
+          "id": "c",
+          "text": "En una recta con línea blanca discontinua y buena visibilidad"
+        },
+        {
+          "id": "d",
+          "text": "Frente a un centro de salud"
+        }
+      ],
+      "answer": "c",
+      "why": "Entre los casos prohibidos están adelantar dentro de una rotonda, a un vehículo detenido frente a un paso peatonal y frente a centros de salud; la línea continua (no la discontinua) lo prohíbe.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 3,
+      "tags": ["adelantamiento", "prohibiciones"]
+    },
+    {
+      "id": "04-010",
+      "q": "Un vehículo que viene en sentido contrario está adelantando e invade su carril. ¿Qué debe hacer la persona que conduce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener velocidad y carril, porque tiene el derecho de vía"
+        },
+        {
+          "id": "b",
+          "text": "Acelerar para cruzarse con él cuanto antes"
+        },
+        {
+          "id": "c",
+          "text": "Encender las luces altas fijas sin reducir la velocidad"
+        },
+        {
+          "id": "d",
+          "text": "Disminuir la velocidad, hacer cambio de luces y orillarse hacia el espaldón"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual indica disminuir la velocidad, hacer cambio de luces, orillarse hacia el espaldón y, si es necesario, detenerse para que el otro termine de adelantar.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 2,
+      "tags": ["adelantamiento", "colisión frontal"]
+    },
+    {
+      "id": "04-011",
+      "q": "Para esquivar un árbol caído, un conductor debe invadir el carril contrario. ¿Cómo trata el manual esta maniobra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es un adelantamiento prohibido que acumula 6 puntos"
+        },
+        {
+          "id": "b",
+          "text": "No es un adelantamiento, pero debe seguir las mismas reglas: direccional, retrovisores y carril contrario libre"
+        },
+        {
+          "id": "c",
+          "text": "No es un adelantamiento, así que no requiere direccional"
+        },
+        {
+          "id": "d",
+          "text": "Es un adelantamiento permitido solo con luces altas"
+        }
+      ],
+      "answer": "b",
+      "why": "Esquivar obstáculos no se considera adelantamiento, 'debe seguir las mismas reglas': direccional, retrovisores y verificar que el carril contrario esté libre.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 2,
+      "tags": ["obstáculos", "adelantamiento"]
+    },
+    {
+      "id": "04-012",
+      "q": "De noche y con lluvia, en una recta donde la demarcación permite adelantar, un conductor quiere rebasar a dos autobuses que van en fila. ¿Qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adelantar a ambos de una vez para pasar menos tiempo en el carril contrario"
+        },
+        {
+          "id": "b",
+          "text": "No adelantar: se evita hacerlo de noche o con lluvia y a más de un vehículo a la vez"
+        },
+        {
+          "id": "c",
+          "text": "Adelantar si mantiene las luces altas durante toda la maniobra"
+        },
+        {
+          "id": "d",
+          "text": "Adelantar, porque la demarcación lo permite sin importar la hora ni el clima"
+        }
+      ],
+      "answer": "b",
+      "why": "El manual pide evitar adelantar de noche, con neblina o lluvia 'aunque la carretera lo permita' y no adelantar a más de un vehículo a la vez, sobre todo camiones o autobuses en fila.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 3,
+      "tags": ["adelantamiento", "noche", "lluvia"]
+    },
+    {
+      "id": "04-013",
+      "q": "¿Cuál de estas afirmaciones sobre el adelantamiento es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está prohibido adelantar por el espaldón y por el costado derecho"
+        },
+        {
+          "id": "b",
+          "text": "Se puede adelantar por la derecha si el vehículo de adelante va lento"
+        },
+        {
+          "id": "c",
+          "text": "En un puente se puede adelantar si no hay una señal que lo prohíba"
+        },
+        {
+          "id": "d",
+          "text": "En una curva se puede adelantar si la línea central es discontinua"
+        }
+      ],
+      "answer": "a",
+      "why": "Está prohibido adelantar en curvas, puentes, túneles, 'por el espaldón y por el costado derecho'; en puentes y túneles lo está 'sin importar las circunstancias', incluso sin señales.",
+      "src": "Maniobra de Adelantamiento",
+      "d": 3,
+      "tags": ["adelantamiento", "prohibiciones"]
+    },
+    {
+      "id": "04-014",
+      "q": "Según la Ley de Tránsito citada en el manual, ¿cuál es la distancia máxima permitida para circular en marcha atrás?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 metros"
+        },
+        {
+          "id": "b",
+          "text": "50 metros"
+        },
+        {
+          "id": "c",
+          "text": "30 metros"
+        },
+        {
+          "id": "d",
+          "text": "100 metros"
+        }
+      ],
+      "answer": "b",
+      "why": "La marcha atrás solo está permitida en tramos cortos, no mayores a 50 metros.",
+      "src": "Cambio de Sentido de Circulación y Marcha Atrás (Reversa)",
+      "d": 1,
+      "tags": ["reversa"]
+    },
+    {
+      "id": "04-015",
+      "q": "Para llegar a un espacio donde estacionará, un conductor retrocede 70 m por una calle de barrio a 15 km/h, en línea recta y con las luces de emergencia encendidas. ¿Qué regla incumple?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La distancia: la marcha atrás solo se permite en tramos no mayores a 50 m"
+        },
+        {
+          "id": "b",
+          "text": "La velocidad: en reversa no se debe superar los 10 km/h"
+        },
+        {
+          "id": "c",
+          "text": "Las luces: en reversa no se usan las luces de emergencia"
+        },
+        {
+          "id": "d",
+          "text": "El lugar: la reversa solo se permite dentro de parqueos"
+        }
+      ],
+      "answer": "a",
+      "why": "La reversa debe hacerse a no más de 20 km/h, en línea recta y con luces de emergencia, pero solo en tramos no mayores a 50 m; 70 m excede el límite.",
+      "src": "Cambio de Sentido de Circulación y Marcha Atrás (Reversa)",
+      "d": 3,
+      "tags": ["reversa", "distancias"]
+    },
+    {
+      "id": "04-016",
+      "q": "¿Qué sanción corresponde, según el manual, a infringir la regla de la marcha atrás?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multa categoría A"
+        },
+        {
+          "id": "b",
+          "text": "Multa categoría B"
+        },
+        {
+          "id": "c",
+          "text": "Multa categoría C"
+        },
+        {
+          "id": "d",
+          "text": "Multa categoría D"
+        }
+      ],
+      "answer": "d",
+      "why": "La infracción a la regla de marcha atrás conlleva una multa categoría D.",
+      "src": "Cambio de Sentido de Circulación y Marcha Atrás (Reversa)",
+      "d": 1,
+      "tags": ["reversa", "multas"]
+    },
+    {
+      "id": "04-017",
+      "q": "¿En cuál de estas situaciones admite el manual la maniobra de marcha atrás?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para estacionar, en un tramo corto"
+        },
+        {
+          "id": "b",
+          "text": "Para regresar a una salida que se pasó en una autopista"
+        },
+        {
+          "id": "c",
+          "text": "Dentro de un túnel con poco tránsito"
+        },
+        {
+          "id": "d",
+          "text": "En una curva, si se hace despacio"
+        }
+      ],
+      "answer": "a",
+      "why": "La reversa debe hacerse solo en situaciones específicas como estacionar o por fuerza mayor, en tramos cortos; nunca en autopistas, carreteras de velocidad, curvas, túneles o vías de alto tránsito.",
+      "src": "Cambio de Sentido de Circulación y Marcha Atrás (Reversa)",
+      "d": 2,
+      "tags": ["reversa"]
+    },
+    {
+      "id": "04-018",
+      "q": "¿Qué indica el manual sobre la velocidad y la trayectoria al circular en marcha atrás?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No más de 30 km/h y siempre en línea recta"
+        },
+        {
+          "id": "b",
+          "text": "No más de 20 km/h, en zigzag para ver mejor"
+        },
+        {
+          "id": "c",
+          "text": "No más de 10 km/h, aunque sea en curva"
+        },
+        {
+          "id": "d",
+          "text": "No más de 20 km/h y siempre en línea recta"
+        }
+      ],
+      "answer": "d",
+      "why": "Los pasos de la reversa indican mantener una velocidad baja, 'no más de 20 km/h', y evitar curvas o zigzag: 'siempre en línea recta'.",
+      "src": "Cambio de Sentido de Circulación y Marcha Atrás (Reversa)",
+      "d": 2,
+      "tags": ["reversa", "velocidad"]
+    },
+    {
+      "id": "04-019",
+      "q": "En una detención de emergencia con un vehículo que tiene ABS, ¿qué se debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Presionar el freno a fondo y soltar el acelerador"
+        },
+        {
+          "id": "b",
+          "text": "Frenar hasta el límite del obstáculo, soltar el freno, esquivar y volver a frenar"
+        },
+        {
+          "id": "c",
+          "text": "Bombear el freno suavemente varias veces"
+        },
+        {
+          "id": "d",
+          "text": "Usar únicamente el freno de mano"
+        }
+      ],
+      "answer": "a",
+      "why": "Con ABS: 'presione el freno a fondo y suelte el acelerador'. Frenar, soltar, esquivar y volver a frenar es la técnica sin ABS.",
+      "src": "Frenado Seguro",
+      "d": 2,
+      "tags": ["frenado", "abs"]
+    },
+    {
+      "id": "04-020",
+      "q": "En una detención de emergencia con un vehículo que NO tiene ABS, ¿qué técnica indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frenar hasta el límite del obstáculo, soltar el freno, esquivar y volver a pisar el freno"
+        },
+        {
+          "id": "b",
+          "text": "Presionar el freno a fondo sin soltarlo y soltar el acelerador"
+        },
+        {
+          "id": "c",
+          "text": "Poner neutro y frenar solo con el freno de mano"
+        },
+        {
+          "id": "d",
+          "text": "Acelerar para esquivar y frenar después del obstáculo"
+        }
+      ],
+      "answer": "a",
+      "why": "Sin ABS: 'frene hasta el límite del obstáculo, suelte el freno, esquive y vuelva a pisar el freno'. Pisar a fondo sin soltar es la técnica con ABS.",
+      "src": "Frenado Seguro",
+      "d": 3,
+      "tags": ["frenado", "abs"]
+    },
+    {
+      "id": "04-021",
+      "q": "Un conductor de vehículo manual subió una carretera de montaña en tercera marcha. Para el descenso prolongado, ¿en qué marcha recomienda el manual bajar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En tercera, la misma que usó al subir"
+        },
+        {
+          "id": "b",
+          "text": "En cuarta, para no forzar el motor"
+        },
+        {
+          "id": "c",
+          "text": "En neutro, frenando de forma continua"
+        },
+        {
+          "id": "d",
+          "text": "En segunda"
+        }
+      ],
+      "answer": "d",
+      "why": "En descensos prolongados se usa una marcha inferior a la del ascenso: 'baje en segunda si subió en tercera'.",
+      "src": "Frenado Seguro",
+      "d": 3,
+      "tags": ["frenado", "pendiente", "marchas"]
+    },
+    {
+      "id": "04-022",
+      "q": "Si entra a una curva pronunciada a mayor velocidad de la debida, ¿qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evitar frenar a fondo para no perder el control ni derrapar"
+        },
+        {
+          "id": "b",
+          "text": "Frenar a fondo de inmediato dentro de la curva"
+        },
+        {
+          "id": "c",
+          "text": "Acelerar para salir de la curva lo antes posible"
+        },
+        {
+          "id": "d",
+          "text": "Poner neutro y dejar que el vehículo ruede"
+        }
+      ],
+      "answer": "a",
+      "why": "En curvas, si se ingresa a mayor velocidad, 'evite frenar a fondo, especialmente en curvas pronunciadas, para no perder el control y evitar un derrape'.",
+      "src": "Frenado Seguro",
+      "d": 2,
+      "tags": ["frenado", "curvas"]
+    },
+    {
+      "id": "04-023",
+      "q": "¿Cuál de estas acciones NO forma parte de la técnica de frenado en carretera mojada o con lluvia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conducir a una velocidad menor a la señalada"
+        },
+        {
+          "id": "b",
+          "text": "Frenar de forma anticipada aplicando poca presión"
+        },
+        {
+          "id": "c",
+          "text": "Mantener con el vehículo de adelante la misma distancia que en seco"
+        },
+        {
+          "id": "d",
+          "text": "Al ingresar a una curva, reducir a una velocidad menor incluso que la señalizada"
+        }
+      ],
+      "answer": "c",
+      "why": "Con lluvia el manual pide velocidad menor a la señalada, frenado anticipado, menos velocidad en curvas y 'una distancia mayor con los vehículos de adelante'.",
+      "src": "Frenado Seguro",
+      "d": 3,
+      "tags": ["frenado", "lluvia"]
+    },
+    {
+      "id": "04-024",
+      "q": "En una intersección sin semáforo, sin señales ni demarcación, ¿quién tiene el paso según la ley de tránsito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo que viene por la derecha"
+        },
+        {
+          "id": "b",
+          "text": "El vehículo que viene por la izquierda"
+        },
+        {
+          "id": "c",
+          "text": "El vehículo de mayor tamaño"
+        },
+        {
+          "id": "d",
+          "text": "El vehículo que vaya más rápido"
+        }
+      ],
+      "answer": "a",
+      "why": "Sin señales que indiquen la prioridad, 'el vehículo a la derecha tiene el paso'.",
+      "src": "Intersecciones",
+      "d": 1,
+      "tags": ["intersecciones", "prioridad"]
+    },
+    {
+      "id": "04-025",
+      "q": "¿Cuál es la diferencia entre la señal de alto y la de ceda según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El ceda obliga a detenerse por completo; en el alto se reduce la velocidad y se pasa si la vía está libre"
+        },
+        {
+          "id": "b",
+          "text": "Ambas obligan a detenerse por completo antes de la línea de parada"
+        },
+        {
+          "id": "c",
+          "text": "El alto solo rige de noche y el ceda solo de día"
+        },
+        {
+          "id": "d",
+          "text": "El alto obliga a detenerse por completo; en el ceda se reduce la velocidad al mínimo y se pasa si la vía está libre"
+        }
+      ],
+      "answer": "d",
+      "why": "La señal de alto obliga a detenerse completamente; en el ceda 'no necesita detenerse completamente, pero debe reducir la velocidad al mínimo'.",
+      "src": "Intersecciones",
+      "d": 2,
+      "tags": ["señales", "intersecciones"]
+    },
+    {
+      "id": "04-026",
+      "q": "Faltan 30 m para la intersección donde un conductor girará a la izquierda y aún no ha activado el direccional. Según el manual:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está a tiempo: basta con activarlo 20 m antes"
+        },
+        {
+          "id": "b",
+          "text": "Debe activarlo solo al iniciar el giro"
+        },
+        {
+          "id": "c",
+          "text": "No necesita direccional si no ve otros vehículos"
+        },
+        {
+          "id": "d",
+          "text": "Debió activarlo 50 m antes de la maniobra"
+        }
+      ],
+      "answer": "d",
+      "why": "En intersecciones, si planea girar 'active el direccional correspondiente 50 metros antes de realizar la maniobra'.",
+      "src": "Intersecciones",
+      "d": 3,
+      "tags": ["direccional", "intersecciones"]
+    },
+    {
+      "id": "04-027",
+      "q": "¿Cuál de las siguientes NO es una de las tres condiciones que establece la ley para virar a la derecha con el semáforo vehicular en rojo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que el conductor haya esperado al menos 3 segundos detenido"
+        },
+        {
+          "id": "b",
+          "text": "Que no estén peatones cruzando"
+        },
+        {
+          "id": "c",
+          "text": "Que no vengan vehículos desde la otra vía"
+        },
+        {
+          "id": "d",
+          "text": "Que no haya una señal que lo prohíba"
+        }
+      ],
+      "answer": "a",
+      "why": "Las tres condiciones son: que no estén peatones cruzando, que no vengan vehículos desde la otra vía y que no haya una señal que lo prohíba.",
+      "src": "Intersecciones",
+      "d": 3,
+      "tags": ["semáforo", "giro a la derecha"]
+    },
+    {
+      "id": "04-028",
+      "q": "Un ciclista cruza frente a un vehículo detenido en una señal de ceda, en un lugar sin paso peatonal ni semáforo. ¿Quién tiene la prioridad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo, porque no hay paso peatonal marcado"
+        },
+        {
+          "id": "b",
+          "text": "Quien haya llegado primero a la intersección"
+        },
+        {
+          "id": "c",
+          "text": "El vehículo, si circula por la vía principal"
+        },
+        {
+          "id": "d",
+          "text": "El ciclista, haya o no paso peatonal o semáforo"
+        }
+      ],
+      "answer": "d",
+      "why": "En toda señal de alto o de ceda 'siempre tendrán prioridad de paso peatones y ciclistas, haya o no semáforo peatonal o paso peatonal'.",
+      "src": "Intersecciones",
+      "d": 3,
+      "tags": ["prioridad", "ciclistas"]
+    },
+    {
+      "id": "04-029",
+      "q": "¿Cuál es la velocidad máxima al aproximarse a una rotonda y dentro de ella?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 km/h"
+        },
+        {
+          "id": "b",
+          "text": "40 km/h"
+        },
+        {
+          "id": "c",
+          "text": "50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "30 km/h"
+        }
+      ],
+      "answer": "d",
+      "why": "Al aproximarse a la rotonda y dentro de la misma se debe conducir a una velocidad máxima de 30 km/h.",
+      "src": "Rotonda",
+      "d": 1,
+      "tags": ["rotonda", "velocidad"]
+    },
+    {
+      "id": "04-030",
+      "q": "Al llegar a una rotonda, ¿quién tiene la prioridad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El vehículo que va a ingresar"
+        },
+        {
+          "id": "b",
+          "text": "El vehículo que ya circula dentro de la rotonda"
+        },
+        {
+          "id": "c",
+          "text": "El vehículo que viene por la derecha del que ingresa"
+        },
+        {
+          "id": "d",
+          "text": "El vehículo de mayor tamaño"
+        }
+      ],
+      "answer": "b",
+      "why": "Según la ley de tránsito, 'el vehículo que ingresa debe ceder el paso al que circula dentro'.",
+      "src": "Rotonda",
+      "d": 1,
+      "tags": ["rotonda", "prioridad"]
+    },
+    {
+      "id": "04-031",
+      "q": "Un conductor ingresa a una rotonda por el carril externo y la abandonará por la primera salida. ¿Qué direccional debe usar al ingresar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El izquierdo, como en cualquier ingreso a rotonda"
+        },
+        {
+          "id": "b",
+          "text": "Las luces de emergencia"
+        },
+        {
+          "id": "c",
+          "text": "Ninguno, porque sale de inmediato"
+        },
+        {
+          "id": "d",
+          "text": "El derecho"
+        }
+      ],
+      "answer": "d",
+      "why": "Normalmente se ingresa con direccional izquierdo, pero 'si circula por el carril externo y va a abandonar en la primera salida deberá accionar la direccional derecha'.",
+      "src": "Rotonda",
+      "d": 3,
+      "tags": ["rotonda", "direccional"]
+    },
+    {
+      "id": "04-032",
+      "q": "Mientras circula dentro de una rotonda y todavía no va a salir, ¿qué direccional debe llevar el conductor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El derecho"
+        },
+        {
+          "id": "b",
+          "text": "El izquierdo"
+        },
+        {
+          "id": "c",
+          "text": "Las luces de emergencia"
+        },
+        {
+          "id": "d",
+          "text": "Ninguno"
+        }
+      ],
+      "answer": "b",
+      "why": "Dentro de la rotonda se usa el direccional izquierdo para indicar que sigue y se cambia al derecho cuando se va a salir.",
+      "src": "Rotonda",
+      "d": 2,
+      "tags": ["rotonda", "direccional"]
+    },
+    {
+      "id": "04-033",
+      "q": "¿Cuál de estas maniobras SÍ está permitida dentro de una rotonda según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pasarse al carril externo justo antes de la salida"
+        },
+        {
+          "id": "b",
+          "text": "Adelantar a una motocicleta que va lenta"
+        },
+        {
+          "id": "c",
+          "text": "Salir por el carril interno después de haber ingresado por el carril interno"
+        },
+        {
+          "id": "d",
+          "text": "Circular a 40 km/h si no hay más vehículos"
+        }
+      ],
+      "answer": "c",
+      "why": "Se prohíbe cambiar de carril y adelantar dentro de la rotonda, y el máximo es 30 km/h; 'si ingresa por carril interno, se abandona por carril interno'.",
+      "src": "Rotonda",
+      "d": 3,
+      "tags": ["rotonda"]
+    },
+    {
+      "id": "04-034",
+      "q": "Dentro de una rotonda, un vehículo en el carril interno señala que va a salir. ¿Qué debe hacer quien va en el carril externo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acelerar para salir primero"
+        },
+        {
+          "id": "b",
+          "text": "Mantener su marcha, porque el carril externo tiene prioridad"
+        },
+        {
+          "id": "c",
+          "text": "Darle paso, porque tiene prioridad"
+        },
+        {
+          "id": "d",
+          "text": "Cambiarse al carril interno para dejarle espacio"
+        }
+      ],
+      "answer": "c",
+      "why": "'Si un vehículo en el carril interno señala que va a salir, tiene prioridad y usted debe darle paso.'",
+      "src": "Rotonda",
+      "d": 2,
+      "tags": ["rotonda", "prioridad"]
+    },
+    {
+      "id": "04-035",
+      "q": "¿Qué indica el manual sobre la circulación dentro de un túnel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encender las luces solo de noche y circular a un máximo de 30 km/h"
+        },
+        {
+          "id": "b",
+          "text": "Llevar siempre las luces encendidas, incluso de día, y circular a un máximo de 30 km/h"
+        },
+        {
+          "id": "c",
+          "text": "Llevar las luces encendidas, incluso de día, y circular a un máximo de 50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "Encender las luces solo de noche y circular a un máximo de 60 km/h"
+        }
+      ],
+      "answer": "b",
+      "why": "En los túneles 'siempre debe llevar las luces encendidas, incluso de día, y circular a un máximo de 30 km/h'.",
+      "src": "Circulación por Puentes y Túneles",
+      "d": 2,
+      "tags": ["túneles", "luces", "velocidad"]
+    },
+    {
+      "id": "04-036",
+      "q": "Si un vehículo debe detenerse por emergencia en un puente o túnel, ¿a qué distancia mínima detrás de él se colocan los triángulos preventivos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 metros"
+        },
+        {
+          "id": "b",
+          "text": "50 metros"
+        },
+        {
+          "id": "c",
+          "text": "150 metros"
+        },
+        {
+          "id": "d",
+          "text": "90 metros"
+        }
+      ],
+      "answer": "d",
+      "why": "Se deben colocar los triángulos preventivos 'al menos 90 metros detrás del vehículo'.",
+      "src": "Circulación por Puentes y Túneles",
+      "d": 2,
+      "tags": ["triángulos", "emergencia"]
+    },
+    {
+      "id": "04-037",
+      "q": "Un vehículo queda varado dentro de un túnel. Según el manual, ¿qué deben hacer sus ocupantes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salir y alejarse caminando por el túnel de inmediato"
+        },
+        {
+          "id": "b",
+          "text": "Salir y hacer señas para detener a los vehículos que se aproximan"
+        },
+        {
+          "id": "c",
+          "text": "Permanecer dentro del vehículo, a menos que sea peligroso"
+        },
+        {
+          "id": "d",
+          "text": "Salir y esperar fuera con las luces del vehículo apagadas"
+        }
+      ],
+      "answer": "c",
+      "why": "Aunque en general se recomienda alejarse del vehículo varado, el manual precisa: 'En túneles, permanezca dentro del vehículo a menos que sea peligroso'.",
+      "src": "Circulación por Puentes y Túneles",
+      "d": 3,
+      "tags": ["túneles", "emergencia"]
+    },
+    {
+      "id": "04-038",
+      "q": "Un conductor recorre de día una carretera a 80 km/h. De noche, siguiendo el consejo del manual, ¿a qué velocidad debería circular?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 40 km/h"
+        },
+        {
+          "id": "b",
+          "text": "A 60 km/h"
+        },
+        {
+          "id": "c",
+          "text": "A 70 km/h"
+        },
+        {
+          "id": "d",
+          "text": "A 80 km/h, si lleva luces altas"
+        }
+      ],
+      "answer": "a",
+      "why": "El manual aconseja reducir de noche la velocidad 'a la mitad de la usada normalmente en el día': la mitad de 80 km/h es 40 km/h.",
+      "src": "Conducción Nocturna",
+      "d": 2,
+      "tags": ["noche", "velocidad"]
+    },
+    {
+      "id": "04-039",
+      "q": "¿Cuál de estas afirmaciones sobre las luces del vehículo de noche es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deben ser visibles a 150 m, y la luz alta se cambia por la baja 250 m antes de cruzarse con otro vehículo"
+        },
+        {
+          "id": "b",
+          "text": "Deben ser visibles a 250 m, y la luz alta se cambia por la baja 150 m antes de cruzarse con otro vehículo"
+        },
+        {
+          "id": "c",
+          "text": "Deben ser visibles a 250 m, y la luz alta se cambia por la baja 50 m antes de cruzarse con otro vehículo"
+        },
+        {
+          "id": "d",
+          "text": "Deben ser visibles a 100 m, y la luz alta se cambia por la baja 150 m antes de cruzarse con otro vehículo"
+        }
+      ],
+      "answer": "b",
+      "why": "Las luces deben ser visibles a 250 m; la luz alta se cambia por la corta 150 m antes de cruzarse en línea recta o antes de entrar a una curva.",
+      "src": "Conducción Nocturna",
+      "d": 3,
+      "tags": ["luces", "noche"]
+    },
+    {
+      "id": "04-040",
+      "q": "En la ciudad, de noche, ¿qué luces deben usarse según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las luces altas si la calle está oscura"
+        },
+        {
+          "id": "b",
+          "text": "Los neblineros, para ver mejor a los peatones"
+        },
+        {
+          "id": "c",
+          "text": "Solo las luces bajas"
+        },
+        {
+          "id": "d",
+          "text": "Los halógenos auxiliares junto con las bajas"
+        }
+      ],
+      "answer": "c",
+      "why": "'En la ciudad, incluso de noche, debe usar solo las luces bajas, nunca las luces altas, halógenos o neblineros.'",
+      "src": "Conducción Nocturna",
+      "d": 1,
+      "tags": ["luces", "ciudad"]
+    },
+    {
+      "id": "04-041",
+      "q": "De noche, un vehículo que viene de frente lleva las luces altas y no las baja aunque se le pida. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener las luces bajas, reducir la velocidad y conservar el lugar a la derecha de la vía"
+        },
+        {
+          "id": "b",
+          "text": "Encender también las luces altas para que el otro las baje"
+        },
+        {
+          "id": "c",
+          "text": "Detenerse en el centro del carril hasta que pase"
+        },
+        {
+          "id": "d",
+          "text": "Orillarse lo más posible sobre el espaldón aunque sea resbaloso"
+        }
+      ],
+      "answer": "a",
+      "why": "No encienda también sus luces altas; mantenga las bajas, reduzca la velocidad y oríllese a la derecha manteniendo su lugar, evitando orillarse demasiado porque puede caer al espaldón.",
+      "src": "Conducción Nocturna",
+      "d": 2,
+      "tags": ["encandilamiento", "luces"]
+    },
+    {
+      "id": "04-042",
+      "q": "Según el manual, ¿qué carreteras se consideran 'carreteras de velocidad' en Costa Rica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aquellas donde se puede circular a más de 60 km/h"
+        },
+        {
+          "id": "b",
+          "text": "Aquellas donde se puede circular a más de 100 km/h"
+        },
+        {
+          "id": "c",
+          "text": "Solo las que tienen tres carriles por sentido"
+        },
+        {
+          "id": "d",
+          "text": "Aquellas donde se puede circular a más de 80 km/h"
+        }
+      ],
+      "answer": "d",
+      "why": "En Costa Rica hay muchas carreteras donde se puede circular a más de 80 km/h; 'estas son consideradas carreteras de velocidad'.",
+      "src": "La Conducción en Carreteras de Velocidad (Autopistas)",
+      "d": 1,
+      "tags": ["autopista", "velocidad"]
+    },
+    {
+      "id": "04-043",
+      "q": "Al ingresar a una carretera de velocidad desde una calle lateral donde no hay ninguna señal, ¿cómo debe actuar el conductor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Como si hubiera una señal de alto"
+        },
+        {
+          "id": "b",
+          "text": "Como si hubiera una señal de ceda"
+        },
+        {
+          "id": "c",
+          "text": "Como si tuviera prioridad por venir de la derecha"
+        },
+        {
+          "id": "d",
+          "text": "Ingresando sin detenerse para no frenar el tránsito"
+        }
+      ],
+      "answer": "a",
+      "why": "Al ingresar desde una calle lateral se detiene según la señal de alto o ceda; 'si no hay señal, actúe como si hubiera una señal de alto'.",
+      "src": "La Conducción en Carreteras de Velocidad (Autopistas)",
+      "d": 2,
+      "tags": ["autopista", "ingreso"]
+    },
+    {
+      "id": "04-044",
+      "q": "¿Cuál de estas acciones es INCORRECTA al ingresar a una carretera de velocidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usar el direccional para indicar que va a ingresar"
+        },
+        {
+          "id": "b",
+          "text": "Acelerar rápidamente hasta la velocidad permitida"
+        },
+        {
+          "id": "c",
+          "text": "Pasar de inmediato al carril interno para alcanzar la velocidad más rápido"
+        },
+        {
+          "id": "d",
+          "text": "Mantenerse en el carril derecho hasta alcanzar la velocidad máxima"
+        }
+      ],
+      "answer": "c",
+      "why": "El manual indica no cruzar más de un carril al ingresar y recuerda que 'el carril interno es solo para adelantar'; hay que mantenerse a la derecha hasta alcanzar la velocidad.",
+      "src": "La Conducción en Carreteras de Velocidad (Autopistas)",
+      "d": 3,
+      "tags": ["autopista", "ingreso", "carriles"]
+    },
+    {
+      "id": "04-045",
+      "q": "¿Para qué sirve el carril de aceleración?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para adelantar a los vehículos lentos de la autopista"
+        },
+        {
+          "id": "b",
+          "text": "Para detenerse en caso de emergencia"
+        },
+        {
+          "id": "c",
+          "text": "Para reducir la velocidad antes de salir de la autopista"
+        },
+        {
+          "id": "d",
+          "text": "Para acelerar hasta la velocidad máxima antes de entrar a la autopista, permaneciendo en él hasta que sea seguro incorporarse"
+        }
+      ],
+      "answer": "d",
+      "why": "El carril de aceleración permite acelerar hasta la velocidad máxima antes de entrar; 'debe permanecer en él hasta que sea seguro incorporarse'.",
+      "src": "Utilización del Carril de Aceleración",
+      "d": 1,
+      "tags": ["carril de aceleración", "autopista"]
+    },
+    {
+      "id": "04-046",
+      "q": "En una carretera de velocidad con varios carriles por sentido, ¿para qué se usa el carril izquierdo o interno?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para circular a la velocidad máxima"
+        },
+        {
+          "id": "b",
+          "text": "Solo para adelantar"
+        },
+        {
+          "id": "c",
+          "text": "Para los vehículos pesados"
+        },
+        {
+          "id": "d",
+          "text": "Para preparar la salida de la autopista"
+        }
+      ],
+      "answer": "b",
+      "why": "Siempre se circula por el carril derecho o externo; 'el carril izquierdo o interno solo se debe utilizar para adelantar'.",
+      "src": "Utilización de Carriles Dentro de la Autopista",
+      "d": 1,
+      "tags": ["carriles", "autopista"]
+    },
+    {
+      "id": "04-047",
+      "q": "En una autopista sin señal de velocidad mínima, un conductor circula a 45 km/h sin que haya ninguna emergencia. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cumple, porque la mínima en todas las autopistas es de 40 km/h"
+        },
+        {
+          "id": "b",
+          "text": "Circula por debajo de la mínima legal de 60 km/h y puede ser sancionado"
+        },
+        {
+          "id": "c",
+          "text": "Cumple, porque la mínima solo aplica en el carril interno"
+        },
+        {
+          "id": "d",
+          "text": "Circula por debajo de la mínima legal de 50 km/h y puede ser sancionado"
+        }
+      ],
+      "answer": "d",
+      "why": "La ley establece una velocidad mínima en autopista de 50 km/h; puede estar señalizada en 40 km/h en algunas carreteras, pero aquí no hay señal. Incumplirla puede generar sanciones, salvo fuerza mayor.",
+      "src": "Acerca de las Velocidades Máximas, Mínimas y Reducción de Velocidad",
+      "d": 3,
+      "tags": ["velocidad mínima", "autopista"]
+    },
+    {
+      "id": "04-048",
+      "q": "¿A qué velocidad máxima se debe reducir al aproximarse a un peaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 km/h"
+        },
+        {
+          "id": "b",
+          "text": "40 km/h"
+        },
+        {
+          "id": "c",
+          "text": "30 km/h"
+        },
+        {
+          "id": "d",
+          "text": "50 km/h"
+        }
+      ],
+      "answer": "c",
+      "why": "Al aproximarse al peaje se disminuye la velocidad 'hasta un máximo de 30 km/h'.",
+      "src": "Puestos de Control o de Peaje",
+      "d": 1,
+      "tags": ["peaje", "velocidad"]
+    },
+    {
+      "id": "04-049",
+      "q": "En una carretera de velocidad, ¿para qué se puede usar el espaldón?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para adelantar a vehículos lentos"
+        },
+        {
+          "id": "b",
+          "text": "Solo para detenerse en caso de emergencia"
+        },
+        {
+          "id": "c",
+          "text": "Para avanzar cuando el tránsito está detenido"
+        },
+        {
+          "id": "d",
+          "text": "Para estacionarse a descansar o a hacer llamadas"
+        }
+      ],
+      "answer": "b",
+      "why": "'Solo debe usar el espaldón para detenerse en caso de emergencia', encendiendo las luces de emergencia.",
+      "src": "Utilización del Espaldón",
+      "d": 1,
+      "tags": ["espaldón", "autopista"]
+    },
+    {
+      "id": "04-050",
+      "q": "Un vehículo se detiene por una falla en una carretera de velocidad y sus ocupantes se quedan dentro. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quitarse el cinturón para poder salir rápido si es necesario"
+        },
+        {
+          "id": "b",
+          "text": "Dejar el motor encendido y las luces apagadas para ahorrar batería"
+        },
+        {
+          "id": "c",
+          "text": "Todos con el cinturón puesto, los niños en sus asientos, el motor apagado y el freno de mano activado"
+        },
+        {
+          "id": "d",
+          "text": "Sacar a los niños de sus asientos para tenerlos en brazos"
+        }
+      ],
+      "answer": "c",
+      "why": "Si se queda dentro, 'usted y los demás ocupantes deben usar el cinturón de seguridad, y los niños deben estar en sus asientos'; motor apagado y freno de mano activado.",
+      "src": "La Parada y el Estacionamiento",
+      "d": 2,
+      "tags": ["emergencia", "cinturón"]
+    },
+    {
+      "id": "04-051",
+      "q": "Al acercarse a la intersección por la que saldrá de una autopista, ¿qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener la velocidad y frenar fuerte justo en la salida"
+        },
+        {
+          "id": "b",
+          "text": "Encender el direccional solo al momento de girar"
+        },
+        {
+          "id": "c",
+          "text": "Cambiar de carril a último momento para no perder la salida"
+        },
+        {
+          "id": "d",
+          "text": "Anunciar la maniobra con el direccional con suficiente anticipación y reducir la velocidad gradualmente"
+        }
+      ],
+      "answer": "d",
+      "why": "Para salir de una carretera de velocidad se anuncia la maniobra con el direccional 'con suficiente anticipación' y se disminuye la velocidad de manera gradual.",
+      "src": "La Salida de una Carretera de Velocidad",
+      "d": 1,
+      "tags": ["autopista", "salida"]
+    },
+    {
+      "id": "04-052",
+      "q": "En una vía muy congestionada, ¿qué marchas recomienda el manual usar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente primera y segunda"
+        },
+        {
+          "id": "b",
+          "text": "Únicamente segunda y tercera"
+        },
+        {
+          "id": "c",
+          "text": "Neutro entre cada avance"
+        },
+        {
+          "id": "d",
+          "text": "La marcha más alta posible"
+        }
+      ],
+      "answer": "a",
+      "why": "En presas: 'siempre avanzar a baja velocidad, procurando utilizar únicamente las marchas primera y segunda'.",
+      "src": "Circulación en Vías Congestionadas (Presas)",
+      "d": 1,
+      "tags": ["presas", "marchas"]
+    },
+    {
+      "id": "04-053",
+      "q": "¿Cuál de estas afirmaciones sobre la circulación en presas es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar de carril a menudo reduce de forma notable el tiempo de viaje"
+        },
+        {
+          "id": "b",
+          "text": "Si el semáforo cambia a rojo, se puede quedar detenido sobre el paso peatonal"
+        },
+        {
+          "id": "c",
+          "text": "Basta con revisar los retrovisores para detectar a las motocicletas"
+        },
+        {
+          "id": "d",
+          "text": "Se procura no cambiar de carril, salvo que haya una obstrucción en el propio"
+        }
+      ],
+      "answer": "d",
+      "why": "Se debe evitar el cambio de carril salvo obstrucción; nunca obstruir un paso peatonal; y no limitarse a los retrovisores: 'gire la cabeza para mirar bien'.",
+      "src": "Circulación en Vías Congestionadas (Presas)",
+      "d": 3,
+      "tags": ["presas", "carriles"]
+    },
+    {
+      "id": "04-054",
+      "q": "Un semáforo está en verde, pero la presa hace dudar si el vehículo alcanzará a cruzar completamente la intersección. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avanzar, porque con luz verde siempre se tiene el derecho de paso"
+        },
+        {
+          "id": "b",
+          "text": "Avanzar y detenerse en medio de la intersección si es necesario"
+        },
+        {
+          "id": "c",
+          "text": "No avanzar si no hay tiempo suficiente para cruzar sin quedar atrapado en la intersección"
+        },
+        {
+          "id": "d",
+          "text": "Avanzar tocando la bocina para que los demás le abran espacio"
+        }
+      ],
+      "answer": "c",
+      "why": "Es muy importante evitar obstruir las intersecciones: calcule 'si la luz verde le dará suficiente tiempo para avanzar sin quedarse atrapado en la intersección'.",
+      "src": "Circulación en Vías Congestionadas (Presas)",
+      "d": 2,
+      "tags": ["presas", "intersecciones"]
+    },
+    {
+      "id": "04-055",
+      "q": "¿Qué regla debe tomarse en cuenta siempre para establecer la distancia segura con el vehículo de adelante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La regla de los 2 segundos"
+        },
+        {
+          "id": "b",
+          "text": "La regla de los 5 segundos"
+        },
+        {
+          "id": "c",
+          "text": "La regla de uno más uno"
+        },
+        {
+          "id": "d",
+          "text": "La regla de los 3 segundos"
+        }
+      ],
+      "answer": "d",
+      "why": "'Para establecer la distancia segura se debe tomar en cuenta siempre la regla de los 3 segundos'; a mayor velocidad, mayor distancia.",
+      "src": "Distancia Segura entre Vehículos: Frontal y Lateral",
+      "d": 1,
+      "tags": ["distancia", "3 segundos"]
+    },
+    {
+      "id": "04-056",
+      "q": "Llueve en una carretera cuya velocidad máxima permitida es de 60 km/h. Según el manual, ¿a qué velocidad debe circular?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 40 km/h"
+        },
+        {
+          "id": "b",
+          "text": "A 30 km/h"
+        },
+        {
+          "id": "c",
+          "text": "A 50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "A 60 km/h, aumentando la distancia"
+        }
+      ],
+      "answer": "b",
+      "why": "'Cuando llueva, debe circular a la mitad de la velocidad permitida para evitar derrapes'; la mitad de 60 km/h es 30 km/h.",
+      "src": "Distancia Segura entre Vehículos: Frontal y Lateral",
+      "d": 3,
+      "tags": ["lluvia", "velocidad"]
+    },
+    {
+      "id": "04-057",
+      "q": "En la conducción preventiva y perceptiva, ¿hasta dónde debe proyectarse la vista hacia el frente como mínimo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 metros"
+        },
+        {
+          "id": "b",
+          "text": "100 metros"
+        },
+        {
+          "id": "c",
+          "text": "50 metros"
+        },
+        {
+          "id": "d",
+          "text": "250 metros"
+        }
+      ],
+      "answer": "b",
+      "why": "Conducción preventiva y perceptiva: 'su vista debe proyectarse al menos 100 metros hacia el frente'.",
+      "src": "Atención y Percepción del Entorno y Riesgos Potenciales",
+      "d": 1,
+      "tags": ["percepción", "anticipación"]
+    },
+    {
+      "id": "04-058",
+      "q": "¿Qué significa que el borde de la acera esté pintado de amarillo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que está prohibido estacionar"
+        },
+        {
+          "id": "b",
+          "text": "Que se permite estacionar solo de noche"
+        },
+        {
+          "id": "c",
+          "text": "Que es zona de carga y descarga"
+        },
+        {
+          "id": "d",
+          "text": "Que es un espacio para transporte público"
+        }
+      ],
+      "answer": "a",
+      "why": "'Si el borde de la acera está pintado de amarillo, eso significa que está prohibido estacionar.'",
+      "src": "Detención o Finalización del Viaje",
+      "d": 1,
+      "tags": ["estacionamiento", "demarcación"]
+    },
+    {
+      "id": "04-059",
+      "q": "Un conductor estaciona a 4 m de un hidrante, en una calle sin señales de prohibición. Según el manual:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está permitido, porque no hay una señal que lo prohíba"
+        },
+        {
+          "id": "b",
+          "text": "Está prohibido, porque debe estar a 5 m o más del hidrante"
+        },
+        {
+          "id": "c",
+          "text": "Está permitido, porque el mínimo es de 3 m"
+        },
+        {
+          "id": "d",
+          "text": "Está prohibido, porque el mínimo es de 10 m"
+        }
+      ],
+      "answer": "b",
+      "why": "Está prohibido estacionar, haya o no señales, 'frente a un hidrante o a menos de 5 metros de un hidrante o zona de paso peatonal'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 3,
+      "tags": ["estacionamiento", "hidrante"]
+    },
+    {
+      "id": "04-060",
+      "q": "En una carretera no urbana, un conductor estaciona a 15 m de una intersección. Según el manual:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está permitido, porque el mínimo es de 10 m en cualquier vía"
+        },
+        {
+          "id": "b",
+          "text": "Está prohibido, porque en vías no urbanas debe estar a 25 m o más"
+        },
+        {
+          "id": "c",
+          "text": "Está permitido, porque en vías no urbanas el mínimo es de 5 m"
+        },
+        {
+          "id": "d",
+          "text": "Está prohibido, porque en vías no urbanas el mínimo es de 50 m"
+        }
+      ],
+      "answer": "b",
+      "why": "Se prohíbe estacionar 'a menos de diez metros (10 m) de una intersección de las vías urbanas o a menos de veinticinco metros (25 m) de una intersección de las vías no urbanas'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 3,
+      "tags": ["estacionamiento", "intersecciones"]
+    },
+    {
+      "id": "04-061",
+      "q": "En los espacios regulados para carga y descarga, ¿cuál es el tiempo máximo de estacionamiento que menciona el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dos minutos"
+        },
+        {
+          "id": "b",
+          "text": "Cinco minutos"
+        },
+        {
+          "id": "c",
+          "text": "Diez minutos"
+        },
+        {
+          "id": "d",
+          "text": "Quince minutos"
+        }
+      ],
+      "answer": "b",
+      "why": "Puede haber espacios 'solo para carga y descarga (por un máximo de cinco minutos)'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 2,
+      "tags": ["estacionamiento", "carga y descarga"]
+    },
+    {
+      "id": "04-062",
+      "q": "¿En qué tipo de espacio indica el manual que solo se puede estacionar de frente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paralelo a la calle"
+        },
+        {
+          "id": "b",
+          "text": "En diagonal (en batería)"
+        },
+        {
+          "id": "c",
+          "text": "Perpendicular"
+        },
+        {
+          "id": "d",
+          "text": "En cualquier espacio de un parqueo público"
+        }
+      ],
+      "answer": "b",
+      "why": "Se puede elegir entre estacionar de frente o en reversa, 'excepto en espacios diagonales donde solo se puede de frente'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 2,
+      "tags": ["estacionamiento", "diagonal"]
+    },
+    {
+      "id": "04-063",
+      "q": "Un conductor estaciona un vehículo manual en una bajada. Además del freno de mano, ¿en qué marcha debe dejarlo según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En primera"
+        },
+        {
+          "id": "b",
+          "text": "En neutro"
+        },
+        {
+          "id": "c",
+          "text": "En reversa"
+        },
+        {
+          "id": "d",
+          "text": "En segunda"
+        }
+      ],
+      "answer": "c",
+      "why": "Se deja el vehículo en contramarcha: 'en primera marcha si es subida o en reversa si es bajada'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 3,
+      "tags": ["estacionamiento", "pendiente"]
+    },
+    {
+      "id": "04-064",
+      "q": "Al estacionar en reversa en un espacio paralelo, ¿cuánto espacio libre mínimo debe quedar en cada extremo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 cm"
+        },
+        {
+          "id": "b",
+          "text": "60 cm"
+        },
+        {
+          "id": "c",
+          "text": "1 metro"
+        },
+        {
+          "id": "d",
+          "text": "3 metros"
+        }
+      ],
+      "answer": "b",
+      "why": "Hay que asegurarse de que el espacio sea suficiente, 'dejando un mínimo de 60 cm libres en ambos extremos'.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 2,
+      "tags": ["estacionamiento", "paralelo"]
+    },
+    {
+      "id": "04-065",
+      "q": "¿A partir de qué peso bruto tienen prohibido los camiones y otros vehículos estacionar en vías urbanas y suburbanas, salvo en zonas autorizadas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Más de una tonelada"
+        },
+        {
+          "id": "b",
+          "text": "Más de cinco toneladas"
+        },
+        {
+          "id": "c",
+          "text": "Más de dos toneladas"
+        },
+        {
+          "id": "d",
+          "text": "Más de diez toneladas"
+        }
+      ],
+      "answer": "c",
+      "why": "Camiones, autobuses y otros vehículos 'con un peso bruto mayor de dos toneladas' tienen prohibido estacionar en vías urbanas y suburbanas, salvo paradas o zonas de carga autorizadas.",
+      "src": "Detención o Finalización del Viaje",
+      "d": 2,
+      "tags": ["estacionamiento", "carga"]
+    },
+    {
+      "id": "04-066",
+      "q": "Además de la multa, ¿qué otra consecuencia puede tener estacionar en una zona prohibida según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La suspensión inmediata de la licencia por un año"
+        },
+        {
+          "id": "b",
+          "text": "La pérdida del seguro obligatorio"
+        },
+        {
+          "id": "c",
+          "text": "El retiro de las placas del vehículo"
+        },
+        {
+          "id": "d",
+          "text": "El decomiso definitivo del vehículo"
+        }
+      ],
+      "answer": "c",
+      "why": "'Estacionar en una zona prohibida puede resultar en multas y, en algunos casos, en el retiro de las placas de su vehículo.'",
+      "src": "Detención o Finalización del Viaje",
+      "d": 2,
+      "tags": ["estacionamiento", "sanciones"]
+    }
+  ]
+}

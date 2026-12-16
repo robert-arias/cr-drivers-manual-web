@@ -1,0 +1,1193 @@
+{
+  "chapter": "05-seguridad-vial-y-factores-de-riesgo",
+  "questions": [
+    {
+      "id": "05-001",
+      "q": "Según el manual, ¿cuáles lugares de la carretera son más peligrosos y pueden causar accidentes graves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rectas largas, autopistas, rotondas y zonas de estacionamiento"
+        },
+        {
+          "id": "b",
+          "text": "Curvas, puentes, túneles, zonas con trabajos en la vía y pendientes"
+        },
+        {
+          "id": "c",
+          "text": "Gasolineras, parqueos, plazas y zonas residenciales"
+        },
+        {
+          "id": "d",
+          "text": "Avenidas iluminadas, rectas planas, rotondas y peajes"
+        }
+      ],
+      "answer": "b",
+      "why": "El manual señala lugares más peligrosos «como curvas, puentes, túneles, zonas con trabajos en la vía y pendientes», además de objetos o animales que aparezcan en la carretera.",
+      "src": "Los Peligros en la Vía",
+      "d": 1,
+      "tags": ["vía", "peligros"]
+    },
+    {
+      "id": "05-002",
+      "q": "Una persona tiene una gripe justo cuando debe conducir. ¿Cómo clasifica el manual esta situación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Condición adversa física permanente"
+        },
+        {
+          "id": "b",
+          "text": "Condición adversa física transitoria"
+        },
+        {
+          "id": "c",
+          "text": "Condición adversa mental o emocional"
+        },
+        {
+          "id": "d",
+          "text": "Condición sin efecto sobre el riesgo de accidente"
+        }
+      ],
+      "answer": "b",
+      "why": "Diabetes, problemas cardíacos, respiratorios o musculares son condiciones adversas físicas permanentes; «una simple gripe en mal momento» es una condición adversa física transitoria que puede convertir a alguien en un conductor riesgoso.",
+      "src": "La Conducción de un Vehículo Implica Grandes Exigencias",
+      "d": 2,
+      "tags": ["salud", "condición física"]
+    },
+    {
+      "id": "05-003",
+      "q": "¿Cuál de las siguientes afirmaciones sobre el estado emocional al conducir es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo las emociones negativas, como la ira, aumentan el riesgo de accidente"
+        },
+        {
+          "id": "b",
+          "text": "La euforia por un buen momento mejora la concentración al volante"
+        },
+        {
+          "id": "c",
+          "text": "La estabilidad emocional es una condición adversa física permanente"
+        },
+        {
+          "id": "d",
+          "text": "Incluso la euforia por un buen momento puede ser un riesgo que cause un accidente"
+        }
+      ],
+      "answer": "d",
+      "why": "«El estrés, la ira o incluso la euforia por un buen momento pueden ser riesgos que podrían causar un accidente.» La estabilidad emocional corresponde a la condición adversa mental o emocional.",
+      "src": "La Conducción de un Vehículo Implica Grandes Exigencias",
+      "d": 3,
+      "tags": ["emociones"]
+    },
+    {
+      "id": "05-004",
+      "q": "¿Qué caracteriza a los dispositivos de seguridad pasiva del vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El conductor debe activarlos antes de cada viaje para que eviten el accidente"
+        },
+        {
+          "id": "b",
+          "text": "Son sistemas como el ABS, diseñados para evitar que ocurra el accidente"
+        },
+        {
+          "id": "c",
+          "text": "Solo se activan en viajes largos y a velocidades mayores de 50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "No requieren ninguna acción del conductor para activarse y reducen la severidad de las lesiones"
+        }
+      ],
+      "answer": "d",
+      "why": "Son dispositivos «sobre los cuales el conductor no debe ejercer ninguna acción para que se activen» y son los encargados de reducir la severidad de las lesiones en caso de accidente.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 1,
+      "tags": ["seguridad pasiva"]
+    },
+    {
+      "id": "05-006",
+      "q": "Un niño de 5 años que pesa 20 kg viaja sin un dispositivo correctamente colocado y el vehículo choca cuando iba apenas a 50 km/h. Según el manual, ¿con qué fuerza impactaría contra el parabrisas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "500 kg"
+        },
+        {
+          "id": "b",
+          "text": "50 kg"
+        },
+        {
+          "id": "c",
+          "text": "Entre 3000 y 4000 kg"
+        },
+        {
+          "id": "d",
+          "text": "200 kg"
+        }
+      ],
+      "answer": "a",
+      "why": "«Un niño de 20 kg (5 años), en caso de no llevar dispositivo correctamente colocado, impactaría contra el parabrisas con una fuerza de 500 kg» a 50 km/h. Los 3000 a 4000 kg son la fuerza que recibe un pasajero en una colisión.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["niños", "colisión"]
+    },
+    {
+      "id": "05-007",
+      "q": "¿Cómo debe colocarse correctamente un cinturón de seguridad de tres puntos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La correa superior sobre el cuello y la inferior sobre los huesos de la cadera"
+        },
+        {
+          "id": "b",
+          "text": "La correa superior sobre el hombro y la inferior sobre el estómago"
+        },
+        {
+          "id": "c",
+          "text": "La correa superior sobre el hombro y la inferior sobre los huesos de la cadera"
+        },
+        {
+          "id": "d",
+          "text": "La correa superior bajo el brazo y la inferior sobre el estómago"
+        }
+      ],
+      "answer": "c",
+      "why": "«La correa superior debe pasar por su hombro y no por su cuello. La correa inferior debe cruzar sobre los huesos de la cadera y no sobre el estómago», sin dobleces y bien ajustado.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 2,
+      "tags": ["cinturón"]
+    },
+    {
+      "id": "05-008",
+      "q": "¿Cuál de las siguientes prácticas con el cinturón de seguridad NO es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abrocharlo sin dobleces y ajustarlo bien al cuerpo"
+        },
+        {
+          "id": "b",
+          "text": "Mantener el respaldo sin inclinarlo demasiado hacia atrás"
+        },
+        {
+          "id": "c",
+          "text": "Llevar a cada niño en su propio sistema de retención infantil"
+        },
+        {
+          "id": "d",
+          "text": "Pasar la correa superior por debajo del brazo para mayor comodidad"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual indica que nunca se debe «pasarlo por debajo del brazo», porque frente a un impacto no detendrá eficazmente; tampoco llevarlo holgado, inclinar demasiado el respaldo ni llevar niños dentro del propio cinturón.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["cinturón"]
+    },
+    {
+      "id": "05-009",
+      "q": "¿Puede el airbag reemplazar el uso del cinturón de seguridad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, en vehículos con airbag frontal y lateral el cinturón pasa a ser opcional"
+        },
+        {
+          "id": "b",
+          "text": "Sí, siempre que la persona viaje en el asiento del conductor"
+        },
+        {
+          "id": "c",
+          "text": "No, porque solo actúa en los últimos momentos, cuando el cinturón ya no puede retener el cuerpo"
+        },
+        {
+          "id": "d",
+          "text": "No, porque el airbag solo se activa en choques traseros y laterales"
+        }
+      ],
+      "answer": "c",
+      "why": "«No, el airbag solo actúa en los últimos momentos, cuando el cinturón ya no puede retener el cuerpo.» Es un sistema que complementa los cinturones, y se infla en caso de choque frontal.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 2,
+      "tags": ["airbag", "cinturón"]
+    },
+    {
+      "id": "05-010",
+      "q": "Un niño de 12 años quiere viajar en el asiento delantero de un vehículo con el airbag del pasajero activado, aunque hay asientos traseros disponibles. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Puede viajar adelante, porque el airbag solo es peligroso para menores de 10 años"
+        },
+        {
+          "id": "b",
+          "text": "Debe viajar atrás, porque el airbag del pasajero puede ser peligroso para menores de 13 años"
+        },
+        {
+          "id": "c",
+          "text": "Puede viajar adelante si lleva el cinturón bien ajustado sobre el hombro"
+        },
+        {
+          "id": "d",
+          "text": "Debe viajar adelante en un portabebé colocado contra marcha"
+        }
+      ],
+      "answer": "b",
+      "why": "El airbag del pasajero delantero «puede ser peligroso para los niños menores de 13 años», y el lugar más seguro para ellos es el asiento trasero, en un sistema de retención infantil.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["airbag", "niños"]
+    },
+    {
+      "id": "05-011",
+      "q": "Si es necesario transportar a un menor en un vehículo que no tiene asientos traseros, ¿qué se debe hacer según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consultar el manual del vehículo para saber cómo desactivar el airbag"
+        },
+        {
+          "id": "b",
+          "text": "Llevar al menor sobre las rodillas de un adulto en el asiento delantero"
+        },
+        {
+          "id": "c",
+          "text": "Abrochar al menor junto con el adulto dentro del mismo cinturón"
+        },
+        {
+          "id": "d",
+          "text": "Reclinar al máximo el asiento delantero para alejarlo del airbag"
+        }
+      ],
+      "answer": "a",
+      "why": "«Si es necesario transportar a un menor en un vehículo sin asientos traseros, se debe consultar el manual del vehículo para saber cómo desactivar el airbag.»",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 2,
+      "tags": ["airbag", "niños"]
+    },
+    {
+      "id": "05-012",
+      "q": "¿A qué altura debe quedar la parte superior del apoyacabezas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A la altura de los hombros del ocupante"
+        },
+        {
+          "id": "b",
+          "text": "A la altura de la mitad de la espalda"
+        },
+        {
+          "id": "c",
+          "text": "Por debajo del cuello del ocupante"
+        },
+        {
+          "id": "d",
+          "text": "A la altura de la nuca del ocupante"
+        }
+      ],
+      "answer": "d",
+      "why": "La parte superior del apoyacabezas «debe estar a la altura de la nuca del ocupante y no de sus hombros», para retener la cabeza y prevenir lesiones como el latigazo cervical.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 1,
+      "tags": ["apoyacabezas"]
+    },
+    {
+      "id": "05-013",
+      "q": "¿Cómo debe instalarse el portabebé (de 0 a 1 año aprox.)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Contra marcha (viendo hacia atrás), preferiblemente en el centro del asiento trasero"
+        },
+        {
+          "id": "b",
+          "text": "De frente a la marcha, preferiblemente en el centro del asiento trasero"
+        },
+        {
+          "id": "c",
+          "text": "Contra marcha, en el asiento delantero con el airbag activado"
+        },
+        {
+          "id": "d",
+          "text": "De frente a la marcha, en una posición lateral del asiento delantero"
+        }
+      ],
+      "answer": "a",
+      "why": "El portabebé «debe instalarse en sentido contrario a la circulación, preferiblemente en el centro del asiento trasero», y no debe colocarse en un asiento con bolsa de aire.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 1,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-014",
+      "q": "¿Hasta qué estatura y peso aproximados se usa el portabebé?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta 110 cm y 18 kg"
+        },
+        {
+          "id": "b",
+          "text": "Hasta 145 cm y 25 kg"
+        },
+        {
+          "id": "c",
+          "text": "Hasta 75 cm y 18 kg"
+        },
+        {
+          "id": "d",
+          "text": "Hasta 75 cm y 13 kg"
+        }
+      ],
+      "answer": "d",
+      "why": "El portabebé (de 0 a 1 año aprox.) se usa «hasta 75 cm, 13 kg». Los 110 cm y 18 kg son el límite superior de la silla (de 1 a 4 años).",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 2,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-015",
+      "q": "Dos niños viajan en sillas de retención infantil en el asiento trasero. ¿Cómo deben ubicarse según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El de menor peso al centro y el otro detrás del acompañante"
+        },
+        {
+          "id": "b",
+          "text": "El de mayor peso al centro y el otro detrás del acompañante"
+        },
+        {
+          "id": "c",
+          "text": "El de menor peso al centro y el otro detrás del conductor"
+        },
+        {
+          "id": "d",
+          "text": "El de menor peso detrás del conductor y el otro al centro"
+        }
+      ],
+      "answer": "a",
+      "why": "«Si hay dos niños, el de menor peso se coloca al centro, y el otro detrás del acompañante.» Si hay tres, el tercero va detrás del conductor.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-016",
+      "q": "Un niño de 5 años mide 120 cm y pesa 20 kg. Según los rangos del manual, ¿qué sistema de retención infantil le corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asiento con respaldar"
+        },
+        {
+          "id": "b",
+          "text": "Portabebé"
+        },
+        {
+          "id": "c",
+          "text": "Silla con arneses propios"
+        },
+        {
+          "id": "d",
+          "text": "Ninguno, ya puede usar solo el cinturón del vehículo"
+        }
+      ],
+      "answer": "a",
+      "why": "El asiento con respaldar corresponde a niños «de 110 cm a 145 cm; de 15 kg a 25 kg». La silla llega solo hasta 110 cm y 18 kg, y el manual pide guiarse por el peso y la altura más que por la edad.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-017",
+      "q": "Un niño de 10 años ya mide 150 cm. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Puede dejar el booster y viajar en el asiento delantero desde ese momento"
+        },
+        {
+          "id": "b",
+          "text": "Puede dejar de usar el booster, pero aún no puede viajar en el asiento delantero"
+        },
+        {
+          "id": "c",
+          "text": "Debe seguir usando el booster hasta cumplir 12 años, sin importar su estatura"
+        },
+        {
+          "id": "d",
+          "text": "Debe volver a usar el asiento con respaldar hasta cumplir 13 años"
+        }
+      ],
+      "answer": "b",
+      "why": "«El niño puede dejar de usar el booster cuando mida más de 145 cm, pero no puede viajar en el asiento delantero hasta cumplir la edad establecida»; el asiento trasero es el más seguro para menores de 13 años.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 3,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-018",
+      "q": "Una niña ya tiene la edad para cambiar al siguiente sistema de retención infantil (SRI), pero aún no alcanza el peso ni la estatura adecuados. ¿Qué debe hacerse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiarla al siguiente SRI, porque la edad es el criterio principal"
+        },
+        {
+          "id": "b",
+          "text": "Dejar el SRI y usar únicamente el cinturón del vehículo"
+        },
+        {
+          "id": "c",
+          "text": "Pasarla al asiento delantero con el cinturón de tres puntos"
+        },
+        {
+          "id": "d",
+          "text": "Seguir usando el SRI que corresponde a su tamaño"
+        }
+      ],
+      "answer": "d",
+      "why": "Al elegir un SRI no hay que guiarse solo por la edad: «lo más relevante es su peso y altura». Si no los ha alcanzado, debe seguir usando el SRI que corresponda a su tamaño.",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 2,
+      "tags": ["niños", "sri"]
+    },
+    {
+      "id": "05-019",
+      "q": "¿Qué ocurre con los vidrios de seguridad del vehículo en caso de un golpe fuerte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se rompen en miles de pequeños fragmentos, lo que evita que se produzcan astillas"
+        },
+        {
+          "id": "b",
+          "text": "Se rompen en pocas piezas grandes y filosas que quedan sujetas al marco"
+        },
+        {
+          "id": "c",
+          "text": "No se rompen nunca, porque resisten cualquier tipo de impacto"
+        },
+        {
+          "id": "d",
+          "text": "Se desprenden completos del marco para facilitar la salida"
+        }
+      ],
+      "answer": "a",
+      "why": "Los vidrios de seguridad, mucho más resistentes que los normales, «se rompen en miles de pequeños fragmentos, lo que evita que se produzcan astillas».",
+      "src": "Sistemas de Protección y Seguridad",
+      "d": 1,
+      "tags": ["vidrios"]
+    },
+    {
+      "id": "05-020",
+      "q": "Según el manual, ¿cuáles son las dos condiciones climáticas de Costa Rica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La época fría y la época de huracanes"
+        },
+        {
+          "id": "b",
+          "text": "La época seca y la época lluviosa"
+        },
+        {
+          "id": "c",
+          "text": "La época de niebla y la época de ceniza"
+        },
+        {
+          "id": "d",
+          "text": "La época ventosa y la época calurosa"
+        }
+      ],
+      "answer": "b",
+      "why": "«Costa Rica, como un país subtropical, tiene dos condiciones climáticas: la época seca y la época lluviosa», que varían según la región del país.",
+      "src": "Factores de Riesgo que Intervienen en los Accidentes de Tránsito",
+      "d": 1,
+      "tags": ["clima"]
+    },
+    {
+      "id": "05-021",
+      "q": "Al conducir con niebla, ¿qué recomienda evitar el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El uso de luces bajas"
+        },
+        {
+          "id": "b",
+          "text": "El uso de luces altas"
+        },
+        {
+          "id": "c",
+          "text": "Aumentar la distancia de seguridad"
+        },
+        {
+          "id": "d",
+          "text": "Fijarse en la demarcación de la vía"
+        }
+      ],
+      "answer": "b",
+      "why": "Con niebla se recomienda reducir la velocidad, encender luces bajas, aumentar la distancia de seguridad, «evitar el uso de luces altas» y prestar atención a la demarcación y a las señales.",
+      "src": "Factores de Riesgo que Intervienen en los Accidentes de Tránsito",
+      "d": 2,
+      "tags": ["clima", "niebla", "luces"]
+    },
+    {
+      "id": "05-022",
+      "q": "¿Qué recomienda el manual al conducir con ceniza volcánica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener las ventanas cerradas y usar el aire acondicionado en modo de recirculación"
+        },
+        {
+          "id": "b",
+          "text": "Abrir las ventanas para ventilar y apagar el aire acondicionado"
+        },
+        {
+          "id": "c",
+          "text": "Encender las luces altas y acortar la distancia con el vehículo de adelante"
+        },
+        {
+          "id": "d",
+          "text": "Usar el aire acondicionado con toma de aire exterior y apagar las luces"
+        }
+      ],
+      "answer": "a",
+      "why": "Con ceniza volcánica: «mantener ventanas cerradas, usar aire acondicionado en modo de recirculación, encender luces bajas, aumentar distancia de seguridad».",
+      "src": "Factores de Riesgo que Intervienen en los Accidentes de Tránsito",
+      "d": 2,
+      "tags": ["clima", "ceniza"]
+    },
+    {
+      "id": "05-023",
+      "q": "Si el vehículo empieza a patinar por hidroplaneamiento, ¿qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evitar frenar bruscamente y virar el volante en la dirección del patinazo"
+        },
+        {
+          "id": "b",
+          "text": "Frenar con fuerza y virar el volante en sentido contrario al patinazo"
+        },
+        {
+          "id": "c",
+          "text": "Acelerar para recuperar adherencia y mantener el volante fijo"
+        },
+        {
+          "id": "d",
+          "text": "Frenar bruscamente y virar el volante en la dirección del patinazo"
+        }
+      ],
+      "answer": "a",
+      "why": "Para el hidroplaneamiento el manual recomienda reducir la velocidad, «evitar frenadas bruscas» y «virar el volante en sentido o dirección del patinazo».",
+      "src": "Factores de Riesgo que Intervienen en los Accidentes de Tránsito",
+      "d": 3,
+      "tags": ["hidroplaneo", "lluvia"]
+    },
+    {
+      "id": "05-024",
+      "q": "Según el manual, en caso de colisión, ¿hasta cuántas veces puede aumentar su peso un objeto suelto dentro del vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta 50 veces"
+        },
+        {
+          "id": "b",
+          "text": "Hasta 5 veces"
+        },
+        {
+          "id": "c",
+          "text": "Hasta 10 veces"
+        },
+        {
+          "id": "d",
+          "text": "Hasta 500 veces"
+        }
+      ],
+      "answer": "a",
+      "why": "Los objetos sueltos, «en caso de colisión, estos pueden aumentar su peso hasta 50 veces». Por eso el equipaje y los objetos pequeños deben ir ordenados en el maletero.",
+      "src": "Factores de Riesgo que Intervienen en los Accidentes de Tránsito",
+      "d": 2,
+      "tags": ["carga", "objetos sueltos"]
+    },
+    {
+      "id": "05-025",
+      "q": "¿Qué se entiende por «factores distractores» al conducir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Únicamente el uso del teléfono celular mientras el vehículo está en marcha"
+        },
+        {
+          "id": "b",
+          "text": "Todo aquello que obliga a desviar la atención de la actividad central, que es conducir"
+        },
+        {
+          "id": "c",
+          "text": "Las señales de tránsito que el conductor debe interpretar en la vía"
+        },
+        {
+          "id": "d",
+          "text": "Las condiciones del clima que reducen la visibilidad en la carretera"
+        }
+      ],
+      "answer": "b",
+      "why": "«Se le dice \"factores distractores\" a todo aquello que nos obliga a desviar la atención de la actividad central que estamos realizando, la cual es conducir.»",
+      "src": "Distracciones",
+      "d": 1,
+      "tags": ["distracciones"]
+    },
+    {
+      "id": "05-026",
+      "q": "Sobre el uso del celular al conducir, ¿cuál afirmación es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incluso el uso de manos libres puede distraer al conductor"
+        },
+        {
+          "id": "b",
+          "text": "Con manos libres la distracción desaparece por completo"
+        },
+        {
+          "id": "c",
+          "text": "Usarlo como navegador durante todo el trayecto no distrae"
+        },
+        {
+          "id": "d",
+          "text": "Contestar llamadas breves no aumenta el tiempo de reacción"
+        }
+      ],
+      "answer": "a",
+      "why": "Entre los peligros del celular están el aumento del tiempo de reacción y la invasión de carril, e «incluso el uso de manos libres puede distraer al conductor». Como navegador, debe usarse solo para planificar el viaje.",
+      "src": "Distracciones",
+      "d": 2,
+      "tags": ["celular", "distracciones"]
+    },
+    {
+      "id": "05-027",
+      "q": "¿Qué recomienda el manual sobre la música al conducir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar de canción solo en rectas, cuando no hay otros vehículos cerca"
+        },
+        {
+          "id": "b",
+          "text": "Subir el volumen para mantenerse alerta y evitar el sueño"
+        },
+        {
+          "id": "c",
+          "text": "Elegir música rápida que ayude a mantener una velocidad alta"
+        },
+        {
+          "id": "d",
+          "text": "Seleccionarla antes del viaje y mantener un volumen que permita oír el entorno"
+        }
+      ],
+      "answer": "d",
+      "why": "Se recomienda «seleccionar la música antes de iniciar el viaje», elegir música que no incite a aumentar la velocidad ni provoque sueño, y que el volumen no impida escuchar los sonidos del entorno vial.",
+      "src": "Distracciones",
+      "d": 2,
+      "tags": ["música", "distracciones"]
+    },
+    {
+      "id": "05-028",
+      "q": "¿Dónde deben viajar las mascotas dentro del vehículo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En el regazo del conductor, si son de tamaño pequeño"
+        },
+        {
+          "id": "b",
+          "text": "En el asiento del acompañante, sujetas con el cinturón"
+        },
+        {
+          "id": "c",
+          "text": "Sueltas en el asiento trasero para que no se estresen"
+        },
+        {
+          "id": "d",
+          "text": "En el asiento de atrás, en dispositivos especiales para carro"
+        }
+      ],
+      "answer": "d",
+      "why": "Llevarlas en los regazos del conductor «está prohibido»; tampoco deben ir adelante: «deben viajar en el asiento de atrás, en dispositivos especiales para carro».",
+      "src": "Distracciones",
+      "d": 1,
+      "tags": ["mascotas", "distracciones"]
+    },
+    {
+      "id": "05-029",
+      "q": "En viajes largos, ¿cada cuánto recomienda el manual hacer una parada de descanso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada 4 horas, al menos 10 minutos, o cada 300-400 kilómetros"
+        },
+        {
+          "id": "b",
+          "text": "Cada 2 horas, al menos 5 minutos, o cada 50-100 kilómetros"
+        },
+        {
+          "id": "c",
+          "text": "Cada 2 horas, al menos 20 minutos, o cada 150-200 kilómetros"
+        },
+        {
+          "id": "d",
+          "text": "Cada 3 horas, al menos 20 minutos, o cada 250-300 kilómetros"
+        }
+      ],
+      "answer": "c",
+      "why": "«Descanso en viajes largos: Pare cada 2 horas, al menos 20 minutos o cada 150-200 kilómetros.» Baje del vehículo y estírese.",
+      "src": "La Fatiga, el Sueño o la Somnolencia",
+      "d": 1,
+      "tags": ["fatiga", "descanso"]
+    },
+    {
+      "id": "05-030",
+      "q": "Una persona adulta mayor realiza un viaje largo. Según el manual, ¿con qué frecuencia debe descansar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada 2 horas, al menos 20 minutos"
+        },
+        {
+          "id": "b",
+          "text": "Únicamente cada 150-200 kilómetros"
+        },
+        {
+          "id": "c",
+          "text": "Cada hora o cada hora y media"
+        },
+        {
+          "id": "d",
+          "text": "Cada 3 horas, igual que los demás conductores"
+        }
+      ],
+      "answer": "c",
+      "why": "La regla general es parar cada 2 horas o cada 150-200 km, pero «las personas mayores deben descansar cada hora o hora y media».",
+      "src": "La Fatiga, el Sueño o la Somnolencia",
+      "d": 3,
+      "tags": ["fatiga", "descanso", "edad"]
+    },
+    {
+      "id": "05-031",
+      "q": "Según el manual, ¿en qué puede transformarse la ira si no se controla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En agresividad e incluso en violencia"
+        },
+        {
+          "id": "b",
+          "text": "En mayor concentración y mejores reflejos"
+        },
+        {
+          "id": "c",
+          "text": "En somnolencia y relajación excesiva"
+        },
+        {
+          "id": "d",
+          "text": "En prudencia y respeto hacia los demás"
+        }
+      ],
+      "answer": "a",
+      "why": "«Si la ira no se controla, puede transformarse en agresividad e incluso en violencia», afectando la forma de conducir y aumentando la exposición a accidentes.",
+      "src": "El Estrés y la Ira",
+      "d": 1,
+      "tags": ["ira", "agresividad"]
+    },
+    {
+      "id": "05-033",
+      "q": "¿Cuál de las siguientes afirmaciones sobre el alcohol es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es un estimulante del sistema nervioso que solo se vuelve depresor en dosis altas"
+        },
+        {
+          "id": "b",
+          "text": "Siempre tiene efecto estimulante, aunque al final produce sedación"
+        },
+        {
+          "id": "c",
+          "text": "Siempre tiene efecto depresor, aunque primero se manifiesta con una aparente estimulación"
+        },
+        {
+          "id": "d",
+          "text": "Solo tiene efecto depresor cuando se consume en ayunas o gasificado"
+        }
+      ],
+      "answer": "c",
+      "why": "«El alcohol es un tóxico que afecta al sistema nervioso central y que siempre tiene efecto depresor, aunque se manifiesta primero con una aparente estimulación por un cuadro de excitación y posteriormente por sedación.»",
+      "src": "El Consumo de Alcohol y Otras Drogas Ilícitas",
+      "d": 3,
+      "tags": ["alcohol"]
+    },
+    {
+      "id": "05-034",
+      "q": "Una persona toma un medicamento de venta libre (sin receta) y, mientras conduce, empieza a sentir somnolencia. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Puede seguir, porque solo los medicamentos con receta afectan la conducción"
+        },
+        {
+          "id": "b",
+          "text": "Lo mejor es detenerse, porque incluso los medicamentos sin receta pueden afectar la conducción"
+        },
+        {
+          "id": "c",
+          "text": "Puede seguir si abre las ventanas y sube el volumen de la música"
+        },
+        {
+          "id": "d",
+          "text": "Debe aumentar la velocidad para llegar pronto y descansar en su destino"
+        }
+      ],
+      "answer": "b",
+      "why": "Los efectos secundarios de algunos medicamentos, «incluso los que no precisan receta médica», pueden disminuir la capacidad de conducir; si se presenta alguno de esos efectos, «lo mejor es detenerse».",
+      "src": "El Consumo de Alcohol y Otras Drogas Ilícitas",
+      "d": 2,
+      "tags": ["medicamentos"]
+    },
+    {
+      "id": "05-035",
+      "q": "¿Cuál de los siguientes es un efecto en la conducción del consumo de alcohol u otras drogas, según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menor sensibilidad a la luz y mejor visión de los colores"
+        },
+        {
+          "id": "b",
+          "text": "Reflejos más rápidos y mejor percepción de las distancias"
+        },
+        {
+          "id": "c",
+          "text": "Falsa sensación de seguridad y sobrevaloración de la capacidad"
+        },
+        {
+          "id": "d",
+          "text": "Mayor concentración ante los estímulos externos"
+        }
+      ],
+      "answer": "c",
+      "why": "Entre los efectos listados están la «falsa sensación de seguridad» y la «sobrevaloración de la capacidad», además de mayor sensibilidad a la luz, problemas en la visión de los colores y disminución de los reflejos.",
+      "src": "El Consumo de Alcohol y Otras Drogas Ilícitas",
+      "d": 2,
+      "tags": ["alcohol", "drogas"]
+    },
+    {
+      "id": "05-036",
+      "q": "¿A partir de qué momento disminuyen las capacidades para conducir al consumir alcohol o alguna sustancia ilícita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo después de la tercera bebida"
+        },
+        {
+          "id": "b",
+          "text": "Solo cuando se consume en ayunas"
+        },
+        {
+          "id": "c",
+          "text": "Solo cuando aparece la somnolencia"
+        },
+        {
+          "id": "d",
+          "text": "Desde la primera ingesta"
+        }
+      ],
+      "answer": "d",
+      "why": "«Desde la primera ingesta de cualquier sustancia ilícita o bien de alguna bebida alcohólica, se genera una disminución en nuestras capacidades para conducir.»",
+      "src": "El Consumo de Alcohol y Otras Drogas Ilícitas",
+      "d": 2,
+      "tags": ["alcohol"]
+    },
+    {
+      "id": "05-037",
+      "q": "Según el manual, ¿en qué grupo es mucho más alto el riesgo de sufrir un accidente, debido al proceso de maduración y a la búsqueda de identidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En las personas adultas mayores"
+        },
+        {
+          "id": "b",
+          "text": "En los conductores profesionales"
+        },
+        {
+          "id": "c",
+          "text": "En los jóvenes"
+        },
+        {
+          "id": "d",
+          "text": "En las personas adultas de mediana edad"
+        }
+      ],
+      "answer": "c",
+      "why": "«El riesgo de sufrir un accidente es mucho más alto en jóvenes, debido al proceso de maduración y a la búsqueda de identidad»; además perciben menos el riesgo y sobrevaloran su capacidad de reacción.",
+      "src": "La Edad Como Factor de Riesgo",
+      "d": 1,
+      "tags": ["edad", "jóvenes"]
+    },
+    {
+      "id": "05-038",
+      "q": "¿Cuál de los siguientes NO es un factor de riesgo que el manual asocia a los conductores adolescentes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sobrestimar sus habilidades al volante"
+        },
+        {
+          "id": "b",
+          "text": "Dejarse influenciar por los demás jóvenes"
+        },
+        {
+          "id": "c",
+          "text": "Desgaste en las articulaciones que dificulta maniobrar el vehículo"
+        },
+        {
+          "id": "d",
+          "text": "No utilizar los dispositivos de seguridad"
+        }
+      ],
+      "answer": "c",
+      "why": "Sobrestimar sus habilidades, dejarse influenciar por otros jóvenes y no usar los dispositivos de seguridad son factores de los adolescentes; el desgaste en las articulaciones es un efecto de la vejez.",
+      "src": "La Edad Como Factor de Riesgo",
+      "d": 3,
+      "tags": ["edad", "jóvenes"]
+    },
+    {
+      "id": "05-039",
+      "q": "Según el manual, ¿qué riesgo implica el exceso de confianza en las personas adultas mayores que conducen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conducir a exceso de velocidad para demostrar independencia y valentía"
+        },
+        {
+          "id": "b",
+          "text": "Dejarse influenciar por la presión de grupo de otros conductores"
+        },
+        {
+          "id": "c",
+          "text": "Creer que la experiencia compensa el envejecimiento y subestimar el deterioro real"
+        },
+        {
+          "id": "d",
+          "text": "Buscar nuevas experiencias y emociones que consideran únicas"
+        }
+      ],
+      "answer": "c",
+      "why": "Exceso de confianza: «creer que la experiencia puede compensar los efectos del envejecimiento», con el riesgo de «subestimar los impactos reales del deterioro físico y cognitivo». Las otras opciones son factores de los adolescentes.",
+      "src": "La Edad Como Factor de Riesgo",
+      "d": 2,
+      "tags": ["edad", "adultos mayores"]
+    },
+    {
+      "id": "05-040",
+      "q": "Tras un choque con solo daños materiales, ¿cuál es el primer paso que indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bajar de inmediato a revisar los daños del otro vehículo"
+        },
+        {
+          "id": "b",
+          "text": "Mover el vehículo a la orilla antes de encender las luces"
+        },
+        {
+          "id": "c",
+          "text": "Apagar el vehículo y poner el freno de mano y las luces de emergencia"
+        },
+        {
+          "id": "d",
+          "text": "Llamar a la aseguradora antes de apagar el vehículo"
+        }
+      ],
+      "answer": "c",
+      "why": "Tras mantener la calma, el paso 1 es: «Apague de inmediato el vehículo y ponga el freno de mano y las luces de emergencia.» Luego chaleco reflectante y triángulos.",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 1,
+      "tags": ["accidente"]
+    },
+    {
+      "id": "05-041",
+      "q": "Si las personas involucradas en un accidente con solo daños materiales llegan a un acuerdo, ¿qué formulario deben completar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El parte oficial de tránsito que entrega el 9-1-1"
+        },
+        {
+          "id": "b",
+          "text": "La boleta de citación de la policía de tránsito"
+        },
+        {
+          "id": "c",
+          "text": "El formulario DAM (Declaración de Accidente Menor)"
+        },
+        {
+          "id": "d",
+          "text": "El formulario de denuncia ante el juzgado"
+        }
+      ],
+      "answer": "c",
+      "why": "«Intente llegar a un acuerdo con la otra persona sin llamar a las autoridades. Si lo logran, complete el formulario DAM (declaración de Accidente Menor)», tome fotos de la escena y recopile información de testigos.",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 1,
+      "tags": ["accidente"]
+    },
+    {
+      "id": "05-042",
+      "q": "En un accidente con solo daños materiales, las personas involucradas NO logran un acuerdo. ¿Qué indica el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Llamar al 9-1-1 y mover los vehículos de inmediato para despejar la vía"
+        },
+        {
+          "id": "b",
+          "text": "Llamar al 9-1-1 y a la aseguradora, y no mover los vehículos hasta que lleguen las autoridades"
+        },
+        {
+          "id": "c",
+          "text": "Completar el formulario DAM y retirarse del lugar sin esperar"
+        },
+        {
+          "id": "d",
+          "text": "Llamar solo a la aseguradora y mover los vehículos cuando esta lo autorice"
+        }
+      ],
+      "answer": "b",
+      "why": "«Si no logran un acuerdo, llame al 9-1-1 y a su aseguradora, si tiene seguro. No mueva los vehículos hasta que lleguen las autoridades o se alcance un acuerdo.»",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 3,
+      "tags": ["accidente", "9-1-1"]
+    },
+    {
+      "id": "05-043",
+      "q": "En el lugar de un accidente, ¿qué fotografías permite tomar el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De las personas involucradas, para documentar sus lesiones"
+        },
+        {
+          "id": "b",
+          "text": "De los daños y de la ubicación, pero no de las personas involucradas"
+        },
+        {
+          "id": "c",
+          "text": "De las víctimas, solo si están conscientes y lo permiten"
+        },
+        {
+          "id": "d",
+          "text": "Ninguna, porque está prohibido tomar fotos en un accidente"
+        }
+      ],
+      "answer": "b",
+      "why": "«Puede tomar fotos de los daños y la ubicación, pero no de las personas involucradas.» Y «nunca debe tomar fotografías de las víctimas».",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 2,
+      "tags": ["accidente", "fotografías"]
+    },
+    {
+      "id": "05-044",
+      "q": "Una persona sin entrenamiento en primeros auxilios llega a un accidente en el que un motociclista está herido. ¿Qué debe hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quitarle el casco para que pueda respirar mejor"
+        },
+        {
+          "id": "b",
+          "text": "Moverla a la orilla de la vía para protegerla"
+        },
+        {
+          "id": "c",
+          "text": "Sentarla y darle agua mientras llegan los servicios"
+        },
+        {
+          "id": "d",
+          "text": "Llamar al 9-1-1 y no manipular a la víctima ni quitarle el casco"
+        }
+      ],
+      "answer": "d",
+      "why": "Sin entrenamiento en primeros auxilios «no intervenga ni manipule a la víctima»: no moverla a la fuerza ni sacarla del vehículo, y «si la víctima es un motociclista, no debe quitarle el casco». Llamar de inmediato al 9-1-1.",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 2,
+      "tags": ["accidente", "víctimas"]
+    },
+    {
+      "id": "05-045",
+      "q": "Antes de llamar al 9-1-1 por un accidente con víctimas, ¿cuál de los siguientes datos NO aparece en la lista de información que el manual pide tener a mano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La marca, el modelo y el color de los vehículos involucrados"
+        },
+        {
+          "id": "b",
+          "text": "Si la víctima está consciente y si está atrapada en el vehículo"
+        },
+        {
+          "id": "c",
+          "text": "La cantidad de personas lesionadas y si hay menores de edad"
+        },
+        {
+          "id": "d",
+          "text": "La dirección lo más exacta posible, con puntos de referencia"
+        }
+      ],
+      "answer": "a",
+      "why": "La lista incluye tipo de accidente, dirección exacta, cantidad de lesionados y si hay menores, sexo y edad de la víctima, si está consciente o atrapada y el lugar de la lesión. No menciona marca, modelo ni color de los vehículos.",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 3,
+      "tags": ["accidente", "9-1-1"]
+    },
+    {
+      "id": "05-046",
+      "q": "Después de un accidente, la otra persona involucrada se muestra alterada. ¿Qué recomienda el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Discutir con ella hasta dejar claro quién tuvo la culpa del accidente"
+        },
+        {
+          "id": "b",
+          "text": "Evitar la confrontación y regresar al vehículo o alejarse mientras llegan las autoridades"
+        },
+        {
+          "id": "c",
+          "text": "Retenerla en el lugar por la fuerza hasta que lleguen las autoridades"
+        },
+        {
+          "id": "d",
+          "text": "Tomarle fotografías como prueba de su comportamiento alterado"
+        }
+      ],
+      "answer": "b",
+      "why": "«Evite cualquier confrontación: Si la otra persona está alterada, mejor regrese a su vehículo o aléjese mientras espera a las autoridades.»",
+      "src": "Comportamiento en Caso de un Accidente de Tránsito",
+      "d": 1,
+      "tags": ["accidente", "conflicto"]
+    }
+  ]
+}

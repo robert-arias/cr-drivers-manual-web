@@ -1,0 +1,1139 @@
+{
+  "chapter": "02-senalamiento-vial",
+  "questions": [
+    {
+      "id": "02-001",
+      "q": "Según el manual, ¿qué tipos de señales de tránsito se encuentran en cualquier sistema vial?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verticales, horizontales, luminosas y electrónicas"
+        },
+        {
+          "id": "b",
+          "text": "Reglamentarias, preventivas, sonoras y temporales"
+        },
+        {
+          "id": "c",
+          "text": "Verticales, horizontales, ferroviarias y manuales"
+        },
+        {
+          "id": "d",
+          "text": "Verticales, horizontales, luminosas, sonoras y manuales"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual indica que en cualquier sistema vial siempre se encuentran señales verticales, horizontales, luminosas, sonoras y manuales.",
+      "src": "Señales de Tránsito",
+      "d": 1,
+      "tags": ["señales"]
+    },
+    {
+      "id": "02-002",
+      "q": "Las placas de las señales verticales están hechas con un material retrorreflectivo. ¿Para qué sirve ese material?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para que resistan mejor la lluvia y el sol"
+        },
+        {
+          "id": "b",
+          "text": "Para que sean mucho más visibles durante la noche"
+        },
+        {
+          "id": "c",
+          "text": "Para que puedan leerse desde ambos lados de la vía"
+        },
+        {
+          "id": "d",
+          "text": "Para distinguir las señales temporales de las permanentes"
+        }
+      ],
+      "answer": "b",
+      "why": "Las placas son de material retrorreflectivo \"que ayuda a que sean mucho más visibles durante la noche\".",
+      "src": "Señales Verticales",
+      "d": 1,
+      "tags": ["señales", "visibilidad"]
+    },
+    {
+      "id": "02-003",
+      "q": "¿Qué indican las señales de reglamentación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las obligaciones, las prohibiciones o las normativas que se deben seguir"
+        },
+        {
+          "id": "b",
+          "text": "La existencia de un peligro real o potencial en la vía"
+        },
+        {
+          "id": "c",
+          "text": "Los destinos, las distancias y los servicios del recorrido"
+        },
+        {
+          "id": "d",
+          "text": "Las situaciones temporales, como desvíos o cierres de carril"
+        }
+      ],
+      "answer": "a",
+      "why": "Las señales de reglamentación indican las obligaciones, las prohibiciones o las normativas que se deben seguir.",
+      "src": "Señales Verticales",
+      "d": 1,
+      "tags": ["reglamentación"]
+    },
+    {
+      "id": "02-004",
+      "q": "En una señal de reglamentación, ¿qué significa que el círculo rojo que rodea el símbolo esté cruzado por una barra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que la señal indica una prohibición"
+        },
+        {
+          "id": "b",
+          "text": "Que la señal indica una obligación"
+        },
+        {
+          "id": "c",
+          "text": "Que la señal es de colocación temporal"
+        },
+        {
+          "id": "d",
+          "text": "Que termina la restricción indicada antes"
+        }
+      ],
+      "answer": "a",
+      "why": "En las señales de reglamentación, \"en caso de indicar prohibición, al círculo lo cruza una barra\".",
+      "src": "Señales Verticales",
+      "d": 2,
+      "tags": ["reglamentación"]
+    },
+    {
+      "id": "02-005",
+      "q": "Según el manual, ¿cómo es la señal de ALTO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Triangular, con borde rojo y fondo blanco"
+        },
+        {
+          "id": "b",
+          "text": "Rectangular, con fondo blanco y letras negras"
+        },
+        {
+          "id": "c",
+          "text": "Octogonal, con letras blancas"
+        },
+        {
+          "id": "d",
+          "text": "Cuadrada, con fondo amarillo y letras negras"
+        }
+      ],
+      "answer": "c",
+      "why": "La señal de ALTO es una excepción a la forma habitual de las de reglamentación: es octogonal con letras blancas.",
+      "src": "Señales Verticales",
+      "d": 1,
+      "tags": ["alto", "reglamentación"]
+    },
+    {
+      "id": "02-006",
+      "q": "¿Cuál de las siguientes señales NO es una de las excepciones a la forma o color habitual de las señales de reglamentación que menciona el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ALTO, de forma octogonal con letras blancas"
+        },
+        {
+          "id": "b",
+          "text": "CEDA EL PASO, de forma triangular"
+        },
+        {
+          "id": "c",
+          "text": "NO ADELANTAR, con círculo rojo cruzado por una barra"
+        },
+        {
+          "id": "d",
+          "text": "La señal de discapacidad, azul con pictograma blanco"
+        }
+      ],
+      "answer": "c",
+      "why": "La forma habitual es rectangular, fondo blanco, símbolo negro y círculo rojo (con barra si prohíbe). Las excepciones citadas son ALTO, CEDA EL PASO y la señal de discapacidad; NO ADELANTAR sigue el formato habitual.",
+      "src": "Señales Verticales",
+      "d": 3,
+      "tags": ["reglamentación"]
+    },
+    {
+      "id": "02-007",
+      "q": "¿Cuál es la forma y el color que tienen en su mayoría las señales de prevención?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rectangular, fondo blanco y símbolos negros"
+        },
+        {
+          "id": "b",
+          "text": "Cuadrada, fondo amarillo y leyenda o símbolo negro"
+        },
+        {
+          "id": "c",
+          "text": "Cuadrada, fondo naranja y leyenda blanca"
+        },
+        {
+          "id": "d",
+          "text": "Rectangular, fondo verde y leyenda blanca"
+        }
+      ],
+      "answer": "b",
+      "why": "Las señales de prevención son \"en su mayoría de forma cuadrada, fondo amarillo y leyenda o símbolo negro\".",
+      "src": "Señales Verticales",
+      "d": 1,
+      "tags": ["prevención"]
+    },
+    {
+      "id": "02-008",
+      "q": "Una persona que conduce ve una señal de fondo naranja que dice TRABAJOS EN LA CARRETERA ADELANTE. ¿Cuál afirmación es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es una señal de prevención por obras y su colocación es temporal"
+        },
+        {
+          "id": "b",
+          "text": "Es una señal de reglamentación y su colocación es permanente"
+        },
+        {
+          "id": "c",
+          "text": "Es una señal de información sobre servicios en la carretera"
+        },
+        {
+          "id": "d",
+          "text": "Es una señal de prevención y el naranja indica un peligro permanente"
+        }
+      ],
+      "answer": "a",
+      "why": "Las señales de prevención advierten peligros; si se refieren a obras en la vía \"el color del fondo es naranja y su colocación es temporal\".",
+      "src": "Señales Verticales",
+      "d": 3,
+      "tags": ["prevención", "obras"]
+    },
+    {
+      "id": "02-009",
+      "q": "¿Cómo son las señales de información que se colocan en carreteras importantes o de gran velocidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De fondo blanco, con leyenda y borde negro"
+        },
+        {
+          "id": "b",
+          "text": "De mayor tamaño, con fondo verde y leyenda blanca"
+        },
+        {
+          "id": "c",
+          "text": "De fondo azul, con ribete de color blanco"
+        },
+        {
+          "id": "d",
+          "text": "De fondo amarillo, con leyenda negra"
+        }
+      ],
+      "answer": "b",
+      "why": "En carreteras importantes o de gran velocidad las señales de información \"son de mayor tamaño, fondo verde y leyenda blanca\".",
+      "src": "Señales Verticales",
+      "d": 1,
+      "tags": ["información"]
+    },
+    {
+      "id": "02-010",
+      "q": "Una señal de información con fondo café indica que se trata de:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un servicio turístico, como un hotel"
+        },
+        {
+          "id": "b",
+          "text": "Una carretera importante o de gran velocidad"
+        },
+        {
+          "id": "c",
+          "text": "Un área silvestre o un parque nacional"
+        },
+        {
+          "id": "d",
+          "text": "Un tramo con obras temporales"
+        }
+      ],
+      "answer": "c",
+      "why": "Según el manual, las áreas silvestres y los parques nacionales se presentan con fondo café.",
+      "src": "Señales Verticales",
+      "d": 2,
+      "tags": ["información"]
+    },
+    {
+      "id": "02-011",
+      "q": "Según el manual, ¿qué colores usan las señales de información de servicio y turismo, como HOTEL, GASOLINERA o TALLER MECANICO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fondo verde con leyenda blanca"
+        },
+        {
+          "id": "b",
+          "text": "Fondo azul con ribete de color blanco"
+        },
+        {
+          "id": "c",
+          "text": "Fondo blanco con leyenda y borde negro"
+        },
+        {
+          "id": "d",
+          "text": "Fondo café con leyenda blanca"
+        }
+      ],
+      "answer": "b",
+      "why": "Las señales de servicio y turismo son una excepción: tienen fondo azul con ribete color blanco.",
+      "src": "Señales Verticales",
+      "d": 2,
+      "tags": ["información", "servicios"]
+    },
+    {
+      "id": "02-012",
+      "q": "Si una señal de información presenta una barra inclinada de color rojo, ¿qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que el servicio indicado está cerrado temporalmente"
+        },
+        {
+          "id": "b",
+          "text": "Que termina la carretera nacional indicada"
+        },
+        {
+          "id": "c",
+          "text": "Que el destino está a menos de un kilómetro"
+        },
+        {
+          "id": "d",
+          "text": "Que implica una prohibición"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual indica que, en las señales de información, una barra inclinada color rojo implica una prohibición.",
+      "src": "Señales Verticales",
+      "d": 2,
+      "tags": ["información"]
+    },
+    {
+      "id": "02-013",
+      "q": "Una persona circula por una carretera que NO es principal ni de gran velocidad y ve una señal que orienta hacia un poblado. Según el manual, ¿cómo suele ser esa señal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De fondo verde, con leyenda blanca"
+        },
+        {
+          "id": "b",
+          "text": "De fondo amarillo, con leyenda negra"
+        },
+        {
+          "id": "c",
+          "text": "De fondo blanco, con leyenda y borde negro"
+        },
+        {
+          "id": "d",
+          "text": "De fondo azul, con ribete blanco"
+        }
+      ],
+      "answer": "c",
+      "why": "En carreteras no principales las señales de información son de fondo blanco, leyenda y borde negro (salvo las de servicio y turismo, que son azules).",
+      "src": "Señales Verticales",
+      "d": 3,
+      "tags": ["información"]
+    },
+    {
+      "id": "02-014",
+      "q": "¿Cuál de las siguientes señales es de reglamentación y NO de prevención?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CAMINO CERRADO ADELANTE"
+        },
+        {
+          "id": "b",
+          "text": "DESVIO ADELANTE"
+        },
+        {
+          "id": "c",
+          "text": "NO HAY PASO"
+        },
+        {
+          "id": "d",
+          "text": "CALLE SIN SALIDA"
+        }
+      ],
+      "answer": "c",
+      "why": "NO HAY PASO aparece entre las señales de reglamentación (prohibición); CAMINO CERRADO ADELANTE, DESVIO ADELANTE y CALLE SIN SALIDA son de prevención, pues advierten un obstáculo.",
+      "src": "Señales Verticales",
+      "d": 3,
+      "tags": ["reglamentación", "prevención"]
+    },
+    {
+      "id": "02-015",
+      "q": "Los conos, barriles, paneles y barricadas que se colocan por trabajos en la vía se agrupan en el manual junto con las señales de:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reglamentación"
+        },
+        {
+          "id": "b",
+          "text": "Información"
+        },
+        {
+          "id": "c",
+          "text": "Prevención"
+        },
+        {
+          "id": "d",
+          "text": "Demarcación horizontal"
+        }
+      ],
+      "answer": "c",
+      "why": "El manual los incluye entre las señales de prevención, que advierten de un peligro u obstáculo, como las obras en la vía.",
+      "src": "Señales Verticales",
+      "d": 2,
+      "tags": ["prevención", "obras"]
+    },
+    {
+      "id": "02-016",
+      "q": "¿Qué indica la pintura amarilla cuando se usa para separar carriles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que los carriles tienen el mismo sentido de circulación"
+        },
+        {
+          "id": "b",
+          "text": "Que el carril es exclusivo para autobuses"
+        },
+        {
+          "id": "c",
+          "text": "Que el carril es reversible según el horario"
+        },
+        {
+          "id": "d",
+          "text": "Que los carriles tienen sentidos opuestos de circulación"
+        }
+      ],
+      "answer": "d",
+      "why": "La pintura amarilla \"indica la separación de carriles con sentidos opuestos de circulación\".",
+      "src": "Señales Horizontales",
+      "d": 1,
+      "tags": ["demarcación"]
+    },
+    {
+      "id": "02-017",
+      "q": "¿Qué significa la pintura amarilla en el borde de la acera o en una parada de autobús?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prohibición de estacionamiento"
+        },
+        {
+          "id": "b",
+          "text": "Zona de carga y descarga"
+        },
+        {
+          "id": "c",
+          "text": "Estacionamiento permitido por una hora"
+        },
+        {
+          "id": "d",
+          "text": "Zona reservada para taxis"
+        }
+      ],
+      "answer": "a",
+      "why": "Cuando la pintura amarilla se usa en el borde de acera y en las paradas de autobús \"implica prohibición de estacionamiento\".",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["demarcación", "estacionamiento"]
+    },
+    {
+      "id": "02-018",
+      "q": "¿En cuál de los siguientes casos NO se utiliza el color blanco en la demarcación horizontal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para la línea de parada de un ALTO o un CEDA"
+        },
+        {
+          "id": "b",
+          "text": "Para separar carriles con sentidos opuestos de circulación"
+        },
+        {
+          "id": "c",
+          "text": "Para las flechas direccionales"
+        },
+        {
+          "id": "d",
+          "text": "Para la línea de borde de la calzada"
+        }
+      ],
+      "answer": "b",
+      "why": "El blanco separa carriles de un mismo sentido y se usa en líneas de parada, velocidad máxima, flechas y línea de borde; la separación de sentidos opuestos es amarilla.",
+      "src": "Señales Horizontales",
+      "d": 3,
+      "tags": ["demarcación"]
+    },
+    {
+      "id": "02-019",
+      "q": "¿Qué indica una línea de centro amarilla discontinua?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que se permite adelantar"
+        },
+        {
+          "id": "b",
+          "text": "Que no se permite adelantar"
+        },
+        {
+          "id": "c",
+          "text": "Que el carril es reversible"
+        },
+        {
+          "id": "d",
+          "text": "Que los carriles van en el mismo sentido"
+        }
+      ],
+      "answer": "a",
+      "why": "La línea de centro es amarilla; si es continua NO permite adelantar y la \"línea discontinua permite adelantar\".",
+      "src": "Señales Horizontales",
+      "d": 1,
+      "tags": ["adelantamiento", "demarcación"]
+    },
+    {
+      "id": "02-020",
+      "q": "¿Para qué se utiliza la línea de barrera?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para separar la calzada del espaldón o del caño"
+        },
+        {
+          "id": "b",
+          "text": "Para indicar dónde detenerse al hacer un ALTO"
+        },
+        {
+          "id": "c",
+          "text": "Para los lugares donde no se permite adelantar"
+        },
+        {
+          "id": "d",
+          "text": "Para canalizar los vehículos que salen de una vía rápida"
+        }
+      ],
+      "answer": "c",
+      "why": "La línea de barrera \"se utiliza en los lugares donde no se permite adelantar\"; es una línea amarilla continua acompañada por otra continua o discontinua.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["adelantamiento", "demarcación"]
+    },
+    {
+      "id": "02-021",
+      "q": "¿De qué color son, en su mayoría, los captaluces que complementan la línea de borde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rojos"
+        },
+        {
+          "id": "b",
+          "text": "Amarillos"
+        },
+        {
+          "id": "c",
+          "text": "Azules"
+        },
+        {
+          "id": "d",
+          "text": "Verdes"
+        }
+      ],
+      "answer": "a",
+      "why": "Para la línea de borde: \"en su mayoría los captaluces que la complementan son de color rojo\", aunque también hay blancos.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["captaluces"]
+    },
+    {
+      "id": "02-022",
+      "q": "¿Cuál de las siguientes afirmaciones sobre los captaluces es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La línea de carril se complementa con captaluces amarillos"
+        },
+        {
+          "id": "b",
+          "text": "La línea de carril se complementa con captaluces blancos"
+        },
+        {
+          "id": "c",
+          "text": "La línea de centro se complementa con captaluces blancos"
+        },
+        {
+          "id": "d",
+          "text": "La línea de barrera se complementa con captaluces rojos"
+        }
+      ],
+      "answer": "b",
+      "why": "La línea de carril (blanca) lleva captaluces blancos; la línea de centro y la de barrera (amarillas) llevan captaluces amarillos.",
+      "src": "Señales Horizontales",
+      "d": 3,
+      "tags": ["captaluces"]
+    },
+    {
+      "id": "02-023",
+      "q": "¿Qué indica la línea de parada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dónde detener el vehículo al hacer un ALTO o un CEDA"
+        },
+        {
+          "id": "b",
+          "text": "Dónde termina la zona de no adelantar"
+        },
+        {
+          "id": "c",
+          "text": "Dónde inicia un carril exclusivo para buses"
+        },
+        {
+          "id": "d",
+          "text": "Dónde se permite estacionar en la calzada"
+        }
+      ],
+      "answer": "a",
+      "why": "La línea de parada \"indica al conductor donde detener su vehículo al hacer un ALTO o un CEDA\"; es una línea transversal blanca continua.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["alto", "demarcación"]
+    },
+    {
+      "id": "02-024",
+      "q": "Sobre las demarcaciones para el paso de peatones, ¿cuál afirmación es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La zona de paso usa líneas paralelas contiguas, para menor flujo peatonal"
+        },
+        {
+          "id": "b",
+          "text": "La zona de paso es tipo cebra y se usa donde hay gran flujo peatonal"
+        },
+        {
+          "id": "c",
+          "text": "La zona de seguridad usa líneas paralelas contiguas, para menor flujo peatonal"
+        },
+        {
+          "id": "d",
+          "text": "La zona de seguridad es tipo cebra y se usa donde hay poco flujo peatonal"
+        }
+      ],
+      "answer": "a",
+      "why": "Zona de paso: líneas paralelas contiguas, para menor flujo peatonal. Zona de seguridad: tipo cebra, donde hay gran flujo peatonal.",
+      "src": "Señales Horizontales",
+      "d": 3,
+      "tags": ["peatones", "demarcación"]
+    },
+    {
+      "id": "02-025",
+      "q": "¿Qué indica el cajón o caja amarilla pintada en una intersección?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una zona de carga y descarga"
+        },
+        {
+          "id": "b",
+          "text": "Un espacio para que esperen los ciclistas"
+        },
+        {
+          "id": "c",
+          "text": "La prohibición de bloquear la intersección"
+        },
+        {
+          "id": "d",
+          "text": "Una zona de estacionamiento temporal"
+        }
+      ],
+      "answer": "c",
+      "why": "El cajón o caja amarilla \"indica la prohibición de bloqueo en intersecciones\".",
+      "src": "Señales Horizontales",
+      "d": 1,
+      "tags": ["intersecciones", "demarcación"]
+    },
+    {
+      "id": "02-026",
+      "q": "Una persona conduce detrás de un vehículo lento y a su izquierda hay un carril central de giro izquierdo libre. Según el manual, ¿qué está permitido hacer en ese carril?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usarlo para adelantar, porque está libre"
+        },
+        {
+          "id": "b",
+          "text": "Únicamente usarlo para la maniobra de giro a la izquierda"
+        },
+        {
+          "id": "c",
+          "text": "Circular a lo largo de él hasta pasar al vehículo lento"
+        },
+        {
+          "id": "d",
+          "text": "Usarlo para adelantar si no viene tránsito de frente"
+        }
+      ],
+      "answer": "b",
+      "why": "El carril central de giro izquierdo permite girar a la izquierda con seguridad; \"se prohíbe utilizarlo para adelantar y el tránsito a lo largo del mismo\".",
+      "src": "Señales Horizontales",
+      "d": 3,
+      "tags": ["adelantamiento", "giros"]
+    },
+    {
+      "id": "02-027",
+      "q": "¿Con qué símbolo se demarca el carril exclusivo para buses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un triángulo verde con una bicicleta blanca"
+        },
+        {
+          "id": "b",
+          "text": "Una caja amarilla"
+        },
+        {
+          "id": "c",
+          "text": "Una flecha amarilla"
+        },
+        {
+          "id": "d",
+          "text": "Un rombo de color blanco"
+        }
+      ],
+      "answer": "d",
+      "why": "El carril exclusivo para buses es para vehículos de alta ocupación, \"se demarca un rombo color blanco\" y está regulado por horario.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["buses", "demarcación"]
+    },
+    {
+      "id": "02-028",
+      "q": "¿Qué indica en la calzada un triángulo verde con una bicicleta blanca en el centro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un espacio de la vía compartido con ciclistas"
+        },
+        {
+          "id": "b",
+          "text": "Un carril exclusivo para autobuses"
+        },
+        {
+          "id": "c",
+          "text": "Un estacionamiento para bicicletas"
+        },
+        {
+          "id": "d",
+          "text": "Una zona donde se prohíbe circular a ciclistas"
+        }
+      ],
+      "answer": "a",
+      "why": "El color verde \"se utiliza para señalizar espacios de la vía que son compartidos con ciclistas\", normalmente con un triángulo verde y una bicicleta blanca.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["ciclistas", "demarcación"]
+    },
+    {
+      "id": "02-029",
+      "q": "¿Cómo se regula el carril reversible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Por horarios y por semáforo"
+        },
+        {
+          "id": "b",
+          "text": "Solo por un oficial de tránsito"
+        },
+        {
+          "id": "c",
+          "text": "Por un rombo blanco y un horario"
+        },
+        {
+          "id": "d",
+          "text": "Por una línea de barrera amarilla"
+        }
+      ],
+      "answer": "a",
+      "why": "El carril reversible descongestiona zonas conflictivas, está \"regulado por horarios y por semáforo\" y se demarca en la franja central.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["carriles"]
+    },
+    {
+      "id": "02-030",
+      "q": "¿Cuál de los siguientes NO es un reductor de velocidad según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las bandas alertadoras"
+        },
+        {
+          "id": "b",
+          "text": "Los dientes de dragón"
+        },
+        {
+          "id": "c",
+          "text": "El paso peatonal elevado"
+        },
+        {
+          "id": "d",
+          "text": "La línea de canalización"
+        }
+      ],
+      "answer": "d",
+      "why": "El manual menciona como reductores de velocidad el reductor tipo lomo (\"muerto\"), las bandas alertadoras, los dientes de dragón y el paso peatonal elevado. La línea de canalización guía el flujo vehicular.",
+      "src": "Señales Horizontales",
+      "d": 2,
+      "tags": ["reductores", "velocidad"]
+    },
+    {
+      "id": "02-031",
+      "q": "En el semáforo vehicular, ¿qué indica la luz amarilla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avisa que se debe acelerar para pasar antes del rojo"
+        },
+        {
+          "id": "b",
+          "text": "Indica que los peatones pueden cruzar la vía"
+        },
+        {
+          "id": "c",
+          "text": "Indica que se puede continuar sin cambiar la velocidad"
+        },
+        {
+          "id": "d",
+          "text": "Avisa el cambio a luz roja, para disminuir la velocidad"
+        }
+      ],
+      "answer": "d",
+      "why": "Amarillo: \"avisa el cambio a luz roja, para disminuir la velocidad\".",
+      "src": "Señales Luminosas",
+      "d": 1,
+      "tags": ["semáforo"]
+    },
+    {
+      "id": "02-032",
+      "q": "¿Cuál de las siguientes afirmaciones sobre los semáforos es correcta según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El semáforo vehicular regula únicamente el tránsito de vehículos"
+        },
+        {
+          "id": "b",
+          "text": "El semáforo vehicular regula el tránsito vehicular y peatonal"
+        },
+        {
+          "id": "c",
+          "text": "El semáforo peatonal tiene tres luces: roja, amarilla y verde"
+        },
+        {
+          "id": "d",
+          "text": "El semáforo peatonal regula a los vehículos que giran"
+        }
+      ],
+      "answer": "b",
+      "why": "El semáforo vehicular tiene tres luces y \"su función es regular el tránsito vehicular y peatonal\"; el peatonal tiene dos luces (roja y verde) y regula el paso de peatones.",
+      "src": "Señales Luminosas",
+      "d": 3,
+      "tags": ["semáforo"]
+    },
+    {
+      "id": "02-033",
+      "q": "¿Para qué sirve una señal luminosa transitoria?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para regular el paso de peatones en una intersección"
+        },
+        {
+          "id": "b",
+          "text": "Para indicar la velocidad máxima permanente de un tramo"
+        },
+        {
+          "id": "c",
+          "text": "Para advertir la proximidad de un tren en un cruce"
+        },
+        {
+          "id": "d",
+          "text": "Para informar sobre situaciones temporales, como desvíos o cierres de carril"
+        }
+      ],
+      "answer": "d",
+      "why": "La señal luminosa transitoria informa \"sobre situaciones temporales previniendo el riesgo (desvíos en las vías, cierres de carril, entre otros)\".",
+      "src": "Señales Luminosas",
+      "d": 2,
+      "tags": ["señales luminosas", "obras"]
+    },
+    {
+      "id": "02-035",
+      "q": "¿Cuál de los siguientes NO es un ejemplo de señalamiento sonoro mencionado en el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Las sirenas de los vehículos de emergencia"
+        },
+        {
+          "id": "b",
+          "text": "La pitoreta del tren"
+        },
+        {
+          "id": "c",
+          "text": "Las luces de las patrullas de tránsito"
+        },
+        {
+          "id": "d",
+          "text": "El pito del oficial de tránsito"
+        }
+      ],
+      "answer": "c",
+      "why": "Sirenas, pitoreta del tren, pito de los vehículos y pito del oficial son señales sonoras; las luces de las patrullas son señalamiento luminoso.",
+      "src": "Señalamiento Sonoro",
+      "d": 2,
+      "tags": ["señales sonoras"]
+    },
+    {
+      "id": "02-036",
+      "q": "¿Para qué pueden contar con sonido algunos semáforos peatonales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para avisar a los conductores que el semáforo está dañado"
+        },
+        {
+          "id": "b",
+          "text": "Para indicar a las personas no videntes que ya pueden cruzar"
+        },
+        {
+          "id": "c",
+          "text": "Para anunciar la llegada de un vehículo de emergencia"
+        },
+        {
+          "id": "d",
+          "text": "Para indicar a los ciclistas que deben detenerse"
+        }
+      ],
+      "answer": "b",
+      "why": "Los semáforos peatonales \"pueden contar con sonido para indicarles a las personas no videntes que ya pueden cruzar la vía\".",
+      "src": "Señalamiento Sonoro",
+      "d": 1,
+      "tags": ["señales sonoras", "peatones"]
+    },
+    {
+      "id": "02-037",
+      "q": "Además de los oficiales de tránsito, ¿quiénes deben usar señales con las manos según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los ciclistas, porque no cuentan con direccionales"
+        },
+        {
+          "id": "b",
+          "text": "Los peatones, antes de cruzar la calzada"
+        },
+        {
+          "id": "c",
+          "text": "Los motociclistas, cuando circulan de noche"
+        },
+        {
+          "id": "d",
+          "text": "Los conductores de autobús, al detenerse en una parada"
+        }
+      ],
+      "answer": "a",
+      "why": "Los ciclistas, \"al no contar con direccionales\", deben usar sus manos para indicar la acción que van a realizar.",
+      "src": "Señalamiento Manual",
+      "d": 2,
+      "tags": ["señales manuales", "ciclistas"]
+    },
+    {
+      "id": "02-038",
+      "q": "Según el manual, ¿quién fija los límites de velocidad para la circulación de los vehículos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La Policía de Tránsito"
+        },
+        {
+          "id": "b",
+          "text": "El Consejo de Seguridad Vial (COSEVI)"
+        },
+        {
+          "id": "c",
+          "text": "Cada municipalidad en su cantón"
+        },
+        {
+          "id": "d",
+          "text": "La Dirección General de Ingeniería de Tránsito"
+        }
+      ],
+      "answer": "d",
+      "why": "\"Los límites de velocidad para la circulación de los vehículos serán fijados por la Dirección General de Ingeniería de Tránsito\".",
+      "src": "Las Velocidades",
+      "d": 1,
+      "tags": ["velocidad"]
+    },
+    {
+      "id": "02-039",
+      "q": "En una autopista sin señalización de velocidad, ¿cuál es la velocidad mínima que establece la ley?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 km/h"
+        },
+        {
+          "id": "b",
+          "text": "60 km/h"
+        },
+        {
+          "id": "c",
+          "text": "50 km/h"
+        },
+        {
+          "id": "d",
+          "text": "25 km/h"
+        }
+      ],
+      "answer": "c",
+      "why": "Sin señalización de velocidad, \"en autopista, la velocidad mínima será de cincuenta kilómetros por hora (50 km/h)\".",
+      "src": "Las Velocidades",
+      "d": 2,
+      "tags": ["velocidad"]
+    },
+    {
+      "id": "02-040",
+      "q": "Una persona conduce a 55 km/h en una zona urbana de alta densidad poblacional, por una vía sin señalización de velocidad. Según el manual, ¿qué ocurre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Va dentro del límite, que en ese caso es de 60 km/h"
+        },
+        {
+          "id": "b",
+          "text": "Va dentro del límite, que en ese caso es de 80 km/h"
+        },
+        {
+          "id": "c",
+          "text": "Excede el límite, que en ese caso es de 25 km/h"
+        },
+        {
+          "id": "d",
+          "text": "Excede el límite, que en ese caso es de 50 km/h"
+        }
+      ],
+      "answer": "d",
+      "why": "Donde no hay señalización el máximo es 60 km/h, pero \"en zona urbana de alta densidad poblacional, será de cincuenta kilómetros por hora (50 km/h)\".",
+      "src": "Las Velocidades",
+      "d": 3,
+      "tags": ["velocidad"]
+    },
+    {
+      "id": "02-041",
+      "q": "¿En cuál de los siguientes casos NO aplica el límite de 25 km/h que establece la ley?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En un paso peatonal alrededor de un centro educativo con estudiantes presentes"
+        },
+        {
+          "id": "b",
+          "text": "En una zona urbana de alta densidad poblacional sin señalización"
+        },
+        {
+          "id": "c",
+          "text": "En un paso peatonal alrededor de un centro de salud"
+        },
+        {
+          "id": "d",
+          "text": "En un paso peatonal donde se realiza una concentración masiva"
+        }
+      ],
+      "answer": "b",
+      "why": "El límite de 25 km/h aplica en pasos peatonales alrededor de planteles educativos con estudiantes presentes, centros de salud y concentraciones masivas; en zona urbana de alta densidad sin señalización el límite es 50 km/h.",
+      "src": "Las Velocidades",
+      "d": 3,
+      "tags": ["velocidad", "peatones"]
+    },
+    {
+      "id": "02-042",
+      "q": "Una persona que conduce reduce la velocidad para observar un accidente y causa congestionamiento vial. ¿Qué multa le corresponde según el manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una multa de categoría A"
+        },
+        {
+          "id": "b",
+          "text": "Una multa de categoría E"
+        },
+        {
+          "id": "c",
+          "text": "Una multa de categoría B"
+        },
+        {
+          "id": "d",
+          "text": "Una multa de categoría C"
+        }
+      ],
+      "answer": "b",
+      "why": "A quien \"cause congestionamiento vial al reducir la velocidad para observar un accidente o cualquier otro evento se le multará (categoría E)\".",
+      "src": "Las Velocidades",
+      "d": 2,
+      "tags": ["multas", "velocidad"]
+    },
+    {
+      "id": "02-043",
+      "q": "¿Cuál es la diferencia correcta entre la línea de centro y la línea de carril?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La de centro ordena un mismo sentido y es blanca; la de carril ordena sentidos diferentes y es amarilla"
+        },
+        {
+          "id": "b",
+          "text": "Ambas ordenan sentidos diferentes, pero la de centro es amarilla y la de carril es blanca"
+        },
+        {
+          "id": "c",
+          "text": "La de centro ordena sentidos diferentes y es blanca; la de carril ordena un mismo sentido y es amarilla"
+        },
+        {
+          "id": "d",
+          "text": "La de centro ordena sentidos diferentes y es amarilla; la de carril ordena un mismo sentido y es blanca"
+        }
+      ],
+      "answer": "d",
+      "why": "Línea de centro: ordena el tránsito en sentidos diferentes, color amarillo. Línea de carril: ordena carriles en el mismo sentido, color blanco.",
+      "src": "Señales Horizontales",
+      "d": 3,
+      "tags": ["demarcación", "carriles"]
+    }
+  ]
+}
