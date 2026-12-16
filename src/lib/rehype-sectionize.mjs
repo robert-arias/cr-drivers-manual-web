@@ -10,12 +10,19 @@
  * The chapter reader uses these blocks to page through one section at a time,
  * build the outline, and mark sections as read. Without JavaScript the sections
  * simply stack and the whole chapter reads top-to-bottom.
+ *
+ * A <SectionParent> label inside a section is lifted above its heading, and its
+ * text is recorded on the section as `data-parent`.
  */
 
 function toText(node) {
   if (node.type === 'text') return node.value;
   if (node.children) return node.children.map(toText).join('');
   return '';
+}
+
+function isSectionParent(node) {
+  return node.type === 'mdxJsxFlowElement' && node.name === 'SectionParent';
 }
 
 function slugify(str) {
@@ -50,6 +57,9 @@ export default function rehypeSectionize() {
           },
           children: [node],
         };
+      } else if (current && isSectionParent(node)) {
+        current.children.unshift(node);
+        current.properties['data-parent'] = toText(node).trim();
       } else if (current) {
         current.children.push(node);
       } else {

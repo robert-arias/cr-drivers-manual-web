@@ -22,6 +22,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "content:import": "node scripts/import-manual.mjs",
     "validate": "npm run check && npm run lint && npm run lint:css && npm run format:check",
     "prepare": "husky"
   },

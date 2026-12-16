@@ -3,3 +3,4 @@
 export { default as Keep } from './Keep.astro';
 export { default as Figure } from './Figure.astro';
 export { default as Quote } from './Quote.astro';
+export { default as SectionParent } from './SectionParent.astro';

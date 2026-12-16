@@ -342,6 +342,16 @@
 .chapter-section[hidden] {
   display: none;
 }
+/* Parent topic of a section split out of a longer one (see SectionParent). */
+.chapter-section > .section-parent {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ch-text);
+  margin: 0 0 8px;
+}
 .chapter-section > h2 {
   font-stretch: 106%;
   font-size: 34px;

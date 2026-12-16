@@ -1,0 +1,13 @@
+---
+/**
+ * SectionParent — a small label naming the larger topic a section belongs to.
+ *
+ * The manual import splits very long source sections into one reader section per
+ * sub-topic; each of those pages then carries the original section's title as
+ * this label, so "4. Intersecciones" still reads as part of "La conducción en
+ * la vía". rehype-sectionize lifts it above the section's heading. It is not
+ * filtered in Resumen mode.
+ */
+---
+
+<div class="section-parent"><slot /></div>

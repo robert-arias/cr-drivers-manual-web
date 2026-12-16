@@ -10,6 +10,31 @@ A chapter is **two files that share a slug**. The slug is the chapter's URL
 (`/capitulos/<slug>`) and the key that links the prose to its questions. Use a
 zero-padded, kebab-case name like `04-senales-horizontales`.
 
+## The manual chapters are imported, not hand-written
+
+The chapters transcribed from the official manual live in the `car-theory-md`
+repository (Markdown, one file per section, plus `preguntas/*.json`). Don't edit
+their generated `.mdx` here; edit the source and run:
+
+```sh
+npm run content:import   # reads ../car-theory-md/MD (override with MANUAL_DIR)
+```
+
+`scripts/import-manual.mjs` writes one `.mdx` per chapter folder and copies the
+question files. Two tags in the source control it:
+
+- `<Keep>` passes through to the reader's Resumen mode (see below).
+- `<Ignore>…</Ignore>` is removed before anything reaches the site: inline, e.g.
+  the numbering in `## <Ignore>4. </Ignore>Intersecciones`, or as a block with
+  each tag on its own line (the learning activities).
+
+Source sections longer than 175 lines (after `<Ignore>` is removed) with two or
+more `##` sub-topics are split into one reader section per sub-topic, each
+labelled with the original title through `<SectionParent>`.
+
+The rest of this guide describes the formats themselves, which also apply to
+any chapter you write by hand.
+
 ## 1. The prose — `src/content/chapters/<slug>.mdx`
 
 ```mdx
