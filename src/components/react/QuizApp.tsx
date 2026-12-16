@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { StudyManifest } from '@/lib/study';
-import type { Question } from '@/lib/types';
+import type { StudyManifest } from '@/study/manifest';
+import type { Question } from '@/study/types';
 import {
   DIFFICULTY_LABELS,
   QUIZ_CONFIG_KEY,

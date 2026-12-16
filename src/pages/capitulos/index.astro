@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import StartCta from '@/components/react/StartCta.tsx';
 import ChapterBadge from '@/components/react/ChapterBadge.tsx';
 import ProgressLine from '@/components/react/ProgressLine.tsx';
-import { getChapterNav } from '@/lib/study';
+import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
 
 const chapters = await getChapterNav();

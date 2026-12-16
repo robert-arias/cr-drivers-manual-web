@@ -1,6 +1,6 @@
 import { seenCount } from '@/progress/progress';
 import { useProgress } from '@/progress/useProgress';
-import type { ChapterNav } from '@/lib/study';
+import type { ChapterNav } from '@/study/chapters';
 
 /** The "Empezar / Continuar" button + hint on the chapter index. */
 export default function StartCta({ chapters }: { chapters: ChapterNav[] }) {

@@ -3,8 +3,8 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ChapterReader from '@/components/react/ChapterReader.tsx';
 import * as mdxComponents from '@/components/mdx';
-import { getChapters, getSections } from '@/lib/study';
-import { questionsFor } from '@/questions';
+import { getChapters, getSections } from '@/study/chapters';
+import { questionsFor } from '@/study/questions';
 import '@/styles/chapter.css';
 
 export async function getStaticPaths() {

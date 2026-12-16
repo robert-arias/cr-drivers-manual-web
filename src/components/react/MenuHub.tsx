@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { seenCount, isSectionSeen, type Progress } from '@/progress/progress';
 import { useProgress } from '@/progress/useProgress';
 import { loadPrefs, savePrefs, applyPrefs, type Prefs } from '@/prefs/prefs';
-import type { ChapterNav } from '@/lib/study';
+import type { ChapterNav } from '@/study/chapters';
 
 type Section = 'home' | 'capitulos' | 'practica' | 'acerca';
 

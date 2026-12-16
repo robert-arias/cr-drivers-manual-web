@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PracticeBuilder from '@/components/react/PracticeBuilder.tsx';
-import { buildManifest } from '@/lib/study';
+import { buildManifest } from '@/study/manifest';
 import '@/styles/practice.css';
 
 const manifest = await buildManifest();

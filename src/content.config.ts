@@ -7,7 +7,7 @@ import { glob } from 'astro/loaders';
  * `src/content/chapters`, generated (and git-ignored) by `npm run
  * content:import` from the content repository. Prose lives in the body (sections are `## H2`
  * headings); the practice questions for each chapter live in a separate file
- * under `src/questions/<slug>.ts` (see src/questions/index.ts).
+ * under `src/content/questions/<slug>.json` (see src/study/questions.ts).
  *
  * The entry `id` is the file name without extension, e.g.
  * `01-conceptos-y-generalidades`, which is also the URL slug (`/capitulos/<id>`).
@@ -72,7 +72,7 @@ const questionSchema = z
  * Questions — the practice pool. One JSON file per chapter under
  * `src/content/questions` (generated from the content repository by `npm run content:import`), each an
  * entry `{ chapter, questions[] }`. The chapter FK lives once at the file level;
- * the adapter (`questionsFor` in src/questions/index.ts) stamps it onto each
+ * the adapter (`questionsFor` in src/study/questions.ts) stamps it onto each
  * question as it flattens the pool.
  */
 const questions = defineCollection({

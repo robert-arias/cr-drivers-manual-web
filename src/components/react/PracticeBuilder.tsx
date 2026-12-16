@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { StudyManifest } from '@/lib/study';
+import type { StudyManifest } from '@/study/manifest';
 import {
   DIFFICULTY_LABELS,
   QUIZ_CONFIG_KEY,

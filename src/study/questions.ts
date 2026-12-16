@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import type { Question } from '@/lib/types';
+import type { Question } from './types';
 
 /**
  * Content adapter — the ONE place that knows where questions come from.

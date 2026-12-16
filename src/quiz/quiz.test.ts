@@ -8,8 +8,8 @@ import {
   sourceInfo,
   clock,
 } from './quiz';
-import type { StudyManifest, ManifestChapter } from '@/lib/study';
-import type { Question } from '@/lib/types';
+import type { StudyManifest, ManifestChapter } from '@/study/manifest';
+import type { Question } from '@/study/types';
 
 const q = (src: string, d?: 1 | 2 | 3): Question => ({
   id: `q-${src}`,

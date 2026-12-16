@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeTrackCta from '@/components/react/HomeTrackCta.tsx';
-import { getChapterNav } from '@/lib/study';
+import { getChapterNav } from '@/study/chapters';
 import { UPCOMING } from '@/site/upcoming';
 
 const chapters = await getChapterNav();

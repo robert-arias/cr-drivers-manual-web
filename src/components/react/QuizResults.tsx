@@ -1,4 +1,4 @@
-import type { StudyManifest } from '@/lib/study';
+import type { StudyManifest } from '@/study/manifest';
 import { chapterForSrc, clock, sourceInfo, type Answer, type QuizConfig } from '@/quiz/quiz';
 
 interface Props {

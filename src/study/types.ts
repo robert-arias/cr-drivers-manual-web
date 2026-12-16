@@ -9,7 +9,7 @@ export interface QuizOption {
 }
 
 /** A single practice/quiz question. Mirrors the `questions` content collection
- * (see src/content.config.ts) — the FE loads these via src/questions/index.ts. */
+ * (see src/content.config.ts) — the FE loads these via src/study/questions.ts. */
 export interface Question {
   /** Globally-unique, stable id (e.g. "01-03"). */
   id: string;
@@ -33,6 +33,3 @@ export interface Question {
   /** Optional analytics facets (empty for now). */
   tags?: string[];
 }
-
-/** Timer mode for a practice session. */
-export type TimerMode = 'off' | 'count' | 'race';

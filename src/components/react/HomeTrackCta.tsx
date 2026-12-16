@@ -1,6 +1,6 @@
 import { chaptersRead } from '@/progress/progress';
 import { useProgress } from '@/progress/useProgress';
-import type { ChapterNav } from '@/lib/study';
+import type { ChapterNav } from '@/study/chapters';
 
 interface Props {
   chapters: ChapterNav[];
