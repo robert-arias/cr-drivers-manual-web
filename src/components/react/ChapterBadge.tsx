@@ -12,7 +12,7 @@ export default function ChapterBadge({ slug, sections }: Props) {
   const p = useProgress();
   const ref = useRef<HTMLSpanElement>(null);
 
-  const seen = seenCount(p, slug);
+  const seen = seenCount(p, slug, sections);
   const done = isChapterRead(p, slug, sections);
   const state: 'new' | 'progress' | 'done' = done ? 'done' : seen ? 'progress' : 'new';
   const label = done ? 'Leído' : seen ? `En curso · ${seen}/${sections}` : 'Disponible';

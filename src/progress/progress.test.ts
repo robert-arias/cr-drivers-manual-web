@@ -43,9 +43,15 @@ describe('seenCount / isSectionSeen', () => {
     markSeen('a', 0);
     markSeen('a', 1);
     markSeen('a', 1); // idempotent
-    expect(seenCount(loadProgress(), 'a')).toBe(2);
+    expect(seenCount(loadProgress(), 'a', 3)).toBe(2);
     expect(isSectionSeen(loadProgress(), 'a', 0)).toBe(true);
     expect(isSectionSeen(loadProgress(), 'a', 5)).toBe(false);
+  });
+
+  it('ignores marks for sections the chapter no longer has', () => {
+    for (const i of [0, 3, 7]) markSeen('c', i);
+    expect(seenCount(loadProgress(), 'c', 7)).toBe(2);
+    expect(isChapterRead(loadProgress(), 'c', 2)).toBe(false);
   });
 });
 
@@ -76,9 +82,9 @@ describe('setSectionSeen / setChapterRead', () => {
   });
   it('marks or clears an entire chapter', () => {
     setChapterRead('b', 3, true);
-    expect(seenCount(loadProgress(), 'b')).toBe(3);
+    expect(seenCount(loadProgress(), 'b', 3)).toBe(3);
     setChapterRead('b', 3, false);
-    expect(seenCount(loadProgress(), 'b')).toBe(0);
+    expect(seenCount(loadProgress(), 'b', 3)).toBe(0);
   });
 });
 

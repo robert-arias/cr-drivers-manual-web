@@ -15,7 +15,7 @@ export default function ReadProgress({ bands }: { bands: Band[] }) {
   return (
     <div className="read-progress" aria-hidden="true">
       {bands.map((b) => {
-        const pct = b.sections ? Math.min(1, seenCount(p, b.slug) / b.sections) : 0;
+        const pct = b.sections ? seenCount(p, b.slug, b.sections) / b.sections : 0;
         return (
           <span
             key={b.num}

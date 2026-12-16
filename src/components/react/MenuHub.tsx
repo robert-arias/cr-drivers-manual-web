@@ -22,8 +22,10 @@ interface Props {
 export default function MenuHub({ chapters, upcoming, section }: Props) {
   const p = useProgress();
   const next = nextRead(chapters, p);
-  const anyRead = chapters.some((c) => seenCount(p, c.slug) > 0);
-  const readN = chapters.filter((c) => seenCount(p, c.slug) >= c.sectionCount).length;
+  const anyRead = chapters.some((c) => seenCount(p, c.slug, c.sectionCount) > 0);
+  const readN = chapters.filter(
+    (c) => seenCount(p, c.slug, c.sectionCount) >= c.sectionCount,
+  ).length;
   const last = lastScore(p, chapters);
 
   return (
@@ -61,7 +63,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
           <span className="hub-tile__title">Capítulos</span>
           <span className="hub-punches" aria-hidden="true">
             {chapters.map((c) => {
-              const n = seenCount(p, c.slug);
+              const n = seenCount(p, c.slug, c.sectionCount);
               const state = n >= c.sectionCount ? 'read' : n > 0 ? 'started' : 'open';
               return <span key={c.num} className="hub-punch" data-ch={c.num} data-state={state} />;
             })}
@@ -119,7 +121,7 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
 
 /** First chapter not fully read, at its first unread section. */
 function nextRead(chapters: ChapterNav[], p: Progress) {
-  const ch = chapters.find((c) => seenCount(p, c.slug) < c.sectionCount);
+  const ch = chapters.find((c) => seenCount(p, c.slug, c.sectionCount) < c.sectionCount);
   if (!ch) return null;
   let section = 0;
   while (section < ch.sectionCount - 1 && isSectionSeen(p, ch.slug, section)) section++;

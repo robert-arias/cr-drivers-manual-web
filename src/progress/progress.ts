@@ -50,15 +50,26 @@ export function onProgress(cb: (p: Progress) => void): () => void {
   };
 }
 
-/** How many sections of a chapter have been seen. */
-export function seenCount(p: Progress, slug: string): number {
-  const m = p.seen[slug];
-  return m ? Object.keys(m).length : 0;
+/**
+ * How many of a chapter's sections have been seen. Only indexes the chapter
+ * still has count: marks left over from sections that no longer exist (the
+ * chapter was re-imported with fewer) would otherwise read "8 de 7".
+ */
+export function seenCount(p: Progress, slug: string, sectionCount: number): number {
+  return countSeen(p.seen[slug], sectionCount);
+}
+
+/** Seen marks among indexes 0…sectionCount-1. */
+export function countSeen(m: Record<number, boolean> | undefined, sectionCount: number): number {
+  if (!m) return 0;
+  let n = 0;
+  for (let i = 0; i < sectionCount; i++) if (m[i]) n++;
+  return n;
 }
 
 /** Whether every section of a chapter has been seen (a chapter counts as read). */
 export function isChapterRead(p: Progress, slug: string, sectionCount: number): boolean {
-  return sectionCount > 0 && seenCount(p, slug) >= sectionCount;
+  return sectionCount > 0 && seenCount(p, slug, sectionCount) >= sectionCount;
 }
 
 /** How many of the given chapters are fully read. */

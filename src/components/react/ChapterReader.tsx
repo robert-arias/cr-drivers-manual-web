@@ -5,6 +5,7 @@ import {
   markSeen,
   setSectionSeen,
   setChapterRead,
+  countSeen,
   type Progress,
 } from '@/progress/progress';
 import { motionEnabled } from '@/prefs/prefs';
@@ -158,7 +159,7 @@ export default function ChapterReader({
   const total = sections.length;
   const grid = total > ROW_MAX;
   const gridCols = Math.ceil(total / Math.ceil(total / ROW_MAX));
-  const seenN = Object.keys(seen).length;
+  const seenN = countSeen(seen, total);
   const done = total > 0 && seenN >= total;
   const overview = index === OVERVIEW;
   const isLast = index === total - 1;

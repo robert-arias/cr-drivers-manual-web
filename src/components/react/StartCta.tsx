@@ -7,8 +7,9 @@ import { withBase } from '@/site/url';
 export default function StartCta({ chapters }: { chapters: ChapterNav[] }) {
   const p = useProgress();
 
-  const target = chapters.find((c) => seenCount(p, c.slug) < c.sectionCount) ?? chapters[0];
-  const anyRead = chapters.some((c) => seenCount(p, c.slug) > 0);
+  const target =
+    chapters.find((c) => seenCount(p, c.slug, c.sectionCount) < c.sectionCount) ?? chapters[0];
+  const anyRead = chapters.some((c) => seenCount(p, c.slug, c.sectionCount) > 0);
   const label = anyRead ? 'Continuar' : 'Empezar';
 
   if (!target) return null;
