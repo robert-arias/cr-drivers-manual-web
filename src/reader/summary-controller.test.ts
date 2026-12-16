@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { SummaryController } from './summary-controller';
 
 /** Build a section the way the reader receives it and split it into keep/drop. */
@@ -78,5 +78,64 @@ describe('SummaryController', () => {
     expect(s.querySelector('.keep-full')?.classList.contains('sum-drop')).toBe(true);
     expect(s.querySelector('p')?.classList.contains('sum-empty')).toBe(false);
     expect(summaryText(s)).toBe('Corto.');
+  });
+
+  describe('toggling while the animation runs', () => {
+    afterEach(() => vi.useRealTimers());
+
+    const section = () => {
+      const el = document.createElement('section');
+      el.innerHTML = '<p>Contexto. <span data-keep>Esencial.</span></p>';
+      return el;
+    };
+
+    it('stays in full text when turned off before the drop', async () => {
+      vi.useFakeTimers();
+      const ctl = new SummaryController(() => true);
+      const s = section();
+      const entering = ctl.enter(s);
+      expect(s.dataset.phase).toBe('redact');
+      const exiting = ctl.exit(s);
+      await vi.runAllTimersAsync();
+      await Promise.all([entering, exiting]);
+      expect(s.hasAttribute('data-mode')).toBe(false);
+      expect(s.hasAttribute('data-phase')).toBe(false);
+    });
+
+    it('stops a pending drop when the reader moves to another section', async () => {
+      vi.useFakeTimers();
+      const ctl = new SummaryController(() => true);
+      const s = section();
+      const entering = ctl.enter(s);
+      ctl.reset(s, false);
+      await vi.runAllTimersAsync();
+      await entering;
+      expect(s.hasAttribute('data-mode')).toBe(false);
+    });
+
+    it('comes back to full text with no phase left over', async () => {
+      vi.useFakeTimers();
+      const ctl = new SummaryController(() => true);
+      const s = section();
+      const entering = ctl.enter(s);
+      await vi.runAllTimersAsync();
+      await entering;
+      const exiting = ctl.exit(s);
+      expect(s.dataset.phase).toBe('erase');
+      await vi.runAllTimersAsync();
+      await exiting;
+      expect(s.hasAttribute('data-mode')).toBe(false);
+      expect(s.hasAttribute('data-phase')).toBe(false);
+    });
+
+    it('still lands in summary mode when left alone', async () => {
+      vi.useFakeTimers();
+      const ctl = new SummaryController(() => true);
+      const s = section();
+      const entering = ctl.enter(s);
+      await vi.runAllTimersAsync();
+      await entering;
+      expect(s.dataset.mode).toBe('summary');
+    });
   });
 });

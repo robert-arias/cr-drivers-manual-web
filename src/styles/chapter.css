@@ -446,6 +446,19 @@
 .chapter-section[data-mode='summary'] .sum-drop {
   display: none;
 }
+/* Whole blocks that summary mode hides (and the figures and quotes) fade with
+   the erase phase too, so on the way back they stay invisible while the kept
+   blocks open up around them, and only then return. */
+.chapter-section .sum-empty,
+.chapter-section [data-figure],
+.chapter-section [data-quote] {
+  transition: opacity 0.22s ease;
+}
+.chapter-section[data-phase='erase'] .sum-empty,
+.chapter-section[data-phase='erase'] [data-figure],
+.chapter-section[data-phase='erase'] [data-quote] {
+  opacity: 0;
+}
 .chapter-section[data-mode='summary'] [data-figure],
 .chapter-section[data-mode='summary'] [data-quote] {
   display: none;

@@ -6,8 +6,10 @@
  * "droppable". Entering summary mode:
  *   redact  — droppable fragments turn into black boxes (staggered)
  *   erase   — they fade out
- *   drop    — they collapse; surviving blocks fall into place (FLIP), Tetris-like
- * Figures and quotes are hidden wholesale. Exiting reverses it.
+ *   drop    — they collapse; the surviving blocks close up together (FLIP)
+ * Figures and quotes are hidden wholesale. Exiting runs it backwards: the
+ * blocks open up with the returning text invisible, it comes back as boxes,
+ * and the boxes turn back into text.
  *
  * Blocks nested inside a block (a sub-list, or the paragraphs of a loose list
  * item) are filtered on their own, never dropped wholesale by their parent.
@@ -46,6 +48,15 @@ const STRUCTURAL = new Set([
 function isStructural(node: Node): boolean {
   return node.nodeType === Node.ELEMENT_NODE && STRUCTURAL.has((node as HTMLElement).tagName);
 }
+
+/** Everything that holds a place in the section's flow, and so has to move
+ * with the text rather than jump (headings and rules included). */
+const MOVERS = 'p, li, hr, h3, h4, h5, h6, table, pre, [data-figure], [data-quote]';
+
+/** One curve per direction, shared by every block in a move. */
+const FALL = 'cubic-bezier(.6,.02,.9,.16)';
+const OPEN = 'cubic-bezier(.16,1,.3,1)';
+const MOVE_MS = 300;
 
 /** Containers whose visibility follows their contents. Everything else always shows. */
 const FILTERED = new Set(['P', 'LI', 'UL', 'OL', 'BLOCKQUOTE']);
@@ -155,71 +166,148 @@ export class SummaryController {
   }
 
   private targets(section: HTMLElement): HTMLElement[] {
-    return Array.from(section.querySelectorAll<HTMLElement>('p, li, [data-figure], [data-quote]'));
+    return Array.from(section.querySelectorAll<HTMLElement>(MOVERS));
   }
 
-  private measure(section: HTMLElement): number[] {
-    return this.targets(section).map((el) => el.getBoundingClientRect().top);
+  /** Bumped by every enter/exit/reset, so a run that was overtaken stops. */
+  private runs = new WeakMap<HTMLElement, number>();
+
+  private nextRun(section: HTMLElement): number {
+    const run = (this.runs.get(section) ?? 0) + 1;
+    this.runs.set(section, run);
+    return run;
   }
 
-  private flip(section: HTMLElement, prev: number[]): void {
+  private isCurrent(section: HTMLElement, run: number): boolean {
+    return this.runs.get(section) === run;
+  }
+
+  /**
+   * Apply a layout change (text dropped or restored) and slide the blocks that
+   * stay visible from where they were to where they land (FLIP).
+   *
+   * - The scroll is settled first: the first block that was on screen and stays
+   *   visible keeps its place, clamped to the new page length. Only then are
+   *   end positions measured, so each slide starts where the block really was.
+   * - Every block moves at once, on one curve. With the same timing for all,
+   *   the gap between two blocks only goes from its old size to its new one, so
+   *   text never passes over other text. (A staggered cascade let one block
+   *   reach a place the next one hadn't left yet.)
+   * - A nested block (a paragraph in a list item) moves by its own share only,
+   *   since it already rides along with its parent.
+   * - Blocks that appear or disappear are not moved here; the phases fade them.
+   */
+  private relayout(section: HTMLElement, change: () => void, easing: string): void {
     const els = this.targets(section);
-    let k = 0;
+    els.forEach((el) => el.getAnimations?.().forEach((a) => a.cancel()));
+    const before = els.map((el) => el.getBoundingClientRect());
+    const shownBefore = els.map((el) => el.offsetParent !== null);
+    const vh = window.innerHeight;
+
+    change();
+
+    const shown = els.map((el) => el.offsetParent !== null);
+    const stays = els.map((_, i) => shown[i] && shownBefore[i]);
+    const anchor = els.findIndex((_, i) => stays[i] && before[i].bottom > 0 && before[i].top < vh);
+    if (anchor >= 0) {
+      const drift = els[anchor].getBoundingClientRect().top - before[anchor].top;
+      const max = document.documentElement.scrollHeight - vh;
+      const y = Math.min(Math.max(window.scrollY + drift, 0), Math.max(max, 0));
+      if (Math.abs(y - window.scrollY) >= 1) window.scrollTo(0, y);
+    }
+
+    if (!this.motionOn()) return;
+    const delta = new Map<HTMLElement, number>();
     els.forEach((el, i) => {
-      if (prev[i] === undefined || el.offsetParent === null) return;
-      const delta = prev[i] - el.getBoundingClientRect().top;
-      if (Math.abs(delta) < 2) return;
+      if (stays[i]) delta.set(el, before[i].top - el.getBoundingClientRect().top);
+    });
+    els.forEach((el, i) => {
+      const d = delta.get(el);
+      if (d === undefined) return;
+      // Nearest moving ancestor inside the section: move relative to it.
+      let parent = el.parentElement;
+      while (parent && parent !== section && !delta.has(parent)) parent = parent.parentElement;
+      const own = d - (parent && parent !== section ? (delta.get(parent) ?? 0) : 0);
+      if (Math.abs(own) < 2) return;
+      // Off screen before and after: nothing to see.
+      const now = el.getBoundingClientRect();
+      const seen = (r: DOMRect) => r.bottom > 0 && r.top < vh;
+      if (!seen(before[i]) && !seen(now)) return;
       el.animate(
         [
-          { transform: `translateY(${delta}px)` },
-          { transform: `translateY(${delta * 0.05}px)`, offset: 0.86 },
+          { transform: `translateY(${own}px)` },
+          { transform: `translateY(${own * 0.05}px)`, offset: 0.86 },
           { transform: 'none' },
         ],
-        {
-          duration: 300,
-          delay: k * 65,
-          easing: 'cubic-bezier(.6,.02,.9,.16)',
-          fill: 'backwards',
-        },
+        { duration: MOVE_MS, easing, fill: 'backwards' },
       );
-      k++;
     });
   }
 
-  /** Enter summary mode. Returns when the animation has settled. */
+  /** Enter summary mode: redact, erase, then the kept blocks close up. */
   async enter(section: HTMLElement): Promise<void> {
     this.build(section);
+    const run = this.nextRun(section);
     if (!this.motionOn()) {
-      section.setAttribute('data-mode', 'summary');
+      this.relayout(section, () => section.setAttribute('data-mode', 'summary'), FALL);
       return;
     }
     section.setAttribute('data-phase', 'redact');
     await wait(560);
+    if (!this.isCurrent(section, run)) return;
     section.setAttribute('data-phase', 'erase');
     await wait(260);
-    const prev = this.measure(section);
-    section.setAttribute('data-mode', 'summary');
-    section.removeAttribute('data-phase');
-    this.flip(section, prev);
+    if (!this.isCurrent(section, run)) return;
+    this.relayout(
+      section,
+      () => {
+        section.setAttribute('data-mode', 'summary');
+        section.removeAttribute('data-phase');
+      },
+      FALL,
+    );
   }
 
-  /** Exit summary mode, restoring the full text. */
+  /**
+   * Exit summary mode, the same steps in reverse: the kept blocks open up with
+   * the returning text in place but invisible (the erase phase), it comes back
+   * as redaction bars, and the bars turn back into text.
+   */
   async exit(section: HTMLElement): Promise<void> {
     this.build(section);
+    const run = this.nextRun(section);
     if (!this.motionOn()) {
-      section.removeAttribute('data-mode');
-      section.removeAttribute('data-phase');
+      this.relayout(
+        section,
+        () => {
+          section.removeAttribute('data-mode');
+          section.removeAttribute('data-phase');
+        },
+        OPEN,
+      );
       return;
     }
-    const prev = this.measure(section);
-    section.removeAttribute('data-mode');
+    this.relayout(
+      section,
+      () => {
+        section.removeAttribute('data-mode');
+        section.setAttribute('data-phase', 'erase');
+      },
+      OPEN,
+    );
+    await wait(MOVE_MS + 20);
+    if (!this.isCurrent(section, run)) return;
+    section.setAttribute('data-phase', 'redact');
+    await wait(380);
+    if (!this.isCurrent(section, run)) return;
     section.removeAttribute('data-phase');
-    this.flip(section, prev);
   }
 
   /** Apply a mode with no animation (e.g. when switching sections). */
   reset(section: HTMLElement, summary: boolean): void {
     this.build(section);
+    this.nextRun(section);
+    this.targets(section).forEach((el) => el.getAnimations?.().forEach((a) => a.cancel()));
     section.removeAttribute('data-phase');
     if (summary) section.setAttribute('data-mode', 'summary');
     else section.removeAttribute('data-mode');
