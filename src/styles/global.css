@@ -389,8 +389,13 @@ button {
 }
 .punch__seg {
   position: relative;
+  /* Each pill can ask its own width (see the narrow-pill rules below). */
+  container-type: inline-size;
   flex: var(--w, 1) 1 0;
-  min-width: 14px;
+  /* Reading time sets the length, but a short section still gets a real pill,
+     twice as long as it is tall, so its punch and fold fit. When the track is
+     too narrow for that (--n pills), every pill gets an equal share instead. */
+  min-width: min(calc(var(--t-h) * 2), calc((100% - (var(--n, 1) - 1) * 4px) / var(--n, 1)));
   height: var(--t-h);
   border-radius: calc(var(--t-h) / 2);
   border: 1.5px solid var(--t-line);
@@ -454,15 +459,18 @@ button.punch__seg {
 .punch--grid .punch__seg {
   min-width: 0;
 }
-/* Narrow pills: a smaller fold, and a current-and-read punch that moves to
-   the left end instead of a fixed distance (which pushed it off the pill). */
-.punch--grid .punch__seg[data-here='true']::before {
-  width: calc(var(--t-h) * 0.65);
-  height: calc(var(--t-h) * 0.65);
-}
-.punch--grid .punch__seg[data-here='true'][data-seen='true']::after {
-  right: auto;
-  left: 3px;
+/* Narrow pills, in a dense grid or a tight strip: a smaller fold, and a
+   current-and-read punch that moves to the left end instead of a fixed
+   distance (which pushed it off the pill). Each pill queries its own width. */
+@container (width < 36px) {
+  .punch__seg[data-here='true']::before {
+    width: calc(var(--t-h) * 0.65);
+    height: calc(var(--t-h) * 0.65);
+  }
+  .punch__seg[data-here='true'][data-seen='true']::after {
+    right: auto;
+    left: 3px;
+  }
 }
 
 /* =============================================================================

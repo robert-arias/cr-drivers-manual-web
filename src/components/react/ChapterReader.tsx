@@ -272,7 +272,10 @@ export default function ChapterReader({
           </h1>
           <ol
             className={`punch masthead__track${grid ? ' punch--grid' : ''}`}
-            style={grid ? { ['--cols' as string]: gridCols } : undefined}
+            style={{
+              ['--n' as string]: total,
+              ...(grid ? { ['--cols' as string]: gridCols } : {}),
+            }}
             aria-label="Secciones"
           >
             {sections.map((s, j) => (
