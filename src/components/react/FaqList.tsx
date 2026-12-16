@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Faq } from '@/lib/types';
+import type { Faq } from '@/site/faqs';
 
 /** The accordion on the "Acerca de" page. */
 export default function FaqList({ faqs }: { faqs: Faq[] }) {

@@ -34,18 +34,5 @@ export interface Question {
   tags?: string[];
 }
 
-/** A chapter that has not been published yet (shown greyed-out in the index). */
-export interface UpcomingChapter {
-  num: string;
-  title: string;
-  blurb: string;
-}
-
-/** One FAQ entry on the "Acerca de" page. `a` is a list of paragraphs. */
-export interface Faq {
-  q: string;
-  a: string[];
-}
-
 /** Timer mode for a practice session. */
 export type TimerMode = 'off' | 'count' | 'race';

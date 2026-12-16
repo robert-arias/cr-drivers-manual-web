@@ -1,31 +1,8 @@
-import type { Faq, UpcomingChapter } from './types';
-
-/** Site-wide constants. */
-export const SITE = {
-  /** Full wordmark, shown in the header on wide screens. */
-  wordmark: 'Manual de Conducción',
-  /** Short wordmark, shown on phones. */
-  wordmarkShort: 'Manual',
-  track: 'Teórico · Costa Rica',
-  law: 'Ley de Tránsito 9078 · Manual del conductor',
-  footer: 'Contenido de estudio basado en la Ley de Tránsito 9078 · Código disponible',
-} as const;
-
-/** localStorage keys. Bump the version suffix to invalidate old data. */
-export const STORAGE = {
-  progress: 'cr-manual-progress-v1',
-  prefs: 'cr-manual-prefs-v1',
-} as const;
-
-/** Primary navigation, rendered in the header. */
-export const NAV = [
-  { href: '/capitulos', label: 'Capítulos', match: /^\/capitulos/ },
-  { href: '/practica', label: 'Práctica', match: /^\/practica/ },
-  { href: '/acerca', label: 'Acerca de', match: /^\/acerca/ },
-] as const;
-
-/** Chapters that are announced but not yet written (greyed-out in the index). */
-export const UPCOMING: UpcomingChapter[] = [];
+/** One FAQ entry on the "Acerca de" page. `a` is a list of paragraphs. */
+export interface Faq {
+  q: string;
+  a: string[];
+}
 
 /** FAQ entries for the "Acerca de" page. */
 export const FAQS: Faq[] = [

@@ -1,4 +1,4 @@
-import { STORAGE } from './config';
+import { STORAGE } from '@/site/storage';
 
 export type Theme = 'light' | 'dark';
 

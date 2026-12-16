@@ -1,4 +1,4 @@
-import { STORAGE } from './config';
+import { STORAGE } from '@/site/storage';
 
 export interface Score {
   correct: number;

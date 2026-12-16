@@ -13,7 +13,7 @@ import {
   setScore,
   type Progress,
 } from './progress';
-import { STORAGE } from './config';
+import { STORAGE } from '@/site/storage';
 
 beforeEach(() => localStorage.clear());
 

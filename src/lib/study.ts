@@ -1,7 +1,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { questionsFor } from '@/questions';
 import type { Question } from './types';
-import { SITE } from './config';
+import { SITE } from '@/site/site';
 
 export type ChapterEntry = CollectionEntry<'chapters'>;
 

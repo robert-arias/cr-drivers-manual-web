@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeTrackCta from '@/components/react/HomeTrackCta.tsx';
 import { getChapterNav } from '@/lib/study';
-import { UPCOMING } from '@/lib/config';
+import { UPCOMING } from '@/site/upcoming';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;

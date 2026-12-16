@@ -4,7 +4,7 @@ import StartCta from '@/components/react/StartCta.tsx';
 import ChapterBadge from '@/components/react/ChapterBadge.tsx';
 import ProgressLine from '@/components/react/ProgressLine.tsx';
 import { getChapterNav } from '@/lib/study';
-import { UPCOMING } from '@/lib/config';
+import { UPCOMING } from '@/site/upcoming';
 
 const chapters = await getChapterNav();
 const total = chapters.length + UPCOMING.length;
