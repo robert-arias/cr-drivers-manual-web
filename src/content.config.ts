@@ -3,8 +3,16 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /**
+ * Entry id = the file name without folder or extension, so the chapters and
+ * questions generated into `manual/` (see scripts/import-manual.mjs) keep the
+ * same ids, and URLs, as files at the top level.
+ */
+const fileId = ({ entry }: { entry: string }) => entry.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+
+/**
  * Chapters — the study content. One MDX file per chapter under
- * `src/content/chapters`. Prose lives in the body (sections are `## H2`
+ * `src/content/chapters`: hand-written ones at the top level, the manual's in
+ * the git-ignored `manual/` folder written by `npm run content:import`. Prose lives in the body (sections are `## H2`
  * headings); the practice questions for each chapter live in a separate file
  * under `src/questions/<slug>.ts` (see src/questions/index.ts).
  *
@@ -12,7 +20,7 @@ import { glob } from 'astro/loaders';
  * `01-que-es-conducir`, which is also the URL slug (`/capitulos/<id>`).
  */
 const chapters = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/chapters' }),
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/chapters', generateId: fileId }),
   schema: z.object({
     /** Zero-padded chapter number shown in the UI, e.g. "01". */
     num: z.string(),
@@ -75,7 +83,7 @@ const questionSchema = z
  * question as it flattens the pool.
  */
 const questions = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/questions' }),
+  loader: glob({ pattern: '**/*.json', base: './src/content/questions', generateId: fileId }),
   schema: z.object({
     /** Chapter slug these questions belong to (FK → chapters collection). */
     chapter: z.string(),

@@ -12,16 +12,20 @@ zero-padded, kebab-case name like `04-senales-horizontales`.
 
 ## The manual chapters are imported, not hand-written
 
-The chapters transcribed from the official manual live in the `car-theory-md`
-repository (Markdown, one file per section, plus `preguntas/*.json`). Don't edit
-their generated `.mdx` here; edit the source and run:
+The chapters transcribed from the official manual live in the `cr-drivers-manual-content`
+repository (Markdown, one file per section, plus `preguntas/*.json`). They are
+never committed here: `scripts/import-manual.mjs` generates them into the
+git-ignored `src/content/chapters/manual/` and `src/content/questions/manual/`,
+rebuilding both folders on every run. It runs on `npm install`, `npm run dev`
+and `npm run build` (skipped with a warning if `../cr-drivers-manual-content` is missing),
+and strictly in CI. To pick up source edits while the dev server runs:
 
 ```sh
-npm run content:import   # reads ../car-theory-md/MD (override with MANUAL_DIR)
+npm run content:import   # reads ../cr-drivers-manual-content/MD (override with MANUAL_DIR)
 ```
 
-`scripts/import-manual.mjs` writes one `.mdx` per chapter folder and copies the
-question files. Two tags in the source control it:
+Entry ids ignore the `manual/` folder, so a generated chapter's slug is still its
+source folder name. Two tags in the source control it:
 
 - `<Keep>` passes through to the reader's Resumen mode (see below).
 - `<Ignore>…</Ignore>` is removed before anything reaches the site: inline, e.g.

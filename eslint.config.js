@@ -10,7 +10,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist/', '.astro/', 'node_modules/', 'public/'] },
+  { ignores: ['dist/', '.astro/', 'node_modules/', 'public/', '.content-src/'] },
 
   // Base JS + TypeScript (non-type-aware; fast, no project service needed).
   js.configs.recommended,

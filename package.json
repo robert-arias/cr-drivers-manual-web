@@ -1,5 +1,5 @@
 {
-  "name": "car-theory-fe",
+  "name": "cr-drivers-manual-web",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -8,8 +8,10 @@
     "node": ">=24"
   },
   "scripts": {
+    "predev": "node scripts/import-manual.mjs --optional",
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/import-manual.mjs --optional",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -23,6 +25,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "content:import": "node scripts/import-manual.mjs",
+    "postinstall": "node scripts/import-manual.mjs --optional",
     "validate": "npm run check && npm run lint && npm run lint:css && npm run format:check",
     "prepare": "husky"
   },

@@ -18,3 +18,9 @@ pnpm-debug.log*
 # Impeccable working files (screenshots, session cache)
 .impeccable/review/
 .impeccable/hook.cache.json
+
+# Generated from car-theory-md by `npm run content:import` (never committed)
+src/content/chapters/manual/
+src/content/questions/manual/
+# car-theory-md checkout used by CI
+.content-src/

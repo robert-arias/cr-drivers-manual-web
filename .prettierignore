@@ -2,6 +2,7 @@ dist/
 .astro/
 node_modules/
 .claude/
+.content-src/
 package-lock.json
 *.md
 # Chapter prose is hand-authored; keep the formatter out of content.

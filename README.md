@@ -40,25 +40,39 @@ for the full picture.
 **Prerequisites:** [Node.js](https://nodejs.org) — the version is pinned in
 [`.nvmrc`](.nvmrc) (run `nvm use` to match it). npm comes with Node.
 
+The manual's chapters and questions are not committed here: they come from the
+[cr-drivers-manual-content](https://github.com/robert-arias/cr-drivers-manual-content)
+repository, which must be cloned **next to** this one.
+
 ```bash
-git clone <this-repo>
-cd car-theory-fe
+git clone https://github.com/robert-arias/cr-drivers-manual-content.git
+git clone https://github.com/robert-arias/cr-drivers-manual-web.git
+cd cr-drivers-manual-web
 nvm use            # optional: switch to the pinned Node version
-npm install
-npm run dev        # http://localhost:4321
+npm install        # also imports the content from ../cr-drivers-manual-content
+npm run dev        # re-imports, then http://localhost:4321
 ```
+
+`npm install`, `npm run dev` and `npm run build` import the content into the
+git-ignored `src/content/*/manual/` folders. Without the content checkout they
+skip the import with a warning and the site shows only the hand-written sample
+chapters. Run `npm run content:import` after changing the content while the dev
+server is running, or set `MANUAL_DIR` to use a checkout somewhere else.
 
 ### Scripts
 
 | Command | What it does |
 | --- | --- |
+| `npm run content:import` | Import chapters and questions from `../cr-drivers-manual-content` |
 | `npm run dev` | Start the dev server with hot reload |
 | `npm run build` | Build the static site to `./dist` |
 | `npm run preview` | Serve the production build locally |
 | `npm run check` | Type-check `.astro` / `.ts` / `.tsx` |
 
-The build output in `dist/` is fully static — host it on any static host
-(Netlify, Cloudflare Pages, GitHub Pages, S3, …). No server or database.
+The build output in `dist/` is fully static — host it on any static host. No
+server or database. CI (`.github/workflows/ci.yml`) checks out the content repository,
+imports it, validates, tests and builds, and deploys `main` to GitHub Pages; the
+settings it needs are listed at the top of that file.
 
 ## Contributing
 

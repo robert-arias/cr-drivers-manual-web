@@ -27,22 +27,36 @@ interface ChapterFile {
   questions: Q[];
 }
 
+/**
+ * Files by name (`<slug>.ext` → path), searched recursively: the manual's
+ * chapters and questions are generated into a `manual/` subfolder.
+ */
+function filesIn(dir: string, ext: string): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const rel of readdirSync(dir, { recursive: true }) as string[]) {
+    if (rel.endsWith(ext)) found.set(rel.replace(/^.*\//, ''), `${dir}/${rel}`);
+  }
+  return found;
+}
+const questionFiles = filesIn(questionsDir, '.json');
+const chapterFiles = filesIn(chaptersDir, '.mdx');
+
 /** Load one chapter's question file `{ chapter, questions[] }`. */
 function loadFile(file: string): ChapterFile {
-  return JSON.parse(readFileSync(`${questionsDir}/${file}`, 'utf8')) as ChapterFile;
+  return JSON.parse(readFileSync(questionFiles.get(file)!, 'utf8')) as ChapterFile;
 }
 
 /** Raw `## ` headings (not `###`), trimmed — mirrors the section titles. */
 function sectionTitles(slug: string): string[] {
-  const file = `${chaptersDir}/${slug}.mdx`;
-  if (!existsSync(file)) return [];
+  const file = chapterFiles.get(`${slug}.mdx`);
+  if (!file || !existsSync(file)) return [];
   return readFileSync(file, 'utf8')
     .split('\n')
     .map((line) => /^##(?!#)\s+(.+?)\s*$/.exec(line)?.[1])
     .filter((t): t is string => Boolean(t));
 }
 
-const files = readdirSync(questionsDir).filter((f) => f.endsWith('.json'));
+const files = [...questionFiles.keys()];
 
 describe('question ↔ chapter-heading coupling', () => {
   it('ships at least one question file', () => {

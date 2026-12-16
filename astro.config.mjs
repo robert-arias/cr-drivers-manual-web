@@ -6,12 +6,15 @@ import sitemap from '@astrojs/sitemap';
 import rehypeSectionize from './src/lib/rehype-sectionize.mjs';
 import remarkKeep from './src/lib/remark-keep.mjs';
 
-// Update this to the production URL when deploying (used by sitemap + canonical links).
-const SITE = 'https://manual-de-conduccion.example';
+// Production URL (sitemap + canonical links) and path prefix. CI sets both from
+// GitHub Pages; locally they fall back to a placeholder origin and no prefix.
+const SITE = process.env.SITE_URL || 'https://manual-de-conduccion.example';
+const BASE = process.env.BASE_PATH || undefined;
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
+  base: BASE,
   // Static Site Generation: every page is prerendered to HTML at build time.
   // Interactive parts ship as hydrated React islands (client:* directives).
   output: 'static',

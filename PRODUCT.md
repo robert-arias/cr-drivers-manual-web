@@ -35,7 +35,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 - **State:** reading progress, quiz scores, and preferences live in `localStorage` only. Clearing site data resets progress.
 - **Preferences:** light/dark theme, reduced-motion toggle, sound toggle.
 - **Static only:** Astro SSG with React islands; pages must work as plain HTML with JavaScript disabled, except the quiz itself. No server, no database.
-- **Content pipeline:** chapter and question source of truth is the separate `car-theory-md` repo, synced into this one. Content contributors edit Markdown/JSON, never app code.
+- **Content pipeline:** chapter and question source of truth is the separate `cr-drivers-manual-content` repo, synced into this one. Content contributors edit Markdown/JSON, never app code.
 - **Future, deliberately deferred:** a separate Rust backend for optional accounts and analytics (progress sync, weak topics), and paid add-ons developed outside this repo. Design should leave room for an optional sign-in and paid extras, but **must never gate or degrade the free study material**.
 - **License:** FSL-1.1-ALv2 (source-available; each release becomes Apache-2.0 after two years).
 - **Terminology:** *capítulo*, *sección*, *modo Resumen*, *Práctica*, *Examen de práctica*, *Fuente*, *Licencia B1 / A*, *Teórico · Costa Rica*.
