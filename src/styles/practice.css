@@ -6,6 +6,8 @@
 
 /* --- Builder page --------------------------------------------------------- */
 .practice {
+  /* Full width up to the max, not the width of whatever has loaded so far. */
+  width: 100%;
   max-width: 860px;
   margin: 0 auto;
   padding: 56px var(--gutter) 96px;
@@ -249,34 +251,126 @@
   color: var(--soft);
 }
 
-.recent__row {
+/* --- Advanced: filter by history ----------------------------------------- */
+.advanced {
+  margin-top: 36px;
+  border-top: 1.5px solid var(--line);
+}
+.advanced__summary {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 14px 0 4px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
 }
-.recent__name {
-  color: var(--body);
+.advanced__summary::-webkit-details-marker {
+  display: none;
 }
-.recent__score {
+.advanced__title {
+  margin: 0;
+  font-size: 20px;
+}
+.advanced__summary:hover .advanced__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+/* The active filter stays visible while the section is shut. */
+.advanced__tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-display);
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  font-size: 13px;
 }
-.recent__score[data-tier='good'] {
-  color: var(--ok);
+.advanced__chev {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  color: var(--ink);
+  transition: transform 0.28s var(--snap);
 }
-.recent__score[data-tier='low'] {
-  color: var(--bad);
+.advanced[open] .advanced__chev {
+  transform: rotate(180deg);
+}
+.advanced__body {
+  padding: 8px 0 4px;
+}
+.advanced__label {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-stretch: 106%;
+}
+.advanced__hint {
+  margin: 0 0 14px;
+  max-width: 36em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.chip-row--filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.filter-chip__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.filter-chip[data-on='true'] .chip__count {
+  background: color-mix(in srgb, var(--paper) 18%, var(--ink));
+  color: var(--paper);
+}
+.advanced__link {
+  display: inline-block;
+  margin-top: 14px;
+}
+@media (width <= 479px) {
+  .chip-row--filters {
+    grid-template-columns: 1fr;
+  }
+  /* Keep the hint under the label: the timer-chip phone row layout doesn't fit four. */
+  .filter-chip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.recent .history-list {
+  border-top: none;
+}
+.recent__all {
+  display: inline-block;
+  margin-top: 14px;
 }
 
 /* --- Quiz ----------------------------------------------------------------- */
 .quiz-loading {
   min-height: 60vh;
+}
+/* client:only islands render nothing until their script runs. This fallback
+   holds the space meanwhile, so the footer doesn't sit under the header and
+   then jump away when the content arrives. */
+.island-hold {
+  min-height: 100svh;
+}
+/* What a client:only island draws from storage arrives with a short fade
+   rather than popping in (off with reduced motion, via the global rules). */
+.island-in {
+  animation: island-in 0.22s var(--out) both;
+}
+@keyframes island-in {
+  from {
+    opacity: 0;
+  }
 }
 .quiz,
 .results {
@@ -438,10 +532,10 @@
     opacity 0.2s ease,
     transform 0.2s var(--snap);
 }
-.option:not(:disabled):hover {
+.option:not(:disabled, .option--static):hover {
   background: var(--paper-2);
 }
-.option:not(:disabled):active {
+.option:not(:disabled, .option--static):active {
   transform: scale(0.99);
 }
 .option:disabled {
@@ -720,6 +814,11 @@ p.verdict__source-link {
 .results__tick[data-ok='true'] {
   background: var(--on-ch);
 }
+/* Not reached: the run was left before this question. */
+.results__tick[data-ok='none'] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--on-ch) 45%, transparent);
+}
 .results__tick[data-ok='true']::after {
   content: '';
   position: absolute;
@@ -782,7 +881,7 @@ p.verdict__source-link {
 
 .results__review-title {
   font-size: 24px;
-  margin: 40px 0 6px;
+  margin: 0;
 }
 .results__review {
   list-style: none;
@@ -794,7 +893,6 @@ p.verdict__source-link {
   display: flex;
   gap: 16px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
 }
 .results__mark {
   display: inline-flex;
@@ -853,10 +951,475 @@ p.verdict__source-link {
   }
 }
 
+/* --- Review: one disclosure per answer ------------------------------------ */
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 40px 0 4px;
+}
+.review__hint {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--mute);
+}
+.review__filter {
+  display: flex;
+  gap: 6px;
+}
+
+/* Segmented filter: outlined, ink when pressed. */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--r-ctl);
+  border: 1.5px solid var(--rule-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--soft);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.seg:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+.seg[aria-pressed='true'] {
+  border-color: var(--line);
+  background: var(--ink);
+  color: var(--paper);
+}
+.seg__count {
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: center;
+}
+.seg[aria-pressed='true'] .seg__count {
+  background: color-mix(in srgb, var(--paper) 18%, var(--ink));
+  color: var(--paper);
+}
+
+.review__item {
+  border-bottom: 1px solid var(--rule);
+}
+.review__summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
+}
+.review__summary::-webkit-details-marker {
+  display: none;
+}
+.review__summary:hover .results__q {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.review__chev {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 2px 0 0 auto;
+  color: var(--mute);
+  transition: transform 0.28s var(--snap);
+}
+.review__summary:hover .review__chev,
+.review__details[open] .review__chev {
+  color: var(--ink);
+}
+.review__details[open] .review__chev {
+  transform: rotate(180deg);
+}
+/* Open, the options show the answer; the summary's answer line would repeat it. */
+.review__details[open] .review__summary .results__correct {
+  display: none;
+}
+/* The detail lines up with the question text, past the mark column. */
+.review__detail {
+  padding: 0 0 22px 120px;
+}
+.review__options {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.option--static {
+  min-height: 50px;
+  padding: 9px 14px 9px 10px;
+  gap: 12px;
+}
+.option--static .option__key {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.option--static .option__text {
+  font-size: 16px;
+}
+/* A wrong pick is slashed, not just tinted (state is a mark). */
+.option--static.option--wrong .option__key {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bad-field) 0 3px,
+    color-mix(in srgb, var(--bad-field) 55%, var(--paper)) 3px 6px
+  );
+}
+.review__timeout {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--bad);
+}
+.review__why {
+  margin: 0 0 12px;
+  max-width: 38em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--body);
+  text-wrap: pretty;
+}
+@media (width <= 479px) {
+  .review__summary {
+    display: grid;
+    grid-template-columns: 1fr 20px;
+  }
+  .review__summary .results__body {
+    grid-column: 1 / -1;
+  }
+  .review__chev {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .review__detail {
+    padding-left: 0;
+  }
+}
+
 .results__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 14px;
   margin-top: 32px;
+}
+.results__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-left: 6px;
+}
+.results__when {
+  font-weight: 700;
+}
+
+/* Inline two-step confirm for deleting history: no modal. */
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.confirm__ask {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+}
+.confirm__yes {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--r-ctl);
+  border: 2px solid var(--bad);
+  background: var(--bad-bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--bad);
+}
+.confirm__yes:hover {
+  background: var(--bad);
+  color: var(--paper);
+}
+
+/* --- History (/practica/historial) ---------------------------------------- */
+/* Ink sticker link to practise the failed questions (like the home practice link). */
+.history-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 26px 28px 24px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.history-cta:hover {
+  color: var(--on-ch);
+  background: color-mix(in srgb, var(--ch) 88%, var(--on-ch));
+}
+.history-cta:focus-visible {
+  outline-color: var(--ink);
+}
+.history-cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.history-cta__title {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.history-cta__desc {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 32em;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--on-ch) 82%, var(--ch));
+}
+.history-cta__go {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: var(--r-ctl);
+  background: var(--on-ch);
+  color: var(--ch);
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: 16px;
+}
+.history-cta__go svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s var(--snap);
+}
+.history-cta:hover .history-cta__go svg {
+  transform: translateX(3px);
+}
+.history-cta:active .history-cta__go {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* What the history adds up to across the question bank. */
+.history-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 28px 0 0;
+  padding: 16px 0;
+  border-top: 1.5px solid var(--line);
+  border-bottom: 1px solid var(--rule);
+}
+.history-bank dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--soft);
+}
+.history-bank dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.history-bank__of {
+  font-size: 16px;
+  font-stretch: 110%;
+  font-weight: 800;
+  color: var(--soft);
+}
+
+.history-day__title {
+  font-size: 20px;
+  margin: 36px 0 10px;
+}
+.history-day__title::first-letter {
+  text-transform: uppercase;
+}
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--line);
+}
+.history-list > li {
+  border-bottom: 1px solid var(--rule);
+}
+.history-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+.history-row:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+/* Chapter sets carry the chapter's mini sticker (colour with its numeral);
+   mixed sets an ink tile. */
+.history-row__ch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--ch);
+  color: var(--on-ch);
+  font-size: 17px;
+}
+.history-row__ch--mix {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 13px;
+}
+.history-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.history-row__name {
+  font-family: var(--font-display);
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.history-row__meta {
+  font-size: 14px;
+  color: var(--mute);
+}
+.history-row__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.history-row__score[data-tier='good'] {
+  color: var(--ok);
+}
+.history-row__score[data-tier='low'] {
+  color: var(--bad);
+}
+.history-row__pct {
+  font-size: 13px;
+  font-weight: 700;
+  font-stretch: 100%;
+  color: var(--soft);
+}
+.history-row__chev {
+  width: 20px;
+  height: 20px;
+  color: var(--mute);
+  transition: transform 0.18s var(--snap);
+}
+.history-row:hover .history-row__chev {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.history-empty {
+  padding-top: 22px;
+  border-top: 1.5px solid var(--line);
+}
+.history-empty__title {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+.history-empty__text {
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--soft);
+  max-width: 32em;
+}
+
+.history-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--line);
+}
+.history-foot__note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+@media (width <= 619px) {
+  .history-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px 20px;
+  }
+  .history-cta__title {
+    font-size: 22px;
+  }
+  .history-bank {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 12px 22px;
+  }
+  .history-bank dd {
+    font-size: 24px;
+  }
+}
+@media (width <= 479px) {
+  .history-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 2px;
+  }
+  .history-row__ch {
+    width: 36px;
+    height: 30px;
+    font-size: 15px;
+  }
+  .history-row__chev {
+    display: none;
+  }
 }

@@ -5,15 +5,15 @@ import {
   DIFFICULTY_LABELS,
   QUIZ_CONFIG_KEY,
   clock,
-  correctText,
   directSet,
   parseCount,
+  shuffleOptions,
   sourceInfo,
   trackBlock,
-  type Answer,
   type QuizConfig,
 } from '@/quiz/quiz';
 import { setScore } from '@/progress/progress';
+import { newAttemptId, recordAttempt, type Attempt, type AttemptAnswer } from '@/history/history';
 import { motionEnabled, soundEnabled } from '@/prefs/prefs';
 import { blip } from '@/quiz/feedback-sound';
 import { useQuizKeyboard } from '@/quiz/useQuizKeyboard';
@@ -22,27 +22,50 @@ import NewTabIcon from './NewTabIcon';
 import QuizResults from './QuizResults';
 import { withBase } from '@/site/url';
 
+/** One pass through a config: its own id, start time, and option order. */
+interface Run {
+  id: string;
+  at: number;
+  questions: Question[];
+}
+
+const newRun = (config: QuizConfig): Run => ({
+  id: newAttemptId(),
+  at: Date.now(),
+  questions: shuffleOptions(config.questions),
+});
+
 export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   const [config, setConfig] = useState<QuizConfig | null>(null);
+  const [run, setRun] = useState<Run | null>(null);
   const [view, setView] = useState<'quiz' | 'results'>('quiz');
   const [qIndex, setQIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [answers, setAnswers] = useState<AttemptAnswer[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [qLeft, setQLeft] = useState(30);
   const confetti = useConfetti();
   const pickedRef = useRef<number | null>(picked);
   pickedRef.current = picked;
+  // The timer's interval outlives renders; these keep its callbacks current.
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
+  const elapsedRef = useRef(elapsed);
+  elapsedRef.current = elapsed;
 
   // --- Session bootstrap ----------------------------------------------------
   useEffect(() => {
+    const begin = (c: QuizConfig) => {
+      setConfig(c);
+      setRun(newRun(c));
+    };
     const params = new URLSearchParams(location.search);
 
     const set = params.get('set');
     if (set) {
       const direct = directSet(set, parseCount(params.get('n')), manifest);
       if (direct) {
-        setConfig(direct);
+        begin(direct);
         return;
       }
     }
@@ -50,7 +73,7 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     try {
       const raw = sessionStorage.getItem(QUIZ_CONFIG_KEY);
       if (raw) {
-        setConfig(JSON.parse(raw) as QuizConfig);
+        begin(JSON.parse(raw) as QuizConfig);
         return;
       }
     } catch {
@@ -59,8 +82,32 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     location.replace(withBase('/practica'));
   }, [manifest]);
 
-  const questions = config?.questions ?? [];
+  const questions = run?.questions ?? [];
   const q: Question | undefined = questions[qIndex];
+
+  /** The run as the history stores it. */
+  const attemptOf = (list: AttemptAnswer[], done: boolean): Attempt | null =>
+    config && run
+      ? {
+          id: run.id,
+          at: run.at,
+          set: config.set,
+          name: config.name,
+          timerMode: config.timerMode,
+          questions: run.questions.map((x) => x.id),
+          answers: list,
+          elapsed: elapsedRef.current,
+          done,
+        }
+      : null;
+
+  const answer = (a: AttemptAnswer) => {
+    const list = [...answersRef.current, a];
+    answersRef.current = list;
+    setAnswers(list);
+    const attempt = attemptOf(list, false);
+    if (attempt) recordAttempt(attempt);
+  };
 
   // --- Timer ----------------------------------------------------------------
   useEffect(() => {
@@ -99,17 +146,14 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     if (right) blip(660, 0.08, soundEnabled());
     else blip(320, 0.12, soundEnabled());
     setPicked(i);
-    setAnswers((a) => [...a, { q: q.q, ok: right, correct: correctText(q), src: q.src }]);
+    answer({ id: q.id, pick: q.options[i].id, ok: right, order: q.options.map((o) => o.id) });
   }
 
   function timeout() {
     if (pickedRef.current !== null || !q) return;
     blip(320, 0.14, soundEnabled());
     setPicked(-1);
-    setAnswers((a) => [
-      ...a,
-      { q: q.q, ok: false, correct: correctText(q), src: q.src, timedOut: true },
-    ]);
+    answer({ id: q.id, pick: null, ok: false, order: q.options.map((o) => o.id) });
   }
 
   function next() {
@@ -117,6 +161,8 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     if (qIndex + 1 >= questions.length) {
       const correct = answers.filter((a) => a.ok).length;
       setScore(config.set, { correct, total: answers.length });
+      const attempt = attemptOf(answers, true);
+      if (attempt) recordAttempt(attempt);
       setView('results');
     } else {
       setQIndex((i) => i + 1);
@@ -126,12 +172,17 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
     window.scrollTo({ top: 0 });
   }
 
+  /** Same questions, same order, options shuffled again: a new run. */
   function retry() {
+    if (!config) return;
+    setRun(newRun(config));
     setView('quiz');
     setQIndex(0);
     setPicked(null);
     setAnswers([]);
+    answersRef.current = [];
     setElapsed(0);
+    elapsedRef.current = 0;
     setQLeft(30);
     window.scrollTo({ top: 0 });
   }
@@ -141,15 +192,10 @@ export default function QuizApp({ manifest }: { manifest: StudyManifest }) {
   }
 
   if (view === 'results') {
-    return (
-      <QuizResults
-        config={config}
-        answers={answers}
-        elapsed={elapsed}
-        manifest={manifest}
-        onRetry={retry}
-      />
-    );
+    const attempt = attemptOf(answers, true);
+    return attempt ? (
+      <QuizResults attempt={attempt} manifest={manifest} from="quiz" onRetry={retry} />
+    ) : null;
   }
 
   // --- Question view --------------------------------------------------------

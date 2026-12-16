@@ -98,6 +98,11 @@ export default function MenuHub({ chapters, upcoming, section }: Props) {
         </a>
       </div>
 
+      <a className="hub-link" href={withBase('/practica/historial')}>
+        Historial de práctica
+        <Arrow />
+      </a>
+
       <a
         className="hub-link"
         href={withBase('/acerca')}

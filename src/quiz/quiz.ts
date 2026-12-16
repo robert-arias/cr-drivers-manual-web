@@ -20,14 +20,6 @@ export interface QuizConfig {
   timerMode: 'off' | 'count' | 'race';
 }
 
-export interface Answer {
-  q: string;
-  ok: boolean;
-  correct: string;
-  src: string;
-  timedOut?: boolean;
-}
-
 /** Human label for a score/set key. */
 export function setName(set: string, manifest: StudyManifest, customName?: string): string {
   if (set === 'all') return 'Examen completo';
@@ -97,6 +89,37 @@ export function buildPool(
 /** The correct option's display text (empty string if it can't be resolved). */
 export function correctText(q: Question): string {
   return q.options.find((o) => o.id === q.answer)?.text ?? '';
+}
+
+/** The questions with each one's options in a new random order. Grading goes
+ * by option id, so the order is free; keys 1–4 follow the shown order. */
+export function shuffleOptions(questions: Question[]): Question[] {
+  return questions.map((q) => ({ ...q, options: shuffle(q.options) }));
+}
+
+/** Every question in the manifest, by id. */
+export function questionIndex(manifest: StudyManifest): Map<string, Question> {
+  return new Map(manifest.chapters.flatMap((c) => c.questions.map((q) => [q.id, q] as const)));
+}
+
+/** The questions for these ids, in order, skipping any no longer in the bank. */
+export function questionsByIds(ids: string[], manifest: StudyManifest): Question[] {
+  const index = questionIndex(manifest);
+  return ids.flatMap((id) => {
+    const q = index.get(id);
+    return q ? [q] : [];
+  });
+}
+
+/** Name of a practice of the questions failed in `name` (never nested). */
+export function failedSetName(name: string): string {
+  return `Falladas · ${name.replace(/^Falladas · /, '')}`;
+}
+
+/** Hand a session to the quiz page and go there. */
+export function startQuiz(config: QuizConfig): void {
+  sessionStorage.setItem(QUIZ_CONFIG_KEY, JSON.stringify(config));
+  location.assign(withBase('/practica/examen'));
 }
 
 /** Fisher–Yates shuffle (returns a new array). */

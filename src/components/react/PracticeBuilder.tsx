@@ -1,22 +1,53 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { StudyManifest } from '@/study/manifest';
+import type { Question } from '@/study/types';
 import {
   DIFFICULTY_LABELS,
-  QUIZ_CONFIG_KEY,
   buildPool,
   countChoices,
   setName,
   shuffle,
+  startQuiz,
   type QuizConfig,
 } from '@/quiz/quiz';
-import { useProgress } from '@/progress/useProgress';
+import { matchesFilter, questionStats, type HistoryFilter } from '@/history/history';
+import { useHistory } from '@/history/useHistory';
 import { withBase } from '@/site/url';
+import { HistoryRow } from './HistoryApp';
 
 const TIMERS = [
   { id: 'off', label: 'Sin reloj', hint: 'A tu ritmo' },
   { id: 'count', label: 'Cronómetro', hint: 'Cuenta el tiempo' },
   { id: 'race', label: 'Contrarreloj', hint: '30 s por pregunta' },
 ] as const;
+
+/** The advanced filters: what the history knows about each question. The
+ * `param` is the `?preguntas=` value that preselects one (the history page
+ * links to `?preguntas=falladas`). */
+const FILTERS: { id: HistoryFilter; param: string; label: string; hint: string; tag: string }[] = [
+  { id: 'all', param: 'todas', label: 'Todas', hint: 'Sin filtrar', tag: '' },
+  {
+    id: 'new',
+    param: 'nuevas',
+    label: 'Sin responder',
+    hint: 'Las que nunca te salieron',
+    tag: 'Sin responder',
+  },
+  {
+    id: 'failed',
+    param: 'falladas',
+    label: 'Falladas',
+    hint: 'Las que fallaste la última vez',
+    tag: 'Falladas',
+  },
+  {
+    id: 'pending',
+    param: 'pendientes',
+    label: 'Sin acertar',
+    hint: 'Sin responder o falladas',
+    tag: 'Sin acertar',
+  },
+];
 
 export default function PracticeBuilder({ manifest }: { manifest: StudyManifest }) {
   const chapters = manifest.chapters;
@@ -26,9 +57,25 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
   const [count, setCount] = useState<number | 'all'>(20);
   // What's typed in the "Otra" field; a valid number there sets the count.
   const [custom, setCustom] = useState('');
-  const scores = useProgress().scores;
+  const [filter, setFilter] = useState<HistoryFilter>('all');
+  const [advanced, setAdvanced] = useState(false);
+  const { history } = useHistory();
+  const stats = useMemo(() => questionStats(history), [history]);
 
-  const pool = useMemo(() => buildPool(chapters, picked, diffs), [chapters, picked, diffs]);
+  // `?preguntas=falladas` (etc.) preselects a filter and opens the section.
+  useEffect(() => {
+    const param = new URLSearchParams(location.search).get('preguntas');
+    const f = FILTERS.find((x) => x.param === param);
+    if (f && f.id !== 'all') {
+      setFilter(f.id);
+      setAdvanced(true);
+    }
+  }, []);
+
+  const passes = (q: Question, f: HistoryFilter = filter) => matchesFilter(q.id, stats, f);
+  const base = useMemo(() => buildPool(chapters, picked, diffs), [chapters, picked, diffs]);
+  const pool = base.filter((q) => passes(q));
+  const active = FILTERS.find((f) => f.id === filter)!;
 
   const toggleChapter = (slug: string) => {
     const on = picked.includes(slug);
@@ -48,22 +95,23 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
           ? setName(picked[0], manifest)
           : `${picked.length} capítulos`;
     const name =
-      label + (diffs.length < 3 ? ` · ${diffs.map((d) => DIFFICULTY_LABELS[d]).join(' + ')}` : '');
+      label +
+      (diffs.length < 3 ? ` · ${diffs.map((d) => DIFFICULTY_LABELS[d]).join(' + ')}` : '') +
+      (active.tag ? ` · ${active.tag}` : '');
     const config: QuizConfig = {
       set: 'custom',
       name,
       questions: shuffle(pool).slice(0, take),
       timerMode: timer,
     };
-    sessionStorage.setItem(QUIZ_CONFIG_KEY, JSON.stringify(config));
-    location.href = withBase('/practica/examen');
+    startQuiz(config);
   };
 
   const n = pool.length;
   // A count the pool can't fill (or "all") takes the whole pool.
   const take = count === 'all' ? n : Math.min(count, n);
   const choices = countChoices(n);
-  const recent = Object.keys(scores).slice(-4).reverse();
+  const recent = history.attempts.slice(-4).reverse();
 
   return (
     <>
@@ -71,7 +119,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
       <div className="chip-row">
         {chapters.map((c) => {
           const on = picked.includes(c.slug);
-          const count = c.questions.filter((q) => diffs.includes(q.d ?? 2)).length;
+          const count = c.questions.filter((q) => diffs.includes(q.d ?? 2) && passes(q)).length;
           return (
             <button
               key={c.slug}
@@ -120,7 +168,7 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
           const count = chapters
             .filter((c) => picked.includes(c.slug))
             .flatMap((c) => c.questions)
-            .filter((q) => (q.d ?? 2) === d).length;
+            .filter((q) => (q.d ?? 2) === d && passes(q)).length;
           return (
             <button
               key={d}
@@ -221,6 +269,64 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         ))}
       </div>
 
+      <details
+        className="advanced"
+        open={advanced}
+        onToggle={(e) => setAdvanced(e.currentTarget.open)}
+      >
+        <summary className="advanced__summary">
+          <h2 className="advanced__title">Opciones avanzadas</h2>
+          {active.tag && <span className="advanced__tag">{active.tag}</span>}
+          <svg className="advanced__chev" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5 7.5l5 5 5-5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </summary>
+        <div className="advanced__body">
+          <h3 className="advanced__label" id="advanced-filter">
+            Según lo que ya respondiste
+          </h3>
+          <p className="advanced__hint">
+            {history.attempts.length
+              ? 'Saltate las preguntas que ya acertaste o volvé solo a las que fallaste. Cuenta tu última respuesta a cada una en este dispositivo.'
+              : 'Todavía no respondiste ninguna pregunta en este dispositivo. Estos filtros se llenan a medida que practicás.'}
+          </p>
+          <div
+            className="chip-row chip-row--filters"
+            role="group"
+            aria-labelledby="advanced-filter"
+          >
+            {FILTERS.map((f) => {
+              const k = base.filter((q) => passes(q, f.id)).length;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="timer-chip filter-chip"
+                  data-on={filter === f.id}
+                  aria-pressed={filter === f.id}
+                  onClick={() => setFilter(f.id)}
+                >
+                  <span className="filter-chip__top">
+                    <span className="timer-chip__label">{f.label}</span>
+                    <span className="chip__count tabular">{k}</span>
+                  </span>
+                  <span className="timer-chip__hint">{f.hint}</span>
+                </button>
+              );
+            })}
+          </div>
+          <a className="link-plain advanced__link" href={withBase('/practica/historial')}>
+            Ver tu historial
+          </a>
+        </div>
+      </details>
+
       <div className="practice-start">
         <button type="button" className="btn btn--primary" aria-disabled={n === 0} onClick={start}>
           Comenzar
@@ -236,7 +342,9 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
         </button>
         <span className="practice-start__pool">
           {n === 0
-            ? 'Elegí al menos un capítulo y una dificultad.'
+            ? base.length && filter !== 'all'
+              ? `Ninguna pregunta de esta selección está en «${active.label}».`
+              : 'Elegí al menos un capítulo y una dificultad.'
             : take < n
               ? `${take} preguntas al azar de ${n}`
               : `${n} ${n === 1 ? 'pregunta lista' : 'preguntas listas'}`}
@@ -244,26 +352,21 @@ export default function PracticeBuilder({ manifest }: { manifest: StudyManifest 
       </div>
 
       {recent.length > 0 && (
-        <div className="recent">
-          <h2 className="field-label">Últimos resultados</h2>
-          {recent.map((k) => {
-            const sc = scores[k];
-            const pct = sc.total ? Math.round((sc.correct / sc.total) * 100) : 0;
-            // setName already maps 'all'/'custom' to their labels.
-            const name = setName(k, manifest);
-            return (
-              <div className="recent__row" key={k}>
-                <span className="recent__name">{name}</span>
-                <span
-                  className="recent__score"
-                  data-tier={pct >= 80 ? 'good' : pct >= 60 ? 'ok' : 'low'}
-                >
-                  {sc.correct}/{sc.total} · {pct}%
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <section className="recent" aria-labelledby="recent-title">
+          <h2 className="field-label" id="recent-title">
+            Tus últimas prácticas
+          </h2>
+          <ol className="history-list">
+            {recent.map((a) => (
+              <li key={a.id}>
+                <HistoryRow attempt={a} manifest={manifest} dated />
+              </li>
+            ))}
+          </ol>
+          <a className="link-plain recent__all" href={withBase('/practica/historial')}>
+            Ver todo el historial
+          </a>
+        </section>
       )}
     </>
   );

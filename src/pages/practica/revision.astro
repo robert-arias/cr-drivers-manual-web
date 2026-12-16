@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RevisionApp from '@/components/react/RevisionApp.tsx';
+import { buildManifest } from '@/study/manifest';
+import { withBase } from '@/site/url';
+import '@/styles/practice.css';
+
+const manifest = await buildManifest();
+---
+
+<BaseLayout
+  section="practica"
+  title="Repaso de una práctica"
+  crumbs={[
+    { label: 'Práctica', href: withBase('/practica') },
+    { label: 'Historial', href: withBase('/practica/historial') },
+    { label: 'Repaso' },
+  ]}
+>
+  <RevisionApp client:only="react" manifest={manifest}>
+    <div slot="fallback" class="island-hold" aria-hidden="true"></div>
+  </RevisionApp>
+</BaseLayout>

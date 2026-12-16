@@ -12,6 +12,9 @@ import {
   parseCount,
   directSet,
   trackBlock,
+  shuffleOptions,
+  questionsByIds,
+  failedSetName,
 } from './quiz';
 import type { StudyManifest, ManifestChapter } from '@/study/manifest';
 import type { Question } from '@/study/types';
@@ -179,5 +182,41 @@ describe('directSet', () => {
   });
   it('returns null for an unknown set', () => {
     expect(directSet('nope', 5, manifest)).toBeNull();
+  });
+});
+
+describe('shuffleOptions', () => {
+  it('keeps every option and the answer, and leaves the input alone', () => {
+    const qs = [q('Alpha'), q('Beta')];
+    const out = shuffleOptions(qs);
+    out.forEach((x, i) => {
+      expect(x.options.map((o) => o.id).sort()).toEqual(['a', 'b']);
+      expect(x.answer).toBe(qs[i].answer);
+    });
+    expect(qs[0].options.map((o) => o.id)).toEqual(['a', 'b']);
+  });
+  it('produces more than one order over many runs', () => {
+    const orders = new Set(
+      Array.from({ length: 50 }, () =>
+        shuffleOptions([q('Alpha')])[0]
+          .options.map((o) => o.id)
+          .join(''),
+      ),
+    );
+    expect(orders.size).toBe(2);
+  });
+});
+
+describe('questionsByIds', () => {
+  it('resolves ids in the given order and skips unknown ones', () => {
+    const out = questionsByIds(['q-Gamma', 'nope', 'q-Alpha'], manifest);
+    expect(out.map((x) => x.id)).toEqual(['q-Gamma', 'q-Alpha']);
+  });
+});
+
+describe('failedSetName', () => {
+  it('prefixes once, even when practising failures of failures', () => {
+    expect(failedSetName('Examen completo')).toBe('Falladas · Examen completo');
+    expect(failedSetName('Falladas · Examen completo')).toBe('Falladas · Examen completo');
   });
 });

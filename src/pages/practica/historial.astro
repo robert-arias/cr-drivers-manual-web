@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HistoryApp from '@/components/react/HistoryApp.tsx';
+import { buildManifest } from '@/study/manifest';
+import { withBase } from '@/site/url';
+import '@/styles/practice.css';
+
+const manifest = await buildManifest();
+---
+
+<BaseLayout
+  section="practica"
+  title="Historial de práctica"
+  crumbs={[{ label: 'Práctica', href: withBase('/practica') }, { label: 'Historial' }]}
+>
+  <main class="practice" id="main">
+    <h1>Tu historial.</h1>
+    <p class="practice__lede">
+      Cada práctica queda guardada en este dispositivo. Abrí una para repasarla pregunta por
+      pregunta.
+    </p>
+
+    <HistoryApp client:only="react" manifest={manifest}>
+      <div slot="fallback" class="island-hold" aria-hidden="true"></div>
+    </HistoryApp>
+    <noscript>
+      <p class="practice__lede">El historial necesita JavaScript para leer tus prácticas.</p>
+    </noscript>
+  </main>
+</BaseLayout>

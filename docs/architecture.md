@@ -178,6 +178,18 @@ state). A session is described by a `QuizConfig` (`src/quiz/quiz.ts`):
   quiz (whose state lives only in the page) is never left by a stray tap; the
   results review's source links do the same.
 
+- **Options are shuffled per run** (`shuffleOptions()`): grading goes by option
+  id, keys 1–4 follow the shown order, and the run records that order.
+- **History** — every run is saved to the history (`src/history/history.ts`)
+  after each answer, so a quiz left halfway still counts. The results screen
+  (`QuizResults.tsx`) is the same view `/practica/revision?id=<run>` shows for
+  a saved run: score card, a review list (`ReviewList.tsx`: one `<details>` per
+  answer with the options as shown, the pick, the explanation and the source),
+  and "Practicar las N falladas" / "Repetir". `/practica/historial` lists runs
+  by day. The builder's "Opciones avanzadas" filters the pool by what the
+  history knows (`matchesFilter()`: sin responder, falladas, sin acertar);
+  `?preguntas=falladas|nuevas|pendientes` preselects one.
+
 Correct answers trigger a particle burst and a colour sweep (motion permitting);
 `race` mode counts down 30s per question. Keyboard: `1–4` to answer, `Enter` to
 advance.
@@ -202,6 +214,11 @@ Two independent slices of `localStorage`, both namespaced/versioned in
   chapter, and the latest score per quiz set. Writes dispatch a `cr:progress`
   event (and listen for cross-tab `storage` events) so any island on the page —
   the header progress bar, chapter badges, the reader — updates live.
+- **History** (`src/history/history.ts`) — quiz runs (question ids, picked
+  option id, shown option order, right/wrong), the newest 100. Per-question
+  stats (`questionStats()`) are derived from the runs, not stored, so deleting
+  a run or clearing the history keeps them consistent. Writes dispatch
+  `cr:history`; `useHistory()` gives islands a live copy.
 
 ## Theming & fonts
 
