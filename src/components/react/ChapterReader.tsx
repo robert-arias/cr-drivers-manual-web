@@ -8,7 +8,7 @@ import {
   type Progress,
 } from '@/lib/progress';
 import { motionEnabled } from '@/lib/prefs';
-import { SummaryController } from '@/lib/summary-controller';
+import { SummaryController } from '@/reader/summary-controller';
 
 export interface SectionMeta {
   title: string;

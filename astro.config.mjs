@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import rehypeSectionize from './src/lib/rehype-sectionize.mjs';
-import remarkKeep from './src/lib/remark-keep.mjs';
+import rehypeSectionize from './src/markdown/rehype-sectionize.mjs';
+import remarkKeep from './src/markdown/remark-keep.mjs';
 
 // Production URL (sitemap + canonical links) and path prefix. CI sets both from
 // GitHub Pages; locally they fall back to a placeholder origin and no prefix.
