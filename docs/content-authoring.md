@@ -173,7 +173,7 @@ the mixed exam automatically.
 ## Announcing a chapter before it exists
 
 To show a chapter as "Próximamente" (greyed out in the index) before you write
-it, add an entry to `UPCOMING` in `src/lib/config.ts`:
+it, add an entry to `UPCOMING` in `src/site/upcoming.ts`:
 
 ```ts
 export const UPCOMING: UpcomingChapter[] = [

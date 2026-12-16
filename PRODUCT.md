@@ -30,7 +30,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 ## Capabilities and Constraints
 
 - **Tracks:** Automóvil (B1) is live. Motocicleta (licence A) is announced as «Próximamente».
-- **Chapters:** 1–3 written (`src/content/chapters/`); 4–8 announced as upcoming in `src/lib/config.ts` (señales horizontales y semáforos; normas de circulación y velocidad; licencias, documentos y multas; seguridad vial; primeros auxilios).
+- **Chapters:** 1–3 written (`src/content/chapters/`); 4–8 announced as upcoming in `src/site/upcoming.ts` (señales horizontales y semáforos; normas de circulación y velocidad; licencias, documentos y multas; seguridad vial; primeros auxilios).
 - **Practice:** per-chapter question banks (`src/content/questions/<slug>.json`) with difficulty 1–3, explanation (`why`), source section (`src`), and tags. Grading is client-side.
 - **State:** reading progress, quiz scores, and preferences live in `localStorage` only. Clearing site data resets progress.
 - **Preferences:** light/dark theme, reduced-motion toggle, sound toggle.
@@ -51,7 +51,7 @@ Manual de Conducción turns the official preparation material and the *Ley de Tr
 ## Evidence on Hand
 
 - Real chapter prose for chapters 1–3 and their question banks (`src/content/`).
-- FAQ copy in `src/lib/config.ts`.
+- FAQ copy in `src/site/faqs.ts`.
 - **No** testimonials, user counts, pass rates, reviews, or press. Do not invent any, and do not claim exam outcomes.
 
 ## Product Principles

@@ -71,7 +71,7 @@ src/content/chapters/**/*.mdx  ──(glob loader)──►  chapters collection
         │                                              │
         │ ## H2 headings                               │ frontmatter: num, title, blurb, order
         ▼                                              ▼
-rehype-sectionize.mjs                          src/lib/study.ts helpers
+rehype-sectionize.mjs                          src/study/ chapters.ts + manifest.ts
    wraps each section in                        getChapters / getSections /
    <section data-section>                       getChapterNav / buildManifest
         │                                              │
@@ -81,7 +81,7 @@ rehype-sectionize.mjs                          src/lib/study.ts helpers
 src/content/questions/**/*.json ──(glob loader)──►  questions collection
                                                        │
                                                        ▼
-                                    src/questions/index.ts (questionsFor adapter)
+                                    src/study/questions.ts (questionsFor adapter)
 ```
 
 Key pieces:
@@ -90,12 +90,12 @@ Key pieces:
   (a Zod schema over `num`, `title`, `blurb`, `order`, `draft`) whose entry `id`
   is the file name (e.g. `01-conceptos-y-generalidades`) — also the URL slug and the key
   linking to that chapter's questions — and `questions` (see below).
-- **`rehype-sectionize.mjs`** — a small custom rehype plugin (wired in
+- **`src/markdown/rehype-sectionize.mjs`** — a small custom rehype plugin (wired in
   `astro.config.mjs`) that groups each `## H2` and the content beneath it into a
   `<section data-section data-title="…">`. This is what lets the reader page
   through sections and build its outline, while the raw MDX stays simple to
   author.
-- **`remark-keep.mjs`** — a custom remark plugin (also wired in
+- **`src/markdown/remark-keep.mjs`** — a custom remark plugin (also wired in
   `astro.config.mjs`) that normalises `<Keep>` into inline `<Keep>` inside
   paragraphs and list items, the one shape summary mode reads (see below).
 - **MDX components** — `src/components/mdx/` provides `<Keep>`, `<Figure>`, and
@@ -107,12 +107,12 @@ Key pieces:
   `content.config.ts`, so a malformed question (duplicate option id, an `answer`
   matching no option, a missing field) fails the build. Each question carries a
   stable `id`, `options` with their own ids, and `answer` as an **option id**
-  (not a position, so display order can shuffle safely). `src/questions/index.ts`
+  (not a position, so display order can shuffle safely). `src/study/questions.ts`
   is the sole adapter — `questionsFor(slug)` loads the collection and returns
   that chapter's `Question[]`; it's the one place that knows where questions come
   from, so moving them behind an API or database later touches only it. Kept
   separate from prose so contributors can edit either independently.
-- **The manifest** — `buildManifest()` in `src/lib/study.ts` assembles a
+- **The manifest** — `buildManifest()` in `src/study/manifest.ts` assembles a
   `StudyManifest` (chapters with their section titles + questions) that the
   quiz/practice islands receive as props. It's built at page-render time and
   serialised into the island's props, so the quiz needs no network request.
@@ -138,7 +138,7 @@ crux of getting both SSG content and app-like interactivity.
 
 ### Summary ("Resumen") mode
 
-`src/lib/summary-controller.ts` animates a section into its summary. Text
+`src/reader/summary-controller.ts` animates a section into its summary. Text
 wrapped in `<Keep>` is *essential*; everything else in a paragraph or list item
 is *droppable*. Entering summary runs three beats — **redact** (droppable
 fragments become black boxes, staggered), **erase** (they fade), **drop** (they
@@ -148,7 +148,7 @@ and quotes are hidden wholesale, as are blocks left with nothing to show and the
 like dropped text and shows the short one in its place. Nested blocks (sub-lists,
 paragraphs of a loose list item) are filtered on their own pass.
 
-`src/lib/remark-keep.mjs` runs at build time so the controller only ever sees
+`src/markdown/remark-keep.mjs` runs at build time so the controller only ever sees
 inline `<Keep>` inside paragraphs and list items: it restores the paragraph MDX
 strips from a whole-paragraph `<Keep>`, and turns a block `<Keep>` (around a
 list or several paragraphs) into one inline `<Keep>` per paragraph. It's pure DOM/WAAPI work because it operates on
@@ -158,7 +158,7 @@ motion is off).
 ## The quiz engine
 
 `QuizApp.tsx` handles the quiz flow and the results screen (one island, view
-state). A session is described by a `QuizConfig` (`src/lib/quiz.ts`):
+state). A session is described by a `QuizConfig` (`src/quiz/quiz.ts`):
 
 - **Direct sets** come from the URL: `?set=all` (mixed exam) or
   `?set=<chapterSlug>` (one chapter). Resolved from the manifest, timer off.
@@ -178,20 +178,20 @@ advance.
 ## State & persistence
 
 Two independent slices of `localStorage`, both namespaced/versioned in
-`src/lib/config.ts`:
+`src/site/storage.ts`:
 
-- **Preferences** (`src/lib/prefs.ts`) — `theme`, `motion`, `sound`. To avoid a
+- **Preferences** (`src/prefs/prefs.ts`) — `theme`, `motion`, `sound`. To avoid a
   flash of the wrong theme, an inline script in `BaseLayout.astro` reads these
   and sets `data-theme` / `data-motion` / `data-sound` on `<html>` **before
   first paint**. The settings in the `MenuHub` island (the header's Menú) then keep
   them in sync. Sound is on by default.
-- **Button sounds** (`src/lib/button-sounds.ts`) — one delegated listener plays
+- **Button sounds** (`src/prefs/button-sounds.ts`) — one delegated listener plays
   the `hi75-soft` press/release clicks from the
   [button-sounds](https://buttons.joshwcomeau.com/) package on every button,
   switch and button-like link while `data-sound` is on. The MP3 is self-hosted
   at `public/sounds/hi75-soft.mp3` (copied from `node_modules/button-sounds/assets/`;
   copy again if you change the sound).
-- **Progress** (`src/lib/progress.ts`) — which sections have been seen per
+- **Progress** (`src/progress/progress.ts`) — which sections have been seen per
   chapter, and the latest score per quiz set. Writes dispatch a `cr:progress`
   event (and listen for cross-tab `storage` events) so any island on the page —
   the header progress bar, chapter badges, the reader — updates live.
@@ -211,20 +211,23 @@ src/
 │  ├─ chapters/*.mdx          # chapter prose (SSG)
 │  └─ questions/*.json        # questions per chapter (JSON data collection)
 ├─ content.config.ts          # chapters + questions collection schemas
-├─ questions/index.ts         # questionsFor adapter (collection → Question[])
 ├─ components/
 │  ├─ Header/Footer/Wordmark.astro
 │  ├─ mdx/                    # <Keep> <Figure> <Quote> for MDX
 │  └─ react/                  # islands (.tsx)
 ├─ layouts/BaseLayout.astro   # <html> shell, fonts, no-flash theme init
-├─ lib/                       # framework-agnostic logic
-│  ├─ config.ts               # site text, nav, FAQs, upcoming chapters, storage keys
-│  ├─ study.ts                # collection → chapter/quiz data + manifest
-│  ├─ progress.ts prefs.ts sound.ts
-│  ├─ quiz.ts                 # set-building, source resolution, timer helpers
-│  ├─ summary-controller.ts   # Resumen animation
-│  ├─ remark-keep.mjs         # <Keep> normalisation build step
-│  └─ rehype-sectionize.mjs   # H2 → <section> build step
+├─ site/                      # site text, nav, FAQs, upcoming chapters, storage keys
+├─ study/                     # build-time data from the content collections
+│  ├─ chapters.ts             # getChapters / getSections / getChapterNav
+│  ├─ manifest.ts             # buildManifest for the quiz/practice islands
+│  ├─ questions.ts            # questionsFor adapter (collection → Question[])
+│  └─ types.ts                # Question and its options
+├─ quiz/                      # set-building, source resolution, timer helpers,
+│                             # keyboard hook, feedback tones
+├─ progress/                  # localStorage progress + useProgress hook
+├─ prefs/                     # theme/motion/sound prefs + button sounds
+├─ reader/                    # Resumen animation (summary-controller)
+├─ markdown/                  # remark-keep + rehype-sectionize build steps
 ├─ pages/                     # routes
 └─ styles/                    # theme.css + global.css + per-area CSS
 ```
